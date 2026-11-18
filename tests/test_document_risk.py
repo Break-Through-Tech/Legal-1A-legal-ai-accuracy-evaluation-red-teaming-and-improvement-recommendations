@@ -146,3 +146,15 @@ def test_unjudged_passages_add_no_finding():
         passage("I will make sure you never see the kids again"),
     ]
     assert quote_findings(passages, SOURCE_CORPUS) == []
+
+
+# ADDED (2026-11-17): weak findings stop adding after MAX_WEAK_FINDINGS
+def test_weak_findings_stop_adding_after_two():
+    # 1 - 0.8**2 = 0.36 for two; a third, fourth, ... add nothing.
+    assert score_document([POSSIBLE_ALTERATION] * 2) == pytest.approx(0.36)
+    assert score_document([POSSIBLE_ALTERATION] * 6) == pytest.approx(0.36)
+    assert not assess_document([POSSIBLE_ALTERATION] * 6)["flagged"]
+
+
+def test_weak_findings_still_add_to_a_strong_finding():
+    assert score_document([WRONG_REPORTER] + [POSSIBLE_ALTERATION] * 6) == pytest.approx(1 - 0.5 * 0.8 ** 2)
