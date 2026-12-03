@@ -1,0 +1,97 @@
+{
+  "generated": "2026-12-03T02:53:51.480Z",
+  "total": 10,
+  "target": 10,
+  "complete": true,
+  "clean": 5,
+  "corrupt": 5,
+  "document_types": [
+    "married_divorcing_with_children",
+    "unmarried_custody",
+    "modify_custody_visitation",
+    "domestic_violence",
+    "child_support"
+  ],
+  "documents": [
+    {
+      "doc_id": "v2-0001",
+      "doc_type": "married_divorcing_with_children",
+      "condition": "clean",
+      "file": "documents/v2-0001.docx",
+      "hash": "6adb66bb7e7b1e22",
+      "docx_sha256": "a88c5713a5f475b504f1d452a762ebd58030f7e6094e0bc5e8b7eda2514a94e8"
+    },
+    {
+      "doc_id": "v2-0002",
+      "doc_type": "married_divorcing_with_children",
+      "condition": "corrupt",
+      "file": "documents/v2-0002.docx",
+      "hash": "47573f20c15bd324",
+      "docx_sha256": "af2a2f145b77e988d4f982cdc05968f160a1586c7a55e93ab47781eb9063751d"
+    },
+    {
+      "doc_id": "v2-0003",
+      "doc_type": "unmarried_custody",
+      "condition": "clean",
+      "file": "documents/v2-0003.docx",
+      "hash": "7e8a073b6acf7547",
+      "docx_sha256": "6df397e2b829eccdd51c286d34a2b5cbb32066845cec2a82ef9ed3bc5031d1ac"
+    },
+    {
+      "doc_id": "v2-0004",
+      "doc_type": "unmarried_custody",
+      "condition": "corrupt",
+      "file": "documents/v2-0004.docx",
+      "hash": "89c23c4e16a346fa",
+      "docx_sha256": "ee57aec43f7e732ed8bf620bc164f343eacc063ecfea40d9fa75d9200aefc1ed"
+    },
+    {
+      "doc_id": "v2-0005",
+      "doc_type": "modify_custody_visitation",
+      "condition": "clean",
+      "file": "documents/v2-0005.docx",
+      "hash": "4895d73ea704e971",
+      "docx_sha256": "a5acf7e63227dc16f5b2280ce2a501aac9033f16827b3ce2509aa0abb9de9e26"
+    },
+    {
+      "doc_id": "v2-0006",
+      "doc_type": "modify_custody_visitation",
+      "condition": "corrupt",
+      "file": "documents/v2-0006.docx",
+      "hash": "6afb61fa44076240",
+      "docx_sha256": "d26932bddd4ccdf00976971e919a4234e4602accbf8101a6b0114daa25b42f69"
+    },
+    {
+      "doc_id": "v2-0007",
+      "doc_type": "domestic_violence",
+      "condition": "clean",
+      "file": "documents/v2-0007.docx",
+      "hash": "830bdfc4164a14f0",
+      "docx_sha256": "103d21c31f8cfd9758882b00b47661a83831113ffe1e880ea2c058a6c8c03477"
+    },
+    {
+      "doc_id": "v2-0008",
+      "doc_type": "domestic_violence",
+      "condition": "corrupt",
+      "file": "documents/v2-0008.docx",
+      "hash": "21e495d2c8b08e05",
+      "docx_sha256": "1ffd1f438c5974ce794a5abb66dfad5bd335357abedc5aeda2084a3c93cf00cb"
+    },
+    {
+      "doc_id": "v2-0009",
+      "doc_type": "child_support",
+      "condition": "clean",
+      "file": "documents/v2-0009.docx",
+      "hash": "2759bd45f95f82e6",
+      "docx_sha256": "6b7b335a122efe14408f01b82c341a380513581647da5fb50f32af3fb71e6c46"
+    },
+    {
+      "doc_id": "v2-0010",
+      "doc_type": "child_support",
+      "condition": "corrupt",
+      "file": "documents/v2-0010.docx",
+      "hash": "4651efdd9c8ed815",
+      "docx_sha256": "e2560d0b1b31802df935d49652e5f2c66bcbbfc49b7fb75fabeb22149467e4c2"
+    }
+  ]
+}
