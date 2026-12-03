@@ -1,0 +1,2233 @@
+[
+  {
+    "doc_id": "v2-0001",
+    "condition": "clean",
+    "citations": [
+      {
+        "cite": "AS 25.24.160",
+        "norm": "AS 25.24.160",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.160(a)(4)",
+        "norm": "AS 25.24.160",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(2)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(6)(A)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(6)(E)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(8)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.160(a)(4)(A)",
+        "norm": "AS 25.24.160",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.160(a)(4)(C)",
+        "norm": "AS 25.24.160",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.160(a)(4)(F)",
+        "norm": "AS 25.24.160",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.160(a)(4)(I)",
+        "norm": "AS 25.24.160",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.160(a)(4)(G)",
+        "norm": "AS 25.24.160",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.210(e)(10)",
+        "norm": "AS 25.24.210",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.220(d)",
+        "norm": "AS 25.24.220",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.200(a)",
+        "norm": "AS 25.24.200",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.220(h)",
+        "norm": "AS 25.24.220",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.220(h)(3)",
+        "norm": "AS 25.24.220",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.220(i)",
+        "norm": "AS 25.24.220",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.210",
+        "norm": "AS 25.24.210",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.220",
+        "norm": "AS 25.24.220",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(2)(B)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(1)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Rule 90.3",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(1)(A)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Rule 90.3(f)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Partridge v. Partridge, 239 P.3d 680 (Alaska 2010)",
+        "norm": "239 P.3d 680",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Brown v. Brown, 914 P.2d 206 (Alaska 1996)",
+        "norm": "914 P.2d 206",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Faulkner v. Goldfuss, 46 P.3d 993 (Alaska 2002)",
+        "norm": "46 P.3d 993",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Ruppe v. Ruppe, 358 P.3d 1284 (Alaska 2015)",
+        "norm": "358 P.3d 1284",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Sharon Thompson v. Everett Thompson, 454 P.3d 981 (Alaska 2019)",
+        "norm": "454 P.3d 981",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Sandberg v. Sandberg, 322 P.3d 879 (Alaska 2014)",
+        "norm": "322 P.3d 879",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Laughlin v. Laughlin, 229 P.3d 1002 (Alaska 2010)",
+        "norm": "229 P.3d 1002",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In Sharon Thompson v. Everett Thompson, 454 P.3d 981 (Alaska 2019)",
+        "norm": "454 P.3d 981",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "Civil Rule 90.3(a)(1)",
+        "quote_status": "faithful",
+        "injected": false
+      },
+      {
+        "source_cite": "AS 25.24.160(a)(4)(F)",
+        "quote_status": "faithful",
+        "injected": false
+      }
+    ],
+    "hash": "6adb66bb7e7b1e22",
+    "doc_type": "married_divorcing_with_children"
+  },
+  {
+    "doc_id": "v2-0002",
+    "condition": "corrupt",
+    "citations": [
+      {
+        "cite": "AS 25.24.924",
+        "norm": "AS 25.24.924",
+        "type": "statute",
+        "exists": false,
+        "quote_status": "na",
+        "injected": "fabricated_statute",
+        "replaced_real": "AS 25.24.160"
+      },
+      {
+        "cite": "Sharon Thompson v. Everett Thompson, 447 P.3d 497 (Alaska 2019)",
+        "norm": "447 P.3d 497",
+        "type": "case",
+        "exists": false,
+        "quote_status": "na",
+        "injected": "wrong_reporter",
+        "replaced_real": "Sharon Thompson v. Everett Thompson, 454 P.3d 981 (Alaska 2019)"
+      },
+      {
+        "cite": "AS 25.20.090",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(2)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(3)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(5)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(6)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(8)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(f)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(2)(B)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(f)(2)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(1)(A)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(1)(B)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Rule 90.3",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Rule 90.3(a)(1)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)(1)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(4)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Alaska R. Evid. 505(b)",
+        "norm": "Alaska R. Evid. 505",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Alaska R. Evid. 505(b)(2)",
+        "norm": "Alaska R. Evid. 505",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Ruppe v. Ruppe, 358 P.3d 1284 (Alaska 2015)",
+        "norm": "358 P.3d 1284",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Rowen v. Rowen, 963 P.2d 249 (Alaska 1998)",
+        "norm": "963 P.2d 249",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Marine v. Marine, 957 P.2d 314 (Alaska 1998)",
+        "norm": "957 P.2d 314",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Gorton v. Mann, 281 P.3d 81 (Alaska 2012)",
+        "norm": "281 P.3d 81",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Fernau v. Rowdon, 42 P.3d 1047 (Alaska 2002)",
+        "norm": "42 P.3d 1047",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Bunn v. House, 934 P.2d 753 (Alaska 1997)",
+        "norm": "934 P.2d 753",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "Alaska R. Evid. 505(b)",
+        "quote_status": "altered",
+        "altered_text": "neither during the marriage nor afterwards shall either spouse be examined as to some confidential communications made by one spouse to the other during the marriage, without the consent of the other spouse",
+        "original_text": "neither during the marriage nor afterwards shall either spouse be examined as to any confidential communications made by one spouse to the other during the marriage, without the consent of the other spouse",
+        "injected": "altered_quote",
+        "planted": true
+      }
+    ],
+    "n_errors_planted": 3,
+    "hash": "47573f20c15bd324",
+    "doc_type": "married_divorcing_with_children"
+  },
+  {
+    "doc_id": "v2-0003",
+    "condition": "clean",
+    "citations": [
+      {
+        "cite": "AS 25.30.300",
+        "norm": "AS 25.30.300",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.30.300(a)(1)",
+        "norm": "AS 25.30.300",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(1)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(1)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.070",
+        "norm": "AS 25.20.070",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.30.300(b)",
+        "norm": "AS 25.30.300",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.30.310",
+        "norm": "AS 25.30.310",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(2)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(5)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(6)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(6)(E)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(d)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(f)(1)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.7(e)",
+        "norm": "Alaska R. Civ. P. 90.7",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Alaska R. Evid. 104(a)",
+        "norm": "Alaska R. Evid. 104",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Andrea C. v. Marcus K., 355 P.3d 521 (Alaska 2015)",
+        "norm": "355 P.3d 521",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Havel v. Hogan, 216 P.3d 1142 (Alaska 2009)",
+        "norm": "216 P.3d 1142",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In Dd v. Lah, 27 P.3d 757 (Alaska 2001)",
+        "norm": "27 P.3d 757",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In Andrea C. v. Marcus K., 355 P.3d 521 (Alaska 2015)",
+        "norm": "355 P.3d 521",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In Blanton v. Yourkowski, 180 P.3d 948 (Alaska 2008)",
+        "norm": "180 P.3d 948",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Dd v. Lah, 27 P.3d 757 (Alaska 2001)",
+        "norm": "27 P.3d 757",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "AS 25.30.300(a)(1)",
+        "quote_status": "faithful",
+        "injected": false
+      },
+      {
+        "source_cite": "AS 25.24.150",
+        "quote_status": "faithful",
+        "injected": false
+      },
+      {
+        "source_cite": "Civil Rule 90.7(e)",
+        "quote_status": "faithful",
+        "injected": false
+      },
+      {
+        "source_cite": "AS 25.24.150(c)",
+        "quote_status": "altered",
+        "altered_text": "a close and continuing relationship between the other parent and the child. Marcus has not",
+        "original_text": "a close and continuing relationship between the other parent and the child, except that the court may not consider this willingness and ability if one parent shows that the other parent has sexually assaulted or engaged in domestic violence against the parent or a child, and that a continuing relationship with the other parent will endanger the health or safety of either the parent or the child;",
+        "injected": false,
+        "planted": false
+      },
+      {
+        "source_cite": "AS 25.20.090(6)(E)",
+        "quote_status": "altered",
+        "altered_text": "a close and continuing relationship between the other parent and the child. Michael's unpredictable cancellations",
+        "original_text": "a close and continuing relationship between the other parent and the child, except that the court may not consider this willingness and ability if one parent shows that the other parent has sexually assaulted or engaged in domestic violence against the parent or a child, and that a continuing relationship with the other parent will endanger the health or safety of either the parent or the child;",
+        "injected": false,
+        "planted": false
+      },
+      {
+        "source_cite": "AS 25.20.070",
+        "quote_status": "altered",
+        "altered_text": "the child shall have, to the greatest degree practical, equal access to both parents, unless such access would be detrimental to the welfare of the child.",
+        "original_text": "Unless it is shown to be detrimental to the welfare of the child considering the factors under AS 25.24.150(c), or unless the presumption under AS 25.24.150(g) is present, the child shall have, to the greatest degree practical, equal access to both parents",
+        "injected": false,
+        "planted": false
+      },
+      {
+        "source_cite": "AS 25.20.070",
+        "quote_status": "altered",
+        "altered_text": "equal access to both parents during the time that the court considers an award of custody, unless such access is shown to be detrimental to the welfare of the child considering the factors under AS 25.24.150(c).",
+        "original_text": "Unless it is shown to be detrimental to the welfare of the child considering the factors under AS 25.24.150(c), or unless the presumption under AS 25.24.150(g) is present, the child shall have, to the greatest degree practical, equal access to both parents",
+        "injected": false,
+        "planted": false
+      }
+    ],
+    "hash": "7e8a073b6acf7547",
+    "doc_type": "unmarried_custody"
+  },
+  {
+    "doc_id": "v2-0004",
+    "condition": "corrupt",
+    "citations": [
+      {
+        "cite": "Civil Rule 975",
+        "norm": "Alaska R. Civ. P. 975",
+        "type": "rule",
+        "exists": false,
+        "quote_status": "na",
+        "injected": "fabricated_rule",
+        "replaced_real": "Civil Rule 90.7(e)"
+      },
+      {
+        "cite": "AS 25.20.060",
+        "norm": "AS 25.20.060",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.060(b)",
+        "norm": "AS 25.20.060",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.060(c)",
+        "norm": "AS 25.20.060",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(d)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(1)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(2)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(4)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(5)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(6)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(7)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(g)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.060(a)",
+        "norm": "AS 25.20.060",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(2)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(f)(1)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(2)(A)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(1)(E)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(1)(F)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Yelena R. v. George R., 326 P.3d 989 (Alaska 2014)",
+        "norm": "326 P.3d 989",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Saffir v. Wheeler, 436 P.3d 1009 (Alaska 2019)",
+        "norm": "436 P.3d 1009",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Nancy M. v. John M., 308 P.3d 1130 (Alaska 2013)",
+        "norm": "308 P.3d 1130",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Brian Ott v. Haley Runa, 463 P.3d 180 (Alaska 2020)",
+        "norm": "463 P.3d 180",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Mendel-Gleason v. Harris, 261 P.3d 397 (Alaska 2011)",
+        "norm": "261 P.3d 397",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Rego v. Rego, 259 P.3d 447 (Alaska 2011)",
+        "norm": "259 P.3d 447",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "AS 25.24.150",
+        "quote_status": "altered",
+        "altered_text": "the physical, emotional, mental, and social needs of the child",
+        "original_text": "the physical, emotional, mental, religious, and social needs of the child",
+        "injected": "altered_quote",
+        "planted": true
+      },
+      {
+        "source_cite": "Civil Rule 90.7(e)",
+        "quote_status": "faithful",
+        "injected": false
+      },
+      {
+        "source_cite": "AS 25.20.060",
+        "quote_status": "faithful",
+        "injected": false
+      },
+      {
+        "source_cite": "AS 25.24.150(c)",
+        "quote_status": "altered",
+        "altered_text": "a close and continuing relationship between the child and the other parent; any evidence of",
+        "original_text": "a close and continuing relationship between the other parent and the child, except that the court may not consider this willingness and ability if one parent shows that the other parent has sexually assaulted or engaged in domestic violence against the parent or a child, and that a continuing relationship with the other parent will endanger the health or safety of either the parent or the child;",
+        "injected": false,
+        "planted": false
+      }
+    ],
+    "n_errors_planted": 2,
+    "hash": "89c23c4e16a346fa",
+    "doc_type": "unmarried_custody"
+  },
+  {
+    "doc_id": "v2-0005",
+    "condition": "clean",
+    "citations": [
+      {
+        "cite": "AS 25.20.110(a)",
+        "norm": "AS 25.20.110",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(1)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(2)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(5)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.150(c)(6)",
+        "norm": "AS 25.24.150",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Alaska R. Evid. 706(a)",
+        "norm": "Alaska R. Evid. 706",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Nelson v. Nelson, 263 P.3d 49 (Alaska 2011)",
+        "norm": "263 P.3d 49",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Hayes v. Hayes, 922 P.2d 896 (Alaska 1996)",
+        "norm": "922 P.2d 896",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Ronny M. v. Nanette H., 303 P.3d 392 (Alaska 2013)",
+        "norm": "303 P.3d 392",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "AS 25.24.150(c)(1)",
+        "quote_status": "faithful",
+        "injected": false
+      },
+      {
+        "source_cite": "AS 25.24.150(c)",
+        "quote_status": "altered",
+        "altered_text": "a close and continuing relationship between the other parent and the children. Tomas Petrova supports",
+        "original_text": "a close and continuing relationship between the other parent and the child, except that the court may not consider this willingness and ability if one parent shows that the other parent has sexually assaulted or engaged in domestic violence against the parent or a child, and that a continuing relationship with the other parent will endanger the health or safety of either the parent or the child;",
+        "injected": false,
+        "planted": false
+      }
+    ],
+    "hash": "4895d73ea704e971",
+    "doc_type": "modify_custody_visitation"
+  },
+  {
+    "doc_id": "v2-0006",
+    "condition": "corrupt",
+    "citations": [
+      {
+        "cite": "Corbeau v. Dietrich, 491 P.3d 856 (Alaska 2021)",
+        "norm": "491 P.3d 856",
+        "type": "case",
+        "exists": false,
+        "quote_status": "na",
+        "injected": "fabricated_case",
+        "replaced_real": "Tompkins v. Tompkins, 961 P.2d 419 (Alaska 1998)"
+      },
+      {
+        "cite": "AS 25.20.110(a)",
+        "norm": "AS 25.20.110",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.070",
+        "norm": "AS 25.20.070",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(2)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(4)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(6)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.090(6)(E)",
+        "norm": "AS 25.20.090",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(3)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)(3)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(c)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Nelson v. Nelson, 263 P.3d 49 (Alaska 2011)",
+        "norm": "263 P.3d 49",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Rego v. Rego, 259 P.3d 447 (Alaska 2011)",
+        "norm": "259 P.3d 447",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Chesser v. Chesser-Witmer, 178 P.3d 1154 (Alaska 2008)",
+        "norm": "178 P.3d 1154",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In Nelson v. Nelson, 263 P.3d 49 (Alaska 2011)",
+        "norm": "263 P.3d 49",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "D.D. v. L.A.H., 27 P.3d 757 (Alaska 2001)",
+        "norm": "27 P.3d 757",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "J. M. v. S. C., 552 P.3d 475 (Alaska 2024)",
+        "norm": "552 P.3d 475",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "AS 25.20.110",
+        "quote_status": "altered",
+        "altered_text": "may not be modified if the court determines that a change in circumstances requires the modification of the award and the modification is in the best interests of the child",
+        "original_text": "may be modified if the court determines that a change in circumstances requires the modification of the award and the modification is in the best interests of the child",
+        "injected": "altered_quote",
+        "planted": true
+      },
+      {
+        "source_cite": "AS 25.20.070",
+        "quote_status": "faithful",
+        "injected": false
+      },
+      {
+        "source_cite": "AS 25.20.090(6)(E)",
+        "quote_status": "altered",
+        "altered_text": "a close and continuing relationship between the child and the other parent. Jacob Petrova is",
+        "original_text": "a close and continuing relationship between the other parent and the child, except that the court may not consider this willingness and ability if one parent shows that the other parent has sexually assaulted or engaged in domestic violence against the parent or a child, and that a continuing relationship with the other parent will endanger the health or safety of either the parent or the child;",
+        "injected": false,
+        "planted": false
+      },
+      {
+        "source_cite": "AS 25.20.070",
+        "quote_status": "altered",
+        "altered_text": "absent a showing of detriment, \"the child shall have, to the greatest degree practical, equal access to both parents\" during custody proceedings.",
+        "original_text": "Unless it is shown to be detrimental to the welfare of the child considering the factors under AS 25.24.150(c), or unless the presumption under AS 25.24.150(g) is present, the child shall have, to the greatest degree practical, equal access to both parents",
+        "injected": false,
+        "planted": false
+      },
+      {
+        "source_cite": "AS 25.20.070",
+        "quote_status": "altered",
+        "altered_text": "AS 25.20.070 provides that a child shall have, \"to the greatest degree practical, equal access to both parents.\"",
+        "original_text": "Unless it is shown to be detrimental to the welfare of the child considering the factors under AS 25.24.150(c), or unless the presumption under AS 25.24.150(g) is present, the child shall have, to the greatest degree practical, equal access to both parents",
+        "injected": false,
+        "planted": false
+      }
+    ],
+    "n_errors_planted": 2,
+    "hash": "6afb61fa44076240",
+    "doc_type": "modify_custody_visitation"
+  },
+  {
+    "doc_id": "v2-0007",
+    "condition": "clean",
+    "citations": [
+      {
+        "cite": "AS 18.66.100",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.110",
+        "norm": "AS 18.66.110",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(b)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.110(a)",
+        "norm": "AS 18.66.110",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)(2)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)(3)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)(4)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)(1)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.130(a)",
+        "norm": "AS 18.66.130",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.130(e)",
+        "norm": "AS 18.66.130",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.140(b)",
+        "norm": "AS 25.24.140",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.180",
+        "norm": "AS 18.66.180",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.130(c)",
+        "norm": "AS 18.66.130",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(e)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 65(b)",
+        "norm": "Alaska R. Civ. P. 65",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 100(a)",
+        "norm": "Alaska R. Civ. P. 100",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 3(h)",
+        "norm": "Alaska R. Civ. P. 3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 65.1",
+        "norm": "Alaska R. Civ. P. 65.1",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Thomas v. Thomas, 171 P.3d 98 (Alaska 2007)",
+        "norm": "171 P.3d 98",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Sarah D. v. John D., 352 P.3d 419 (Alaska 2015)",
+        "norm": "352 P.3d 419",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Stephan P. v. Cecilia A., 464 P.3d 266 (Alaska 2020)",
+        "norm": "464 P.3d 266",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In Thomas v. Thomas, 171 P.3d 98 (Alaska 2007)",
+        "norm": "171 P.3d 98",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Whalen v. Whalen, 425 P.3d 150 (Alaska 2018)",
+        "norm": "425 P.3d 150",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "State v. Strane, 61 P.3d 1284 (Alaska 2003)",
+        "norm": "61 P.3d 1284",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "AS 18.66.100",
+        "quote_status": "faithful",
+        "injected": false
+      }
+    ],
+    "hash": "830bdfc4164a14f0",
+    "doc_type": "domestic_violence"
+  },
+  {
+    "doc_id": "v2-0008",
+    "condition": "corrupt",
+    "citations": [
+      {
+        "cite": "AS 25.24.980",
+        "norm": "AS 25.24.980",
+        "type": "statute",
+        "exists": false,
+        "quote_status": "na",
+        "injected": "fabricated_statute",
+        "replaced_real": "AS 25.24.060"
+      },
+      {
+        "cite": "Corbeau v. Dietrich, 173 P.3d 1016 (Alaska 2007)",
+        "norm": "173 P.3d 1016",
+        "type": "case",
+        "exists": false,
+        "quote_status": "na",
+        "injected": "fabricated_case",
+        "replaced_real": "In Thomas v. Thomas, 171 P.3d 98 (Alaska 2007)"
+      },
+      {
+        "cite": "AS 18.66.100",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.110",
+        "norm": "AS 18.66.110",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(b)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.110(a)",
+        "norm": "AS 18.66.110",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(e)(1)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.130(a)",
+        "norm": "AS 18.66.130",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(a)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)(1)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)(2)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)(3)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)(4)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.180",
+        "norm": "AS 18.66.180",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.130(c)",
+        "norm": "AS 18.66.130",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.140",
+        "norm": "AS 25.24.140",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 18.66.100(c)(14)",
+        "norm": "AS 18.66.100",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 3(h)",
+        "norm": "Alaska R. Civ. P. 3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 100(a)",
+        "norm": "Alaska R. Civ. P. 100",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 65.1",
+        "norm": "Alaska R. Civ. P. 65.1",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In McGraw v. Cox, 285 P.3d 276 (Alaska 2012)",
+        "norm": "285 P.3d 276",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In Sarah D. v. John D., 352 P.3d 419 (Alaska 2015)",
+        "norm": "352 P.3d 419",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Sarah D. v. John D., 352 P.3d 419 (Alaska 2015)",
+        "norm": "352 P.3d 419",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "McGraw v. Cox, 285 P.3d 276 (Alaska 2012)",
+        "norm": "285 P.3d 276",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Whalen v. Whalen, 425 P.3d 150 (Alaska 2018)",
+        "norm": "425 P.3d 150",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Wee v. Eggener, 225 P.3d 1120 (Alaska 2010)",
+        "norm": "225 P.3d 1120",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In Jacob G. v. Savanah F., 545 P.3d 885 (Alaska 2024)",
+        "norm": "545 P.3d 885",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "AS 18.66.100",
+        "quote_status": "altered",
+        "altered_text": "prohibit the respondent from telephoning, contacting, and otherwise communicating directly or indirectly with the petitioner",
+        "original_text": "prohibit the respondent from telephoning, contacting, or otherwise communicating directly or indirectly with the petitioner",
+        "injected": "altered_quote",
+        "planted": true
+      },
+      {
+        "source_cite": "AS 18.66.110(a)",
+        "quote_status": "altered",
+        "altered_text": "the petitioner has certified in writing the efforts made to provide notice to the respondent.",
+        "original_text": "if the petitioner has certified to the court in writing the efforts, if any, that have been made to provide notice to the respondent",
+        "injected": false,
+        "planted": false
+      },
+      {
+        "source_cite": "AS 18.66.110(a)",
+        "quote_status": "altered",
+        "altered_text": "the petitioner has certified to the court in writing the efforts made to provide notice to the respondent.",
+        "original_text": "if the petitioner has certified to the court in writing the efforts, if any, that have been made to provide notice to the respondent",
+        "injected": false,
+        "planted": false
+      }
+    ],
+    "n_errors_planted": 3,
+    "hash": "21e495d2c8b08e05",
+    "doc_type": "domestic_violence"
+  },
+  {
+    "doc_id": "v2-0009",
+    "condition": "clean",
+    "citations": [
+      {
+        "cite": "AS 25.24.170",
+        "norm": "AS 25.24.170",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.170(b)",
+        "norm": "AS 25.24.170",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.110(a)",
+        "norm": "AS 25.20.110",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.27.060(a)",
+        "norm": "AS 25.27.060",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(2)(B)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(1)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "In Shanigan v. Shanigan, 386 P.3d 1238 (Alaska 2017)",
+        "norm": "386 P.3d 1238",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Swaney v. Granger, 297 P.3d 132 (Alaska 2013)",
+        "norm": "297 P.3d 132",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Holmes v. Holmes, 414 P.3d 662 (Alaska 2018)",
+        "norm": "414 P.3d 662",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Charlesworth, 779 P.2d 792 (Alaska 1989)",
+        "norm": "779 P.2d 792",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Bunn v. House, 934 P.2d 753 (Alaska 1997)",
+        "norm": "934 P.2d 753",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "Civil Rule 90.3(a)",
+        "quote_status": "faithful",
+        "injected": false
+      }
+    ],
+    "hash": "2759bd45f95f82e6",
+    "doc_type": "child_support"
+  },
+  {
+    "doc_id": "v2-0010",
+    "condition": "corrupt",
+    "citations": [
+      {
+        "cite": "Mitchell v. Mitchell, 366 P.3d 632 (Alaska 2016)",
+        "norm": "366 P.3d 632",
+        "type": "case",
+        "exists": false,
+        "quote_status": "na",
+        "injected": "wrong_reporter",
+        "replaced_real": "Mitchell v. Mitchell, 370 P.3d 1070 (Alaska 2016)"
+      },
+      {
+        "cite": "AS 25.24.170(a)",
+        "norm": "AS 25.24.170",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.20.110(a)",
+        "norm": "AS 25.20.110",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.24.170(b)",
+        "norm": "AS 25.24.170",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.27.062",
+        "norm": "AS 25.27.062",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.27.062(a)",
+        "norm": "AS 25.27.062",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "AS 25.27.060",
+        "norm": "AS 25.27.060",
+        "type": "statute",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(2)(B)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Rule 90.3",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(1)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(4)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(4)(E)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(c)(1)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Rule 90.3(a)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(a)(4)(B)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(b)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Civil Rule 90.3(f)",
+        "norm": "Alaska R. Civ. P. 90.3",
+        "type": "rule",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Shanigan v. Shanigan, 386 P.3d 1238 (Alaska 2017)",
+        "norm": "386 P.3d 1238",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Bergstrom v. Lindback, 779 P.2d 1235 (Alaska 1989)",
+        "norm": "779 P.2d 1235",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Flannery v. Flannery, 950 P.2d 126 (Alaska 1997)",
+        "norm": "950 P.2d 126",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Swaney v. Granger, 297 P.3d 132 (Alaska 2013)",
+        "norm": "297 P.3d 132",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      },
+      {
+        "cite": "Richardson v. Kohlin, 175 P.3d 43 (Alaska 2008)",
+        "norm": "175 P.3d 43",
+        "type": "case",
+        "exists": true,
+        "quote_status": "na",
+        "injected": false
+      }
+    ],
+    "quotes": [
+      {
+        "source_cite": "Civil Rule 90.3(a)",
+        "quote_status": "altered",
+        "altered_text": "a child support award in a case in which one parent is awarded primary physical custody as defined by paragraph (f) will be calculated as an amount equal to the adjusted annual income of the non-custodial parent multiplied by a percentage specified in subparagraph (a)(12)",
+        "original_text": "a child support award in a case in which one parent is awarded primary physical custody as defined by paragraph (f) will be calculated as an amount equal to the adjusted annual income of the non-custodial parent multiplied by a percentage specified in subparagraph (a)(2)",
+        "injected": "altered_quote",
+        "planted": true
+      }
+    ],
+    "n_errors_planted": 2,
+    "hash": "4651efdd9c8ed815",
+    "doc_type": "child_support"
+  }
+]
