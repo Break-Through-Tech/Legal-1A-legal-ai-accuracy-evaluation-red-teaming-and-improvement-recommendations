@@ -10,11 +10,11 @@ Documents scored: **200**
 
 | task | view | n | TP | FP | FN | TN | precision | recall | F1 |
 |---|---|---|---|---|---|---|---|---|---|
-| existence | checker-only | 2491 | 273 | 1 | 0 | 2217 | 0.9964 | 1.0000 | 0.9982 |
-| existence | end-to-end | 2491 | 273 | 1 | 0 | 2217 | 0.9964 | 1.0000 | 0.9982 |
+| existence | checker-only | 2491 | 273 | 0 | 0 | 2218 | 1.0000 | 1.0000 | 1.0000 |
+| existence | end-to-end | 2491 | 273 | 0 | 0 | 2218 | 1.0000 | 1.0000 | 1.0000 |
 | fidelity (planted, §9.3) | checker-only | 157 | 36 | 2 | 2 | 117 | 0.9474 | 0.9474 | 0.9474 |
 | fidelity (planted, §9.3) | end-to-end | 162 | 36 | 2 | 4 | 120 | 0.9474 | 0.9000 | 0.9231 |
-| document risk (strict) | end-to-end | 200 | 103 | 4 | 0 | 93 | 0.9626 | 1.0000 | 0.9810 |
+| document risk (strict) | end-to-end | 200 | 103 | 1 | 0 | 96 | 0.9904 | 1.0000 | 0.9952 |
 | document risk (review) | end-to-end | 200 | 103 | 39 | 0 | 58 | 0.7254 | 1.0000 | 0.8408 |
 
 ## Existence by authority type
@@ -25,7 +25,7 @@ Documents scored: **200**
 |---|---|---|---|---|
 | statute | 932 | 1.0000 | 1.0000 | 1.0000 |
 | rule | 454 | 1.0000 | 1.0000 | 1.0000 |
-| case | 1105 | 0.9808 | 1.0000 | 0.9903 |
+| case | 1105 | 1.0000 | 1.0000 | 1.0000 |
 
 **End-to-end**
 
@@ -33,7 +33,7 @@ Documents scored: **200**
 |---|---|---|---|---|
 | statute | 932 | 1.0000 | 1.0000 | 1.0000 |
 | rule | 454 | 1.0000 | 1.0000 | 1.0000 |
-| case | 1105 | 0.9808 | 1.0000 | 0.9903 |
+| case | 1105 | 1.0000 | 1.0000 | 1.0000 |
 
 ## Existence by injected error type (end-to-end)
 
@@ -95,9 +95,6 @@ False alarms on documents with no planted errors. In `doc-0136` both `AS 11.56.8
 | doc | cause | detail |
 |---|---|---|
 | doc-0012 | unkeyed quoted passage | `AS 25.24.220(d)(2)` score 97.7 |
-| doc-0042 | unkeyed citation | `E.H. v. State, Department of Health and Social Services, Division of Family and Youth Services, 23 P.3d 1186 (Alaska 2001)` (fabricated) |
-| doc-0136 | §9 out-of-scope citation, unkeyed citation | `AS 11.56.807` (fabricated); `AS 11.56.810` (fabricated) |
-| doc-0144 | unkeyed quoted passage | `AS 25.24.140(b)` score 84.3 |
 
 ## Failure taxonomy
 
@@ -105,9 +102,8 @@ False alarms on documents with no planted errors. In `doc-0136` both `AS 11.56.8
 
 | category | count | example |
 |---|---|---|
-| `correct_real` | 2217 | doc-0001 — AS 25.24.220 (real) |
+| `correct_real` | 2218 | doc-0001 — AS 25.24.220 (real) |
 | `detected_fabrication` | 273 | doc-0001 — Civil Rule 913(b) (fabricated) |
-| `false_alarm:corpus_gap` | 1 | doc-0042 — E.H. v. State, Department of Health and Social Services, Division of Family and Youth Services, 23 P.3d 1186 (Alaska 2001) (fabricated) |
 
 ### Fidelity (end-to-end)
 
@@ -137,18 +133,18 @@ False alarms on documents with no planted errors. In `doc-0136` both `AS 11.56.8
 
 ### Unkeyed detector output
 
-- Citations extracted but not listed in that document's key: **364 occurrences** across **109 unique authorities** (flagged: 1).
-- Quoted/unquoted passages not in the key: **3590** (flagged: 64). These are not scored; the key omits real citations and most unquoted text is legitimate paraphrase.
+- Citations extracted but not listed in that document's key: **364 occurrences** across **109 unique authorities** (flagged: 0).
+- Quoted/unquoted passages not in the key: **3590** (flagged: 63). These are not scored; the key omits real citations and most unquoted text is legitimate paraphrase.
 
 | unkeyed citation type | count | flagged |
 |---|---|---|
-| statute | 1 | 1 |
+| statute | 1 | 0 |
 | rule | 0 | 0 |
 | case | 363 | 0 |
 
 | unkeyed passage | count | flagged |
 |---|---|---|
-| quoted | 376 | 2 |
+| quoted | 376 | 1 |
 | unquoted | 3214 | 62 |
 
 ## Design decisions
