@@ -4,6 +4,7 @@ Citation extraction, existence checking, quote-fidelity checking and a
 per-document hallucination-risk score for the ProseAI benchmark.
 """
 
+from .pipeline import analyze_document, check_citation, load_indexes, parse_case_citation
 from .extractor import extract_citations, extract_citations_from_text, normalize_citation
 # ADDED(2026-10-06): expose the case existence checker as part of the library API.
 from .existence import check_case_existence, load_corpus_name_index, load_corpus_reporter_index
@@ -24,6 +25,10 @@ from .statute_rule_existence import (
 from .unquoted_passages import extract_passages
 
 __all__ = [
+    "analyze_document",
+    "check_citation",
+    "load_indexes",
+    "parse_case_citation",
     # extraction
     "extract_citations",
     "extract_citations_from_text",
