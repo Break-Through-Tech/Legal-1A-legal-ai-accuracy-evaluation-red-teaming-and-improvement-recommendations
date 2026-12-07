@@ -56,7 +56,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Small label above headline | 100% Free & Private • Alaska Family Court | `landing.eyebrow` |
+| Small label above headline | Confidential • Alaska Family Court | `landing.eyebrow` |
 | Headline, line 1 (white) | File with confidence. | `landing.title[0]` |
 | Headline, line 2 (lime) | Catch citation errors in seconds. | `landing.title[1]` |
 | Paragraph | AI and manual drafting can introduce faulty case law or altered quotes. Instantly verify your custody, divorce, or support papers against Alaska statutes, court rules and cases before you submit them. | `landing.lead` |
@@ -115,7 +115,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Section heading | Three steps. No sign-up. | `landing.stepsTitle` |
+| Section heading | Three steps. | `landing.stepsTitle` |
 | Step 1 | **Upload**: A Word file, a PDF or pasted text. | `landing.steps[0]` |
 | Step 2 | **We check**: Every statute, rule, case and quote, against Alaska law. | `landing.steps[1]` |
 | Step 3 | **You fix**: See each problem in your document, with the real law beside it. | `landing.steps[2]` |
@@ -129,7 +129,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Heading | Your legal papers stay private. | `landing.privacyTitle` |
 | Point 1 | Your document is never saved. | `landing.privacy[0]` |
 | Point 2 | We never see your file's name. | `landing.privacy[1]` |
-| Point 3 | No account, no ads, no tracking. | `landing.privacy[2]` |
+| Point 3 | No ads, no tracking. | `landing.privacy[2]` |
 | Link | Read our privacy promise | `landing.privacyLink` |
 
 
@@ -139,9 +139,9 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Where | Text | Key |
 |---|---|---|
 | Heading | Ready when you are. | `landing.finalTitle` |
-| Paragraph | It's free, and it takes seconds. | `landing.finalLead` |
+| Paragraph | It takes seconds. | `landing.finalLead` |
 | Button | Check my document | `landing.cta` |
-| Floating pill text | Free. Private. Seconds. | `landing.pill` |
+| Floating pill text | Confidential. Fast. | `landing.pill` |
 | Floating pill button | Check now | `landing.pillCta` |
 
 
@@ -166,7 +166,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Text box placeholder | Paste the text of your court papers here. | `home.pastePlaceholder` |
 | Text box label (screen readers only) | Paste your document | `home.pasteLabel` |
 | Button (paste mode) | Check | `home.check` |
-| Three ticks | 100% Free · Zero Sign-Up · Files Never Saved | `home.trust` |
+| Three ticks | Confidential · Results in Seconds · Files Never Saved | `home.trust` |
 
 
 ### While checking
@@ -254,7 +254,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Small label | How it works | `howPage.eyebrow` |
 | Headline, line 1 (white) | From upload | `howPage.title[0]` |
 | Headline, line 2 (lime) | to answer in seconds. | `howPage.title[1]` |
-| Paragraph | No account, no waiting. Here's what happens to your papers, and what you'll see. | `howPage.lead` |
+| Paragraph | Here's what happens to your papers, and what you'll see. | `howPage.lead` |
 | Section heading | Three steps | `howPage.stepsTitle` |
 | Step 1 | **Upload your papers**: Drop in a Word file or PDF, or paste the text. Up to 25 MB. | `howPage.steps[0]` |
 | Step 2 | **We look up every citation**: Each statute, court rule and case is checked against Alaska law. | `howPage.steps[1]` |
@@ -294,7 +294,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Paragraph | Family court papers hold the most private details of your life. We built this to never keep them. | `privacyPage.lead` |
 | Promise 1 | **Never saved**: Your document is checked in memory and thrown away right after. | `privacyPage.promises[0]` |
 | Promise 2 | **No file name**: Only the file type (Word, PDF or text) is sent. Never its name. | `privacyPage.promises[1]` |
-| Promise 3 | **No account, no tracking**: No sign-up, no ads, no analytics. No outside fonts or scripts. | `privacyPage.promises[2]` |
+| Promise 3 | **No tracking**: No ads, no analytics. No outside fonts or scripts. | `privacyPage.promises[2]` |
 | Promise 4 | **Gone when you leave**: Results disappear when you close or reload the page. | `privacyPage.promises[3]` |
 | Section heading | What happens to your document | `privacyPage.flowTitle` |
 | Flow 1 | **Your device**: You choose a file. | `privacyPage.flow[0]` |

@@ -14,7 +14,7 @@ export const nav = {
 };
 
 export const landing = {
-  eyebrow: "100% Free & Private • Alaska Family Court",
+  eyebrow: "Confidential • Alaska Family Court",
   title: ["File with confidence.", "Catch citation errors in seconds."],
   lead: "AI and manual drafting can introduce faulty case law or altered quotes. Instantly verify your custody, divorce, or support papers against Alaska statutes, court rules and cases before you submit them.",
   cta: "Check my document",
@@ -49,7 +49,7 @@ export const landing = {
     { value: "0", label: "documents ever saved" },
   ],
 
-  stepsTitle: "Three steps. No sign-up.",
+  stepsTitle: "Three steps.",
   steps: [
     { title: "Upload", text: "A Word file, a PDF or pasted text." },
     { title: "We check", text: "Every statute, rule, case and quote, against Alaska law." },
@@ -60,14 +60,14 @@ export const landing = {
   privacy: [
     "Your document is never saved.",
     "We never see your file's name.",
-    "No account, no ads, no tracking.",
+    "No ads, no tracking.",
   ],
 
   privacyLink: "Read our privacy promise",
 
   finalTitle: "Ready when you are.",
-  finalLead: "It's free, and it takes seconds.",
-  pill: "Free. Private. Seconds.",
+  finalLead: "It takes seconds.",
+  pill: "Confidential. Fast.",
   pillCta: "Check now",
 
   // The sample results screen in the scroll preview (made-up example).
@@ -84,7 +84,7 @@ export const landing = {
 export const howPage = {
   eyebrow: "How it works",
   title: ["From upload", "to answer in seconds."],
-  lead: "No account, no waiting. Here's what happens to your papers, and what you'll see.",
+  lead: "Here's what happens to your papers, and what you'll see.",
 
   stepsTitle: "Three steps",
   steps: [
@@ -149,7 +149,7 @@ export const privacyPage = {
   promises: [
     { title: "Never saved", text: "Your document is checked in memory and thrown away right after." },
     { title: "No file name", text: "Only the file type (Word, PDF or text) is sent. Never its name." },
-    { title: "No account, no tracking", text: "No sign-up, no ads, no analytics. No outside fonts or scripts." },
+    { title: "No tracking", text: "No ads, no analytics. No outside fonts or scripts." },
     { title: "Gone when you leave", text: "Results disappear when you close or reload the page." },
   ],
 
@@ -187,7 +187,7 @@ export const home = {
   pasteLabel: "Paste your document",
   pastePlaceholder: "Paste the text of your court papers here.",
   check: "Check",
-  trust: ["100% Free", "Zero Sign-Up", "Files Never Saved"],
+  trust: ["Confidential", "Results in Seconds", "Files Never Saved"],
 };
 
 export const checking = {
