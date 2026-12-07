@@ -181,7 +181,7 @@ function Details({ finding }: { finding: Finding }) {
           return (
             <li key={cite}>
               <span className="cite">{cite}</span>
-              <CopyButton text={cite} label="Copy" />
+              <CopyButton text={cite} label={results.copy} />
             </li>
           );
         })}
@@ -250,7 +250,7 @@ function DocumentView({ report, activeCard, cardOf, onMarkClick }: {
     <section className="document" aria-label={results.documentTitle}>
       <h2 className="document-title">
         {results.documentTitle}
-        {marked > 0 && <span className="muted small"> · {plural(marked, "mark", "marks")}</span>}
+        {marked > 0 && <span className="muted small"> · {plural(marked, results.mark, results.marks)}</span>}
       </h2>
       <div className="paper glass">
         {report.paragraphs.map((text, idx) => {

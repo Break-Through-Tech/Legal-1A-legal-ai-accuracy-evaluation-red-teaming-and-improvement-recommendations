@@ -41,8 +41,8 @@ export function App() {
 
   const reset = () => { setState({ phase: "idle" }); window.scrollTo(0, 0); };
 
-  if (route === "#/how") return <Page><HowItWorks /></Page>;
-  if (route === "#/privacy") return <Page><Privacy /></Page>;
+  if (route === "#/how") return <Page tone="dark"><HowItWorks /></Page>;
+  if (route === "#/privacy") return <Page tone="dark"><Privacy /></Page>;
   if (route !== "#/check") return <Page tone="dark"><Landing /></Page>;
 
   return (

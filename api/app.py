@@ -86,14 +86,21 @@ class ApiError(Exception):
 class RateLimiter:
     """At most `limit` events per client in any `window` seconds, kept in memory."""
 
+    # How often idle clients are forgotten. With the default 10-minute window,
+    # an address is held at most about 11 minutes after its last check
+    # (the privacy page says "about 10 minutes").
+    SWEEP_SECONDS = 60
+
     def __init__(self, limit: int, window: float):
         self.limit, self.window = limit, window
         self.events: dict[str, deque] = {}
+        self.last_sweep = 0.0
 
     def allow(self, client: str, now: float | None = None) -> bool:
         now = time.monotonic() if now is None else now
-        if len(self.events) > 10_000:  # forget idle clients so memory stays bounded
+        if now - self.last_sweep >= self.SWEEP_SECONDS:  # forget idle clients
             self.events = {k: v for k, v in self.events.items() if v and v[-1] > now - self.window}
+            self.last_sweep = now
         times = self.events.setdefault(client, deque())
         while times and times[0] <= now - self.window:
             times.popleft()

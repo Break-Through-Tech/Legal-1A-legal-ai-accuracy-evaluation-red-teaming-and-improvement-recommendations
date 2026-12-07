@@ -40,6 +40,14 @@ def test_rate_limiter_allows_up_to_limit_then_refuses():
     assert limiter.allow("b", now=2)  # other clients are separate
 
 
+def test_rate_limiter_forgets_idle_clients():
+    limiter = RateLimiter(limit=5, window=600)
+    limiter.allow("a", now=0)
+    limiter.allow("b", now=700)  # a sweep runs: "a" has been idle longer than the window
+    assert "a" not in limiter.events
+    assert "b" in limiter.events
+
+
 def test_rate_limiter_forgets_old_events():
     limiter = RateLimiter(limit=1, window=60)
     assert limiter.allow("a", now=0)

@@ -8,7 +8,7 @@ From the repository root:
 
 ```
 python -m pip install -r api/requirements.txt
-python -m uvicorn api.app:app --port 8000
+python -m uvicorn api.app:app --port 8000 --no-access-log
 ```
 
 `GET /health` returns `{"status": "ok"}` once the corpus is loaded.
@@ -64,9 +64,11 @@ Every error is `{"error": {"code", "message"}}`. The message is written for the 
 - The browser sends the file type, never the file name.
 - Logs record the type, size, time taken and verdict, never document text.
 - Every response has `Cache-Control: no-store`.
+- Run uvicorn with `--no-access-log`. Its access log would write every visitor's IP address, and the privacy page promises addresses are never written down.
+- The rate limiter keeps IP addresses in memory only. It forgets an address about 10 minutes after that address's last check, as the privacy page says.
 
 ## Capacity
 
-A typical check takes about 0.6 s and uses one CPU. Checks are CPU-bound Python, so one worker process runs about one at a time, whatever `MAX_CONCURRENT_CHECKS` is set to. To serve more people at once, run more processes, for example `python -m uvicorn api.app:app --workers 4`. Each process holds its own copy of the corpus and its own rate-limit counts.
+A typical check takes about 0.6 s and uses one CPU. Checks are CPU-bound Python, so one worker process runs about one at a time, whatever `MAX_CONCURRENT_CHECKS` is set to. To serve more people at once, run more processes, for example `python -m uvicorn api.app:app --workers 4 --no-access-log`. Each process holds its own copy of the corpus and its own rate-limit counts.
 
 Measured: 200 benchmark documents sent four at a time to one worker finished in 133 s. The median response took 2.0 s and the slowest 7.2 s, including time spent waiting in the queue.

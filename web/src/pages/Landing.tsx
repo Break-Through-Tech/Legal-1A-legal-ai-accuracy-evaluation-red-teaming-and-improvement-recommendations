@@ -49,20 +49,16 @@ export function Landing() {
               <div className="mock-side">
                 <div className="mock-verdict">
                   <SeverityIcon severity="problem" />
-                  <strong>3 problems found</strong>
+                  <strong>{landing.mock.verdict}</strong>
                 </div>
-                <div className="mock-card">
-                  <span className="mock-label">Not found</span>
-                  <span className="mock-cite">AS 25.24.946</span>
-                </div>
-                <div className="mock-card">
-                  <span className="mock-label">Wrong citation number</span>
-                  <span className="mock-cite">Doe v. Roe, 123 P.3d 456</span>
-                </div>
-                <div className="mock-card">
-                  <span className="mock-label">Quote doesn't match the law</span>
-                  <span className="mock-cite">“… <s>may</s> <ins>shall</ins> consider …”</span>
-                </div>
+                {landing.mock.cards.map((c, i) => (
+                  <div className="mock-card" key={c.label}>
+                    <span className="mock-label">{c.label}</span>
+                    <span className="mock-cite">
+                      {i === 2 ? <>“… <s>may</s> <ins>shall</ins> consider …”</> : c.cite}
+                    </span>
+                  </div>
+                ))}
               </div>
               <div className="mock-paper">
                 <p>Custody is decided in the best interests of the child under{" "}
@@ -132,7 +128,7 @@ export function Landing() {
               <li key={item}><SeverityIcon severity="ok" /> {item}</li>
             ))}
           </ul>
-          <a href="#/privacy" className="text-link">Read our privacy promise <Arrow /></a>
+          <a href="#/privacy" className="text-link">{landing.privacyLink} <Arrow /></a>
         </div>
       </section>
 

@@ -7,7 +7,7 @@ The page people use to check their family-court papers. It sends the document to
 Start the API first (from the repository root, see `api/README.md`):
 
 ```
-python -m uvicorn api.app:app --port 8000
+python -m uvicorn api.app:app --port 8000 --no-access-log
 ```
 
 Then the site (first time only: `npm install --prefix web`):

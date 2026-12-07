@@ -63,10 +63,117 @@ export const landing = {
     "No account, no ads, no tracking.",
   ],
 
+  privacyLink: "Read our privacy promise",
+
   finalTitle: "Ready when you are.",
   finalLead: "It's free, and it takes seconds.",
   pill: "Free. Private. Seconds.",
   pillCta: "Check now",
+
+  // The sample results screen in the scroll preview (made-up example).
+  mock: {
+    verdict: "3 problems found",
+    cards: [
+      { label: "Not found", cite: "AS 25.24.946" },
+      { label: "Wrong citation number", cite: "Doe v. Roe, 123 P.3d 456" },
+      { label: "Quote doesn't match the law", cite: "" }, // shows: "… may shall consider …"
+    ],
+  },
+};
+
+export const howPage = {
+  eyebrow: "How it works",
+  title: ["From upload", "to answer in seconds."],
+  lead: "No account, no waiting. Here's what happens to your papers, and what you'll see.",
+
+  stepsTitle: "Three steps",
+  steps: [
+    {
+      title: "Upload your papers",
+      text: "Drop in a Word file or PDF, or paste the text. Up to 5 MB.",
+    },
+    {
+      title: "We look up every citation",
+      text: "Each statute, court rule and case is checked against Alaska law.",
+    },
+    {
+      title: "We compare every quote",
+      text: "Quoted law is compared word by word with the real text.",
+    },
+  ],
+
+  seeTitle: "What you'll see",
+  see: [
+    { tone: "problem", label: "Not found", text: "The law or case isn't in Alaska law. It may be made up." },
+    { tone: "problem", label: "Wrong citation number", text: "The case is real, but its number is wrong. We show the right one." },
+    { tone: "problem", label: "Quote doesn't match", text: "Words in quotation marks differ from the law. We show both." },
+    { tone: "review", label: "Worded differently", text: "Copied wording with small changes. Usually fine." },
+    { tone: "info", label: "Couldn't check", text: "Outside Alaska family law, so not checked." },
+  ],
+
+  coverTitle: "What it covers",
+  coverLead: `Alaska family law, as of ${LAW_AS_OF}.`,
+  cover: [
+    "Alaska Statutes Title 25",
+    "Domestic violence: AS 18.65 and 18.66",
+    "Alaska Civil Rules",
+    "Alaska Evidence Rules",
+    "Alaska family-law court decisions",
+  ],
+
+  accuracyTitle: "How well it works",
+  accuracyLead: "We tested it on 200 sample family-court documents.",
+  accuracy: [
+    { value: "103/103", label: "documents with bad citations flagged" },
+    { value: "1/97", label: "clean documents flagged by mistake" },
+  ],
+  accuracyNote: "It reliably catches words added to a quote. It can miss smaller changes, like one word swapped for another. Compare important quotes with the law yourself.",
+
+  limitsTitle: "What it doesn't do",
+  limits: [
+    "Check whether the law supports your argument.",
+    "Check law from other states, or federal law.",
+    "Give legal advice.",
+  ],
+  helpText: "For help with your case, the Family Law Self-Help Center has free forms and guidance.",
+
+  finalTitle: "Try it on your papers.",
+  cta: "Check my document",
+};
+
+export const privacyPage = {
+  eyebrow: "Privacy",
+  title: ["Your case", "stays yours."],
+  lead: "Family court papers hold the most private details of your life. We built this to never keep them.",
+
+  promises: [
+    { title: "Never saved", text: "Your document is checked in memory and thrown away right after." },
+    { title: "No file name", text: "Only the file type (Word, PDF or text) is sent. Never its name." },
+    { title: "No account, no tracking", text: "No sign-up, no ads, no analytics. No outside fonts or scripts." },
+    { title: "Gone when you leave", text: "Results disappear when you close or reload the page." },
+  ],
+
+  flowTitle: "What happens to your document",
+  flow: [
+    { title: "Your device", text: "You choose a file." },
+    { title: "Our checker", text: "Read in memory. Never written to disk." },
+    { title: "Your results", text: "Sent back to your screen." },
+    { title: "Deleted", text: "Nothing is kept." },
+  ],
+
+  logsTitle: "What our server writes down",
+  logged: {
+    title: "Logged",
+    items: ["File type and size", "How long the check took", "Whether problems were found"],
+  },
+  notLogged: {
+    title: "Never logged",
+    items: ["Any text from your document", "Names, addresses or case details", "Your file's name"],
+  },
+  ipNote: "To stop abuse, your internet address is held in memory for about 10 minutes to count checks. It's never written down.",
+
+  finalTitle: "Check with peace of mind.",
+  cta: "Check my document",
 };
 
 export const home = {
@@ -122,12 +229,15 @@ export const results = {
   helpLink: "Family Law Self-Help Center",
   showInDocument: "Show in document",
   appears: (n: number) => `Appears ${n} times`,
+  copy: "Copy",
   copyLaw: "Copy the law's wording",
   copied: "Copied",
   yourDocument: "Your document",
   lawSays: "The law says",
   added: "not in the law",
   missing: "left out",
+  mark: "mark",
+  marks: "marks",
 };
 
 export const STATUS_LABEL: Record<Status, string> = {
