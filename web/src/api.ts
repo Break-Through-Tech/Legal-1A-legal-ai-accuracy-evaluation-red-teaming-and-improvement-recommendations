@@ -49,7 +49,7 @@ export interface Report {
   coverage: { jurisdiction: string; areas: string };
 }
 
-export const MAX_UPLOAD_MB = 5;
+export const MAX_UPLOAD_MB = 25;
 export const MAX_TEXT_CHARS = 200_000;
 export const FILE_TYPES = ["docx", "pdf", "txt"] as const;
 
@@ -63,38 +63,51 @@ export function fileType(name: string): string | null {
   return (FILE_TYPES as readonly string[]).includes(ext) ? ext : null;
 }
 
-async function post(path: string, init: RequestInit): Promise<Report> {
-  let response: Response;
-  try {
-    response = await fetch(`${API_URL}${path}`, { method: "POST", ...init });
-  } catch {
-    throw new CheckError("We couldn't reach the checker. Check your internet connection and try again.");
-  }
-  let body: unknown = null;
-  try {
-    body = await response.json();
-  } catch {
-    // fall through to the generic message
-  }
-  if (!response.ok) {
-    const message = (body as { error?: { message?: string } } | null)?.error?.message;
-    throw new CheckError(message ?? "Something went wrong. Try again.");
-  }
-  return body as Report;
+export const PASTE_TIP = "Open the file, copy all of its text, and choose “Paste text instead.”";
+
+/** Called with the share of the upload sent so far, from 0 to 1. */
+export type OnProgress = (sent: number) => void;
+
+// XMLHttpRequest rather than fetch: only it reports upload progress.
+function post(path: string, body: Blob | string, contentType: string, onProgress?: OnProgress): Promise<Report> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${API_URL}${path}`);
+    xhr.setRequestHeader("Content-Type", contentType);
+    xhr.responseType = "text";
+    if (onProgress) {
+      xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      xhr.upload.onload = () => onProgress(1);
+    }
+    xhr.onerror = () =>
+      reject(new CheckError("We couldn't reach the checker. Check your internet connection and try again."));
+    xhr.onload = () => {
+      let parsed: unknown = null;
+      try {
+        parsed = JSON.parse(xhr.responseText);
+      } catch {
+        // fall through to the generic message
+      }
+      if (xhr.status < 200 || xhr.status >= 300) {
+        const message = (parsed as { error?: { message?: string } } | null)?.error?.message;
+        reject(new CheckError(message ?? "Something went wrong. Try again."));
+      } else {
+        resolve(parsed as Report);
+      }
+    };
+    xhr.send(body);
+  });
 }
 
 /** Check a file. Only its type is sent, never its name. */
-export function checkFile(file: File): Promise<Report> {
+export function checkFile(file: File, onProgress?: OnProgress): Promise<Report> {
   const type = fileType(file.name);
   if (!type) return Promise.reject(new CheckError("Upload a Word (.docx), PDF or text file."));
   if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
-    return Promise.reject(new CheckError(`The file is too big. The limit is ${MAX_UPLOAD_MB} MB.`));
+    return Promise.reject(new CheckError(`The file is too big. The limit is ${MAX_UPLOAD_MB} MB. ${PASTE_TIP}`));
   }
   if (file.size === 0) return Promise.reject(new CheckError("The file is empty."));
-  return post(`/check/file?type=${type}`, {
-    body: file,
-    headers: { "Content-Type": "application/octet-stream" },
-  });
+  return post(`/check/file?type=${type}`, file, "application/octet-stream", onProgress);
 }
 
 export function checkText(text: string): Promise<Report> {
@@ -104,8 +117,5 @@ export function checkText(text: string): Promise<Report> {
       new CheckError(`The text is too long. The limit is ${MAX_TEXT_CHARS.toLocaleString()} characters.`),
     );
   }
-  return post("/check/text", {
-    body: JSON.stringify({ text }),
-    headers: { "Content-Type": "application/json" },
-  });
+  return post("/check/text", JSON.stringify({ text }), "application/json");
 }

@@ -160,7 +160,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Paragraph | Catch invalid statutes, misquoted passages, and non-existent cases automatically before submitting your Alaska family law filing. | `home.lead` |
 | Drop area | Drop your document here | `home.drop` |
 | Button | Choose a file | `home.choose` |
-| Small print | Word, PDF or text · up to 5 MB | `home.types` |
+| Small print | Word, PDF or text · up to 25 MB | `home.types` |
 | Link (upload mode) | Paste text instead | `home.pasteToggle` |
 | Link (paste mode) | Upload a file instead | `home.fileToggle` |
 | Text box placeholder | Paste the text of your court papers here. | `home.pastePlaceholder` |
@@ -174,6 +174,8 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
+| Heading while a file uploads | Uploading… {n}% | `checking.uploading` |
+| Paragraph while a file uploads | Large files can take a minute on a slow connection. Pasting the text is faster. | `checking.uploadingDetail` |
 | Heading | Checking your document… | `checking.title` |
 | Paragraph | Looking up every citation and quote in Alaska law. | `checking.detail` |
 
@@ -254,7 +256,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Headline, line 2 (lime) | to answer in seconds. | `howPage.title[1]` |
 | Paragraph | No account, no waiting. Here's what happens to your papers, and what you'll see. | `howPage.lead` |
 | Section heading | Three steps | `howPage.stepsTitle` |
-| Step 1 | **Upload your papers**: Drop in a Word file or PDF, or paste the text. Up to 5 MB. | `howPage.steps[0]` |
+| Step 1 | **Upload your papers**: Drop in a Word file or PDF, or paste the text. Up to 25 MB. | `howPage.steps[0]` |
 | Step 2 | **We look up every citation**: Each statute, court rule and case is checked against Alaska law. | `howPage.steps[1]` |
 | Step 3 | **We compare every quote**: Quoted law is compared word by word with the real text. | `howPage.steps[2]` |
 | Section heading | What you'll see | `howPage.seeTitle` |
@@ -324,10 +326,12 @@ These appear on the error screen. Some come from the browser before anything is 
 | When | Text | Where |
 |---|---|---|
 | Wrong file type | Upload a Word (.docx), PDF or text file. | `web/src/api.ts`, `api/app.py`, `src/citation_extractor/check.py` |
-| File over 5 MB | The file is too big. The limit is 5 MB. | `web/src/api.ts`, `api/app.py` |
+| File over 25 MB | The file is too big. The limit is 25 MB. Open the file, copy all of its text, and choose “Paste text instead.” | `web/src/api.ts`, `api/app.py` |
 | Empty file | The file is empty. | `web/src/api.ts`, `api/app.py` |
 | Empty paste | Paste the text of your document. | `web/src/api.ts`, `api/app.py`, `check.py` |
 | Pasted text too long | The text is too long. The limit is 200,000 characters. | `web/src/api.ts`, `api/app.py` |
+| Uploaded file has too much text | This document is too long to check. The limit is about 100 pages (200,000 characters). Try checking it in parts. | `api/app.py` |
+| Too many people checking at once | The checker is busy. Try again in a minute. | `api/app.py` |
 | Can't reach the server | We couldn't reach the checker. Check your internet connection and try again. | `web/src/api.ts` |
 | Broken Word file | Couldn't open this Word file. Try saving it again, or paste the text. | `check.py` |
 | Broken PDF | Couldn't open this PDF. Paste the text instead. | `check.py` |

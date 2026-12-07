@@ -120,7 +120,8 @@ def main() -> int:
         ("wrong file type", post_file(client, b"\x89PNG\r\n\x1a\n" + b"0" * 100, "png"), 415, "unsupported_type"),
         ("empty file", post_file(client, b"", "txt"), 400, "empty"),
         ("damaged Word file", post_file(client, b"not a zip", "docx"), 400, "unreadable"),
-        ("file over 5 MB", post_file(client, b"a " * (3 * 1024 * 1024), "txt"), 413, "too_large"),
+        ("file over 25 MB", post_file(client, b"a " * (13 * 1024 * 1024), "txt"), 413, "too_large"),
+        ("uploaded file with too much text", post_file(client, b"word " * 50_000, "txt"), 413, "too_long"),
         ("text over the limit", post_text(client, json.dumps({"text": "a" * 200_001}).encode()), 413, "too_large"),
         ("malformed text request", post_text(client, b"not json"), 400, "bad_request"),
     ]

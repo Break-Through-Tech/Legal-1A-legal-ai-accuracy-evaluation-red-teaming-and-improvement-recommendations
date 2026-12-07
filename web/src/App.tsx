@@ -9,7 +9,7 @@ import { Landing } from "./pages/Landing";
 
 type State =
   | { phase: "idle" }
-  | { phase: "checking" }
+  | { phase: "checking"; sent?: number } // sent: share of a file uploaded, 0 to 1
   | { phase: "done"; report: Report }
   | { phase: "error"; message: string };
 
@@ -27,6 +27,10 @@ export function App() {
   const route = useRoute();
   // Results live only in memory: a reload or close forgets them.
   const [state, setState] = useState<State>({ phase: "idle" });
+
+  // Only show the bar for uploads still under way; a fast one goes straight to "Checking".
+  const onProgress = (sent: number) =>
+    setState((s) => (s.phase === "checking" ? { phase: "checking", sent } : s));
 
   async function run(check: () => Promise<Report>) {
     setState({ phase: "checking" });
@@ -48,13 +52,26 @@ export function App() {
   return (
     <Page>
       {state.phase === "idle" && (
-        <Upload onFile={(file) => run(() => checkFile(file))} onText={(text) => run(() => checkText(text))} />
+        <Upload onFile={(file) => run(() => checkFile(file, onProgress))} onText={(text) => run(() => checkText(text))} />
       )}
       {state.phase === "checking" && (
         <section className="status glass" role="status" aria-live="polite">
           <div className="spinner" aria-hidden="true" />
-          <h1>{checking.title}</h1>
-          <p className="muted">{checking.detail}</p>
+          {state.sent !== undefined && state.sent < 1 ? (
+            <>
+              <h1>{checking.uploading(Math.round(state.sent * 100))}</h1>
+              <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100}
+                aria-valuenow={Math.round(state.sent * 100)}>
+                <span style={{ width: `${state.sent * 100}%` }} />
+              </div>
+              <p className="muted">{checking.uploadingDetail}</p>
+            </>
+          ) : (
+            <>
+              <h1>{checking.title}</h1>
+              <p className="muted">{checking.detail}</p>
+            </>
+          )}
         </section>
       )}
       {state.phase === "error" && (

@@ -117,7 +117,32 @@ def test_file_too_large():
     with _client(max_upload_bytes=1000) as c:
         response = c.post("/check/file?type=txt", content=b"a" * 1001)
     assert response.status_code == 413
-    assert "too big" in response.json()["error"]["message"]
+    message = response.json()["error"]["message"]
+    assert "too big" in message and "Paste text instead" in message
+
+
+@pytest.mark.integration
+def test_uploaded_file_with_too_much_text_is_refused():
+    with _client(max_text_chars=10) as c:
+        response = c.post("/check/file?type=txt", content=b"See AS 25.24.150 and more words.")
+    assert response.status_code == 413
+    assert response.json()["error"]["code"] == "too_long"
+    assert "in parts" in response.json()["error"]["message"]
+
+
+@pytest.mark.integration
+def test_too_many_open_requests_are_refused_with_cors():
+    with _client(max_in_flight=0) as c:
+        response = c.post("/check/text", json={"text": "See AS 25.24.150."},
+                          headers={"Origin": "http://localhost:5173"})
+        assert c.get("/health").status_code == 200  # only /check/ is limited
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "busy"
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_default_upload_limit_is_25_mb():
+    assert Settings().max_upload_bytes == 25 * 1024 * 1024
 
 
 @pytest.mark.integration

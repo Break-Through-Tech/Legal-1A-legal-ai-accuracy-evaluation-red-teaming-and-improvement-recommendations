@@ -90,7 +90,7 @@ export const howPage = {
   steps: [
     {
       title: "Upload your papers",
-      text: "Drop in a Word file or PDF, or paste the text. Up to 5 MB.",
+      text: "Drop in a Word file or PDF, or paste the text. Up to 25 MB.",
     },
     {
       title: "We look up every citation",
@@ -181,7 +181,7 @@ export const home = {
   lead: "Catch invalid statutes, misquoted passages, and non-existent cases automatically before submitting your Alaska family law filing.",
   drop: "Drop your document here",
   choose: "Choose a file",
-  types: "Word, PDF or text · up to 5 MB",
+  types: "Word, PDF or text · up to 25 MB",
   pasteToggle: "Paste text instead",
   fileToggle: "Upload a file instead",
   pasteLabel: "Paste your document",
@@ -191,6 +191,8 @@ export const home = {
 };
 
 export const checking = {
+  uploading: (percent: number) => `Uploading… ${percent}%`,
+  uploadingDetail: "Large files can take a minute on a slow connection. Pasting the text is faster.",
   title: "Checking your document…",
   detail: "Looking up every citation and quote in Alaska law.",
 };

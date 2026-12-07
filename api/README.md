@@ -37,10 +37,11 @@ Every error is `{"error": {"code", "message"}}`. The message is written for the 
 | Status | Code | When |
 |---|---|---|
 | 400 | `unreadable`, `empty`, `bad_request` | the file can't be read (scanned PDF, broken file) or the body is wrong |
-| 413 | `too_large` | over `MAX_UPLOAD_MB` or `MAX_TEXT_CHARS` |
+| 413 | `too_large` | over `MAX_UPLOAD_MB`, or pasted text over `MAX_TEXT_CHARS` |
+| 413 | `too_long` | an uploaded file whose text is over `MAX_TEXT_CHARS` |
 | 415 | `unsupported_type` | not docx, pdf or txt |
 | 429 | `rate_limited` | over `RATE_LIMIT` checks per `RATE_WINDOW_SECONDS` |
-| 503 | `busy` | every check slot stayed full for `QUEUE_WAIT_SECONDS` |
+| 503 | `busy` | every check slot stayed full for `QUEUE_WAIT_SECONDS`, or `MAX_IN_FLIGHT` requests are already open |
 | 504 | `timeout` | one check ran past `CHECK_TIMEOUT_SECONDS` |
 | 500 | `internal` | a bug; the traceback is logged, without document text |
 
@@ -50,8 +51,9 @@ Every error is `{"error": {"code", "message"}}`. The message is written for the 
 |---|---|---|
 | `ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:3000` | the website's origin(s) |
 | `CORPUS_DIR` | `data/corpus` | |
-| `MAX_UPLOAD_MB` | `5` | |
-| `MAX_TEXT_CHARS` | `200000` | |
+| `MAX_UPLOAD_MB` | `25` | photos in a file count toward this, though only its text is checked |
+| `MAX_TEXT_CHARS` | `200000` | pasted text, and the text read from an uploaded file (about 100 pages) |
+| `MAX_IN_FLIGHT` | `8` | check requests open at once; each holds its file in memory, so memory use is up to about this × `MAX_UPLOAD_MB` |
 | `CHECK_TIMEOUT_SECONDS` | `30` | |
 | `MAX_CONCURRENT_CHECKS` | `2` | per worker process |
 | `QUEUE_WAIT_SECONDS` | `10` | |
