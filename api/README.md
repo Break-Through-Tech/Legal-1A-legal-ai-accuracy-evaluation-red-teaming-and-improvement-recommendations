@@ -72,3 +72,13 @@ Every error is `{"error": {"code", "message"}}`. The message is written for the 
 A typical check takes about 0.6 s and uses one CPU. Checks are CPU-bound Python, so one worker process runs about one at a time, whatever `MAX_CONCURRENT_CHECKS` is set to. To serve more people at once, run more processes, for example `python -m uvicorn api.app:app --workers 4 --no-access-log`. Each process holds its own copy of the corpus and its own rate-limit counts.
 
 Measured: 200 benchmark documents sent four at a time to one worker finished in 133 s. The median response took 2.0 s and the slowest 7.2 s, including time spent waiting in the queue.
+
+## End-to-end test
+
+Sends all 200 benchmark documents through the API the way the website does, and checks the verdicts, that the API matches the library, pasted text, error cases and privacy headers. It fails if more corrupt documents are missed or more clean ones are flagged than today (103/103 caught, 1/97 false alarms). It takes about 3 minutes.
+
+```
+python scripts/evaluate_website.py
+```
+
+Add `--url http://localhost:8000` to test a running server; start that server with `RATE_LIMIT=5000`, or it stops after 30 checks.
