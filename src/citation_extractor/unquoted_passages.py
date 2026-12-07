@@ -30,7 +30,7 @@ from __future__ import annotations
 import re
 from difflib import SequenceMatcher
 
-from .quote_extractor import CITATION_PATTERNS, extract_quotes
+from .quote_extractor import CITATION_PATTERNS, extract_quotes_from_paragraphs
 # CHANGED (2026-11-17): also imports check_quote and locate_sources.
 from .quote_fidelity import LIST_MARKER_RE, _PUNCT_MAP, check_quote
 from .source_lookup import get_source_text, locate_sources
@@ -230,7 +230,16 @@ def extract_passages(docx_path: str, corpus: dict[str, str], doc_id: str | None 
     """
     from docx import Document
 
-    quotes = extract_quotes(docx_path, doc_id)
+    paragraphs = [p.text for p in Document(docx_path).paragraphs]
+    return extract_passages_from_paragraphs(paragraphs, corpus, doc_id)
+
+
+# ADDED (2026-12-07): paragraph-list version, so pasted text and PDFs use the same logic.
+def extract_passages_from_paragraphs(
+    paragraphs: list[str], corpus: dict[str, str], doc_id: str | None = None
+) -> list[dict]:
+    """extract_passages for a document already split into paragraphs (index = position in the list)."""
+    quotes = extract_quotes_from_paragraphs(paragraphs, doc_id)
     # CHANGED (2026-11-17): an unresolved cite now gets its source by content (was "no_source").
     results = []
     for q in quotes:
@@ -241,7 +250,6 @@ def extract_passages(docx_path: str, corpus: dict[str, str], doc_id: str | None 
                 item["citation"] = located[0]
         results.append(item)
 
-    paragraphs = [p.text for p in Document(docx_path).paragraphs]
     for idx, text in enumerate(paragraphs):
         # CHANGED (2026-11-17): skip blank paragraphs when looking back (doc-0061).
         previous = next((paragraphs[j] for j in range(idx - 1, -1, -1) if paragraphs[j].strip()), "")

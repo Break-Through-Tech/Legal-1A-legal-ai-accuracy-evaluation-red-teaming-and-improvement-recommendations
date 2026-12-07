@@ -112,9 +112,15 @@ def extract_quotes(docx_path: str, doc_id: str | None = None) -> list[dict]:
     """
     from docx import Document
 
+    paragraphs = [p.text for p in Document(docx_path).paragraphs]
+    return extract_quotes_from_paragraphs(paragraphs, doc_id)
+
+
+# ADDED (2026-12-07): paragraph-list version, so pasted text and PDFs use the same logic.
+def extract_quotes_from_paragraphs(paragraphs: list[str], doc_id: str | None = None) -> list[dict]:
+    """extract_quotes for a document already split into paragraphs (index = position in the list)."""
     results = []
-    for idx, paragraph in enumerate(Document(docx_path).paragraphs):
-        text = paragraph.text
+    for idx, text in enumerate(paragraphs):
         for quote in find_quotes(text):
             if not is_legal_quote(quote, text):
                 continue

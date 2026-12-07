@@ -10,6 +10,8 @@ from .existence import check_case_existence, load_corpus_name_index, load_corpus
 # ADDED(2026-10-27): expose the Checkpoint 2 modules (statute/rule existence, quote
 #   fidelity, document risk). Was: only the Milestone 1 entry points were exported.
 from .case_parser import extract_document
+# ADDED(2026-12-07): one-call document check for the website (check.py).
+from .check import Checker, UnreadableDocument, check_document, check_text, load_checker
 from .document_risk import RISK_THRESHOLD, assess_document, existence_findings, quote_findings
 from .labels import FABRICATED, OUT_OF_SCOPE, REAL, WRONG_REPORTER
 from .quote_fidelity import check_quote
@@ -24,6 +26,12 @@ from .statute_rule_existence import (
 from .unquoted_passages import extract_passages
 
 __all__ = [
+    # whole-document check
+    "check_document",
+    "check_text",
+    "load_checker",
+    "Checker",
+    "UnreadableDocument",
     # extraction
     "extract_citations",
     "extract_citations_from_text",
