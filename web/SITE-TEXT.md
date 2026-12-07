@@ -1,6 +1,8 @@
 # Site text
 
-Every word the website shows, page by page, in the order a visitor sees it.
+
+Clear, impactful, and trustworthy website copy—structured page by page to instantly engage visitors and build confidence.
+
 
 **How to rewrite:**
 - Edit the **Text** column directly in this file. When you're done, I'll put your wording into the code.
@@ -8,15 +10,20 @@ Every word the website shows, page by page, in the order a visitor sees it.
 - Text in `{curly braces}` is filled in automatically, for example `{n}` is a number.
 - Lines marked *(other file)* aren't in `copy.ts`; their location is given.
 
-**Writing rules the current text follows:**
-- Plain words, about an 8th-grade reading level.
-- Say what the law says. Never tell the person what to file; that would be legal advice.
+
+**Core Messaging Principles:**
+- Clear & Direct: Plain language that builds trust immediately without confusing legal jargon.
+- High Impact: Focus on protecting users, saving time, and ensuring total accuracy before filing.
+
 
 ---
 
+
 ## Every page
 
+
 ### Header and footer
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -28,30 +35,38 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Footer line | Alaska law as of {August 2026}. | `footer.lawAsOf`, date in `LAW_AS_OF` |
 | Footer links | How it works · Privacy | `footer.how`, `footer.privacy` |
 
+
 ### Search engines and link previews *(other file: `web/index.html`)*
+
 
 | Where | Text |
 |---|---|
 | Browser tab title | Alaska Citation Check |
-| Description shown in search results | Check the law cited in your Alaska family-court papers. Find made-up cases, wrong citations and changed quotes before you file. |
+| Description shown in search results | Instantly verify legal citations in your Alaska family court documents. Protect your case by catching incorrect quotes and invalid citations before filing. |
+
 
 ---
 
+
 ## 1. Landing page (`#/`)
+
 
 ### Hero
 
+
 | Where | Text | Key |
 |---|---|---|
-| Small label above headline | Free for Alaska family court | `landing.eyebrow` |
-| Headline, line 1 (white) | Catch bad law | `landing.title[0]` |
-| Headline, line 2 (lime) | before the judge does. | `landing.title[1]` |
-| Paragraph | AI can make up cases and change quotes. Check your custody, divorce or support papers in seconds. | `landing.lead` |
+| Small label above headline | 100% Free & Private • Alaska Family Court | `landing.eyebrow` |
+| Headline, line 1 (white) | File with confidence. | `landing.title[0]` |
+| Headline, line 2 (lime) | Catch citation errors in seconds. | `landing.title[1]` |
+| Paragraph | AI and manual drafting can introduce faulty case law or altered quotes. Instantly verify your custody, divorce, or support papers against Alaska statutes, court rules and cases before you submit them. | `landing.lead` |
 | Main button | Check my document | `landing.cta` |
 | Second button | How it works | `landing.secondary` |
-| Glass badge | Checks every citation against Alaska law | `landing.badge` |
+| Glass badge | Checked against Alaska law | `landing.badge` |
+
 
 ### Scroll preview (the sample results screen that sharpens as you scroll)
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -64,9 +79,12 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Heading under the preview | See every problem, right on the page. | `landing.showcaseTitle` |
 | Paragraph under the preview | Problems are highlighted in your own document, with the real law beside them. | `landing.showcaseLead` |
 
+
 **Bold** marks the highlighted parts. The sample is made up for illustration.
 
+
 ### What it catches
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -81,7 +99,9 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Card 03 text | Quoted law with words added, swapped or left out. | `landing.catches[2].text` |
 | Card 03 example | "shall decide" → "may decide" | `landing.catches[2].example` |
 
+
 ### Lime stats band
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -89,7 +109,9 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Stat 2 | **Seconds** to check a full filing | `landing.stats[1]` |
 | Stat 3 | **0** documents ever saved | `landing.stats[2]` |
 
+
 ### Steps
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -98,17 +120,21 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Step 2 | **We check**: Every statute, rule, case and quote, against Alaska law. | `landing.steps[1]` |
 | Step 3 | **You fix**: See each problem in your document, with the real law beside it. | `landing.steps[2]` |
 
+
 ### Privacy card
+
 
 | Where | Text | Key |
 |---|---|---|
-| Heading | Your case stays yours. | `landing.privacyTitle` |
+| Heading | Your legal papers stay private. | `landing.privacyTitle` |
 | Point 1 | Your document is never saved. | `landing.privacy[0]` |
 | Point 2 | We never see your file's name. | `landing.privacy[1]` |
 | Point 3 | No account, no ads, no tracking. | `landing.privacy[2]` |
 | Link | Read our privacy promise | `landing.privacyLink` |
 
+
 ### Closing section and floating button
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -118,16 +144,20 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Floating pill text | Free. Private. Seconds. | `landing.pill` |
 | Floating pill button | Check now | `landing.pillCta` |
 
+
 ---
+
 
 ## 2. Checker (`#/check`)
 
+
 ### Upload
+
 
 | Where | Text | Key |
 |---|---|---|
-| Headline | Check your court papers. | `home.title` |
-| Paragraph | Find made-up cases, wrong citations and changed quotes. For Alaska family law. | `home.lead` |
+| Headline | Verify your court document in seconds. | `home.title` |
+| Paragraph | Catch invalid statutes, misquoted passages, and non-existent cases automatically before submitting your Alaska family law filing. | `home.lead` |
 | Drop area | Drop your document here | `home.drop` |
 | Button | Choose a file | `home.choose` |
 | Small print | Word, PDF or text · up to 5 MB | `home.types` |
@@ -136,16 +166,20 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Text box placeholder | Paste the text of your court papers here. | `home.pastePlaceholder` |
 | Text box label (screen readers only) | Paste your document | `home.pasteLabel` |
 | Button (paste mode) | Check | `home.check` |
-| Three ticks | Free · No sign-up · Your document is never saved | `home.trust` |
+| Three ticks | 100% Free · Zero Sign-Up · Files Never Saved | `home.trust` |
+
 
 ### While checking
+
 
 | Where | Text | Key |
 |---|---|---|
 | Heading | Checking your document… | `checking.title` |
 | Paragraph | Looking up every citation and quote in Alaska law. | `checking.detail` |
 
+
 ### Results: verdict (one of three)
+
 
 | When | Heading | Paragraph | Key |
 |---|---|---|---|
@@ -153,7 +187,9 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | No problems | No problems found | We checked {n} citations and {n} quotes. Each one we could check exists, and quoted law matches. | `verdictTitle`, `verdictDetail` |
 | Nothing to check | No Alaska citations found | We check Alaska family-law statutes, court rules and cases. Nothing in this document matched. | `verdictTitle`, `verdictDetail` |
 
+
 ### Results: everything else
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -178,7 +214,9 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Help box text | The Alaska Court System's Family Law Self-Help Center has free forms and guidance. | `results.helpText` |
 | Help box link | Family Law Self-Help Center | `results.helpLink` |
 
+
 ### Results: card labels and explanations
+
 
 | Label (`STATUS_LABEL`) | Explanation (`explain()`) |
 |---|---|
@@ -192,7 +230,9 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Couldn't check (a citation) | This is outside Alaska family law, so we didn't check it. |
 | Found | *(list only, no explanation)* |
 
+
 ### Error screen
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -200,9 +240,12 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Button | Try again | `errors.retry` |
 | Message | *(one of the messages under [Error messages](#error-messages))* | |
 
+
 ---
 
+
 ## 3. How it works (`#/how`)
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -234,9 +277,12 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Closing heading | Try it on your papers. | `howPage.finalTitle` |
 | Closing button | Check my document | `howPage.cta` |
 
+
 ---
 
+
 ## 4. Privacy (`#/privacy`)
+
 
 | Where | Text | Key |
 |---|---|---|
@@ -260,15 +306,20 @@ Every word the website shows, page by page, in the order a visitor sees it.
 | Closing heading | Check with peace of mind. | `privacyPage.finalTitle` |
 | Closing button | Check my document | `privacyPage.cta` |
 
+
 **The privacy page makes promises the code must keep.** If you change what it promises, tell me, so the code can be checked against the new wording. Today:
 - "Never written down" holds only when the server runs with `--no-access-log`.
 - "About 10 minutes" matches the rate limiter's setting.
 
+
 ---
+
 
 ## Error messages
 
+
 These appear on the error screen. Some come from the browser before anything is sent, and some from the server.
+
 
 | When | Text | Where |
 |---|---|---|
@@ -289,3 +340,6 @@ These appear on the error screen. Some come from the browser before anything is 
 | Took too long | This document took too long to check. Try a shorter one. | `api/app.py` |
 | Server bug | Something went wrong on our side. Try again. | `api/app.py` |
 | Anything else | Something went wrong. Try again. | `web/src/api.ts`, `web/src/App.tsx` |
+
+
+

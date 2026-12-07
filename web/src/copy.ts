@@ -14,12 +14,12 @@ export const nav = {
 };
 
 export const landing = {
-  eyebrow: "Free for Alaska family court",
-  title: ["Catch bad law", "before the judge does."],
-  lead: "AI can make up cases and change quotes. Check your custody, divorce or support papers in seconds.",
+  eyebrow: "100% Free & Private • Alaska Family Court",
+  title: ["File with confidence.", "Catch citation errors in seconds."],
+  lead: "AI and manual drafting can introduce faulty case law or altered quotes. Instantly verify your custody, divorce, or support papers against Alaska statutes, court rules and cases before you submit them.",
   cta: "Check my document",
   secondary: "How it works",
-  badge: "Checks every citation against Alaska law",
+  badge: "Checked against Alaska law",
 
   showcaseTitle: "See every problem, right on the page.",
   showcaseLead: "Problems are highlighted in your own document, with the real law beside them.",
@@ -56,7 +56,7 @@ export const landing = {
     { title: "You fix", text: "See each problem in your document, with the real law beside it." },
   ],
 
-  privacyTitle: "Your case stays yours.",
+  privacyTitle: "Your legal papers stay private.",
   privacy: [
     "Your document is never saved.",
     "We never see your file's name.",
@@ -177,8 +177,8 @@ export const privacyPage = {
 };
 
 export const home = {
-  title: "Check your court papers.",
-  lead: "Find made-up cases, wrong citations and changed quotes. For Alaska family law.",
+  title: "Verify your court document in seconds.",
+  lead: "Catch invalid statutes, misquoted passages, and non-existent cases automatically before submitting your Alaska family law filing.",
   drop: "Drop your document here",
   choose: "Choose a file",
   types: "Word, PDF or text · up to 5 MB",
@@ -187,7 +187,7 @@ export const home = {
   pasteLabel: "Paste your document",
   pastePlaceholder: "Paste the text of your court papers here.",
   check: "Check",
-  trust: ["Free", "No sign-up", "Your document is never saved"],
+  trust: ["100% Free", "Zero Sign-Up", "Files Never Saved"],
 };
 
 export const checking = {
