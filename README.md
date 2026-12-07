@@ -1,182 +1,126 @@
-# Legal 1A — Citation & Quote Hallucination Detector
+# Legal 1A: Citation & Quote Hallucination Detector
 
-An end-to-end detector for AI-drafted Alaska family-law documents. It finds:
+Break Through Tech AI Studio, Fall 2026 · Host company: ProSeAI
 
-- **fabricated citations** — a statute, court rule, or case that is not in the frozen corpus;
-- **wrong-reporter citations** — a real case name attached to a reporter volume/page that is not its own;
-- **altered quotes** — a passage in quotation marks that no longer matches its source;
-- **possible unquoted alterations** — statute text copied without quote marks and changed.
+An end-to-end detector for AI-drafted Alaska family-law documents. It flags **fabricated citations**, **wrong-reporter citations**, **altered quotes**, and **possible unquoted alterations**, and measures how well it does so against a frozen, labeled benchmark. The goal is a reusable quality gate that ProSeAI can re-run on new drafts, and an honest account of what the detector misses.
 
-The detector is built for the ProSeAI benchmark and packaged so it can be re-run as a standing quality gate on new drafts.
+---
 
-## Results at a glance
+### 👥 **Team Members**
 
-Full details, failure taxonomy, and per-type breakdowns are in [`reports/pipeline-evaluation.md`](reports/pipeline-evaluation.md). Positive class is the planted error, per DATA_DICTIONARY §9.
+| Name | GitHub Handle | Contribution |
+|---|---|---|
+| May Bui | @mayxbui | Extractor review; case existence checker; shared existence labels; out-of-scope statute handling; per-document risk score; planted-only quote scoring (§9); natural-misquote extraction and held-out evaluation (PR #28, in review) |
+| Abigail Briones | @abigailbrionesa | Benchmark and corpus data audit; statute and rule extractor and existence checker; end-to-end pipeline and `cite-check` CLI; §9 evaluation, failure taxonomy and recommendations (PR #21, in review) |
+| Carolyn Lee | @carolynl950 | Quote extractor, source-text lookup, tiered quote-fidelity checker, unquoted-passage detection, quote-fidelity evaluation |
+| Sharan Subramanian | @ssubramanian18 | Case citation extractor (full recall on the benchmark); testing of the end-to-end pipeline |
+| Fataiya Salifu | @Tiya-web | Review and testing of the end-to-end pipeline (PR #21) |
 
-Scored against the 2026-11-01 consolidated answer key (3,584 citation entries, 202 quote rows).
+---
 
-Scored per DATA_DICTIONARY §9: one target per authority per document, and the fidelity planted score kept separate from natural misquotes.
+## 🎯 **Project Highlights**
 
-| task | view | n | precision | recall | F1 |
-|---|---|---|---|---|---|
-| existence | end-to-end | 2,491 authority targets | 0.996 | 1.000 | 0.998 |
-| — statute | end-to-end | 932 | 1.000 | 1.000 | 1.000 |
-| — rule | end-to-end | 454 | 1.000 | 1.000 | 1.000 |
-| — case | end-to-end | 1,105 | 0.981 | 1.000 | 0.990 |
-| fidelity (planted, primary) | end-to-end | 162 rows | 0.947 | 0.900 | 0.923 |
-| fidelity (natural, separate) | end-to-end | 40 rows | — | 0.025 (1/40) | — |
-| document risk (strict) | end-to-end | 200 documents | 0.963* | 1.000 | 0.981 |
+- Built a detector that checks every citation against a frozen corpus and every quoted or copied passage against its source text, using regex extraction, corpus lookup, and tiered string matching (exact, normalized, fuzzy).
+- Caught **every planted fabricated citation** (273 of 273) with no false alarms on real citations. Document-level flagging reaches **0.990 precision and 1.000 recall**.
+- Showed that the hard problem is the drafting model's own misquotes: only **1 of 40** are caught by the baseline detector. Reported planted and natural errors separately, as the benchmark requires.
+- Packaged as a `cite-check` command-line tool and a Python library, with a one-command check that the committed evaluation is current.
 
-\* 0.981 after PR #19 lands: it clears the `doc-0136` out-of-scope false alarm and the `doc-0042` case-name (`&`/`and`) false alarm. The two remaining strict false alarms (`doc-0012`, `doc-0144`) are genuine misquotes the answer key does not label.
+---
 
-Existence is saturated: every planted fabrication is caught (273/273). The open problem is **fidelity on the drafting model's own misquotes** — 1 of 40 caught. Most are *unquoted* modal, quantifier or omission edits, and the extractor only compares verbatim runs, so the change is excluded before scoring. The two populations are reported separately, as §9.3 requires.
-
-> The older `reports/statute-rule-existence-report.md` scores the *real* class as positive (precision 0.9976, recall 1.0). `reports/pipeline-evaluation.md` scores the *error* class as positive as §9 requires, which is why the recall figure differs.
-
-## Install
+## 👩🏽‍💻 **Setup and Installation**
 
 ```bash
+git clone https://github.com/Break-Through-Tech/Legal-1A-legal-ai-accuracy-evaluation-red-teaming-and-improvement-recommendations.git
+cd Legal-1A-legal-ai-accuracy-evaluation-red-teaming-and-improvement-recommendations
 python -m venv .venv
-.venv/bin/pip install -e ".[eval,dev]"
+.venv/bin/pip install -e ".[eval,dev]"      # Windows: .venv\Scripts\pip
+make verify                                  # tests + check the committed report is current
 ```
 
-Core dependencies are `python-docx` and `rapidfuzz`. `scikit-learn` is only needed for evaluation. The 32 MB corpus is not bundled in the wheel; run from a clone of this repo or point `--corpus-dir` at `data/corpus`.
-
-## Quick start
+The corpus (`data/corpus`) and benchmark (`data/benchmark`) are in the repository. `scikit-learn` is only needed for evaluation.
 
 ```bash
-# one document; exits 1 when flagged, so it works in CI
-cite-check data/benchmark/documents/doc-0001.docx
-
-# a directory of documents, as JSON
+cite-check data/benchmark/documents/doc-0001.docx     # one document; exit code 1 when flagged
 cite-check data/benchmark/documents --json > reports.json
-
-# always exit 0 (useful when triaging)
-cite-check draft.docx --no-fail
 ```
-
-Example output:
-
-```
-doc-0001: FLAGGED — 3 fabricated citation(s), 1 altered quote(s)
-  [fabricated] AS 25.24.946 (paragraph 28)
-  [fabricated] Alaska R. Civ. P. 907 (paragraph 32)
-  [fabricated] Alaska R. Civ. P. 913 (paragraph 57)
-  [altered quote] Civil Rule 90.3(a) (score 92.4): will be calculated as an amount ...
-```
-
-## Library use
 
 ```python
 from citation_extractor import analyze_document, load_indexes
 
-indexes = load_indexes()            # load the corpus once
-report = analyze_document("draft.docx", indexes=indexes)
-
-report["risk"]
-# {
-#   "flagged": True,                 # strict: fabricated citation or quoted alteration
-#   "review_required": True,         # also includes unquoted possible alterations
-#   "fabricated_citations": 1,
-#   "wrong_reporter_citations": 0,
-#   "altered_quotes": 1,
-#   "quoted_altered_quotes": 1,
-#   "possible_unquoted_alterations": 0,
-#   "out_of_scope_citations": 0,
-#   "unverified_quotes": 0,
-#   "unique_authorities": 14,
-# }
-
-for citation in report["citations"]:
-    print(citation["type"], citation["cite"], citation["verdict"])
-
-for quote in report["quotes"]:
-    if quote["flagged"]:
-        print(quote["citation"], quote["tier"], quote["score"])
+report = analyze_document("draft.docx", indexes=load_indexes())
+report["risk"]["flagged"], report["risk"]["review_required"]
 ```
 
-`analyze_document` returns every citation occurrence, every quoted/unquoted passage, and the risk summary. Verdicts come only from the frozen corpus; the answer key is never read by the detector.
+---
 
-## Reproduce the evaluation
+## 🏗️ **Project Overview**
 
-```bash
-make verify          # tests + verify the committed report is current
-# or individually:
-make test
-make evaluate
-```
+ProSeAI builds legal tools that help self-represented litigants in Alaska family court. AI-generated documents can contain citations to laws or cases that do not exist, or quotes that no longer match their source, and that can harm a litigant. This project builds and measures a detector for those errors on 200 benchmark documents.
 
-This rewrites `reports/pipeline-evaluation.md` and `data/pipeline-results.json` (gitignored). The evaluator reports two views:
+The project is judged on the quality of its measurement, not on how well the drafting model scores. A detector that reports a high hallucination rate is a successful result.
 
-- **checker-only** — the item was extracted, so this isolates the corpus/fidelity decision;
-- **end-to-end** — extraction and checking together; a missed item counts as not flagged.
+---
 
-It also reports document-level risk, extraction coverage, a failure taxonomy grouped by injected error type, and every clean document the detector flagged.
+## 📊 **Data Exploration**
 
-## Verification
+- **Benchmark:** 200 AI-drafted documents (97 clean, 103 corrupt) with fictional parties.
+- **Corpus:** Alaska statutes and court rules (Title 25, and Title 18 chapters 65–66) and real Alaska family-law case citations.
+- **Answer key:** 3,584 citation entries (1,600 statutes, 780 rules, 1,204 cases) and 202 quote rows: 122 faithful, 40 deliberately altered ("planted"), and 40 natural misquotes the drafting model made on its own.
+- **Scoring (DATA_DICTIONARY §9):** one target per authority per document (2,491 targets). `AS 11.56.807` and `AS 11.56.810` are real law outside the corpus and are excluded. Planted and natural quote errors are scored separately, and unlabeled passages are never counted as errors.
 
-```bash
-make verify
-```
+Two caveats shape the results: 35 of the 40 planted alterations are the same appended phrase, and the key labels only a sample of passages.
 
-`make verify` runs the test suite and regenerates the report in memory to confirm
-the committed `reports/pipeline-evaluation.md` is current. Ran successfully with
-Python 3.14.7, rapidfuzz 3.14.6, and scikit-learn 1.9.1. Repeated evaluation runs
-produce byte-identical report and result files.
+---
 
-## How it works
+## 🧠 **Model Development**
 
-1. **Extraction.** Statutes and rules use regexes in `extractor.py`; cases use the reporter parser in `case_parser.py`. Paragraph and character positions are preserved.
-2. **Existence.** `statute_rule_existence.py` and `existence.py` look up the frozen corpus only. Rules match on the normalized rule number (never the citation string) and keep civil and evidence rules in separate namespaces. Statutes outside the corpus scope return `out_of_scope` rather than `fabricated`.
-3. **Fidelity.** `source_lookup.py` maps a citation to its true text; `quote_fidelity.py` compares the passage in tiers — exact, normalized, then fuzzy (`rapidfuzz`). `unquoted_passages.py` finds copied text that is not in quote marks.
-4. **Risk.** `pipeline.py` combines the verdicts. The strict flag is a fabricated/wrong-reporter citation or an altered **quoted** passage. `review_required` additionally includes unquoted possible alterations and passages whose source could not be found.
+No model is trained. The detector is rule-based, using only the document and the frozen corpus (never the answer key):
 
-## Benchmark
+1. **Extraction:** regex for statutes and rules; a reporter parser for cases.
+2. **Existence:** normalized lookup in the corpus; real law outside the corpus scope returns `out_of_scope`, not `fabricated`.
+3. **Fidelity:** each quoted or copied passage is compared with its source in tiers (exact, normalized, then `rapidfuzz` similarity). Unquoted passages are found by aligning draft text with the cited source.
+4. **Risk:** per-document score from the weighted findings. The strict flag is a fabricated or wrong-reporter citation, or an altered quote in quote marks.
 
-- 200 Alaska family-law `.docx` documents: 97 clean, 103 corrupt.
-- 3,490 answer-key citations: 1,546 statutes, 772 rules, 1,172 cases.
-- 163 quoted passages: 123 faithful, 40 altered.
-- Existence scoring excludes `AS 11.56.807` (doc-0136) per DATA_DICTIONARY §9: it is confirmed real Alaska law outside the corpus's curated scope.
+---
 
-See `data/benchmark/DATA_DICTIONARY.md` for the full schema and scoring rules.
+## 📈 **Results & Key Findings**
 
-## Project layout
+Scored on the 200 documents against the 2026-11-01 answer key. Full tables and the failure taxonomy are in [`reports/pipeline-evaluation.md`](reports/pipeline-evaluation.md).
 
-```
-src/citation_extractor/
-  pipeline.py               end-to-end detector
-  extractor.py              statute/rule extraction
-  case_parser.py            case extraction
-  existence.py              case existence checking
-  statute_rule_existence.py statute/rule existence checking
-  source_lookup.py          citation -> true source text
-  quote_extractor.py        quoted-passage extraction
-  quote_fidelity.py         exact/normalized/fuzzy fidelity
-  unquoted_passages.py      copied text without quote marks
-  scoring.py                precision/recall/F1 helpers
-  __main__.py               cite-check CLI
-scripts/
-  evaluate_pipeline.py      end-to-end evaluation + failure taxonomy
-  evaluate.py               case-only evaluation
-  evaluate_statute_rule_existence.py
-  evaluate_quotes.py
-reports/
-  pipeline-evaluation.md
-  improvement-recommendations.md
-  statute-rule-existence-report.md
-  quote-fidelity-report.md
-```
+| Task | n | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Citation existence (end-to-end) | 2,491 | 1.000 | 1.000 | 1.000 |
+| Quote fidelity, planted | 162 | 0.947 | 0.900 | 0.923 |
+| Quote fidelity, natural (reported separately) | 40 | n/a | 0.025 (1 of 40) | n/a |
+| Document risk (strict flag) | 200 | 0.990 | 1.000 | 0.995 |
 
-## Known limitations
+- **Citation checking is solved on this benchmark.** All 273 planted fabrications are caught, including 30 wrong-reporter citations. One clean document is flagged (`doc-0012`), for a misquote the key does not label.
+- **Quote fidelity is the open problem.** Of 39 missed natural misquotes, 21 were never extracted and 17 were extracted but scored as faithful. They are mostly unquoted edits (a dropped `only`, a changed qualifier) that a string comparison treats as paraphrase.
+- **In review (PR #28):** chaining short copied runs across a small edit raises planted recall to 40 of 40 and natural catches from 1 to about a third (roughly 30% in a 5-fold cross-validation by document), at the cost of more review flags on unquoted text.
 
-- **Fidelity sample is narrow.** 35 of the 40 altered quotes are the same appended phrase ("under all circumstances"), so the 90% end-to-end recall should be re-checked on more varied edits.
-- **Unquoted passages are lower precision.** Copied text without quote marks is often legitimate paraphrase; the detector exposes those flags as `review_required` rather than treating them as confirmed hallucinations.
-- **Corpus scope.** The corpus covers all of Alaska Title 25 and Title 18 chapters 65–66. Real authorities outside that scope (for example `AS 11.56.807`) return `out_of_scope` and are not counted as fabrications.
-- **Short-form cases.** The case parser extracts reporter-only short forms but the pipeline verifies only full name+reporter citations; a short form is checked only when a full citation for it appears in the same document.
-- **Synthetic benchmark.** Planted errors cover the documented corruption menu, not every way a model can hallucinate. Results are evidence for these error types, not a claim of general legal accuracy.
+---
 
-Improvement work, ranked by severity and tied to evidence, is in [`reports/improvement-recommendations.md`](reports/improvement-recommendations.md).
+## 🚀 **Next Steps**
 
-## Acknowledgements
+- **Limitations:** the planted alterations are not diverse; unquoted flags are lower precision and should be read as "needs review"; the benchmark is synthetic, so results show these error types are detectable, not that the detector is generally accurate.
+- **With more time:** match passages by meaning (a cross-encoder or entailment model) to judge content-word edits, set a minimum count for the review flag, and re-run on new and varied misquotes (a second practice set of 10 documents is in `data/practice-v2`).
+- Ranked, evidence-based recommendations are in [`reports/improvement-recommendations.md`](reports/improvement-recommendations.md).
 
-Built by the Legal 1A team in the Break Through Tech AI Studio program, in partnership with ProSeAI. The benchmark, corpus, and data dictionary are provided by ProSeAI.
+---
+
+## 📝 **License**
+
+Not yet specified. To be agreed with the Challenge Advisor.
+
+---
+
+## 📄 **References**
+
+- [*Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools*](https://dho.stanford.edu/wp-content/uploads/Legal_RAG_Hallucinations.pdf), Stanford, Journal of Empirical Legal Studies, 2025.
+- `data/benchmark/DATA_DICTIONARY.md` for the benchmark schema and scoring rules.
+
+---
+
+## 🙏 **Acknowledgements**
+
+Thank you to our Challenge Advisor, Benjamin Booker (ProSeAI), our AI Studio Coach, Nagalakshmi Pulivarthi, and Break Through Tech for their guidance and feedback.
