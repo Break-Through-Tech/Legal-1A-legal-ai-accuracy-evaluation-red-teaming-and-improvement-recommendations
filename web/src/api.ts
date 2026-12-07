@@ -83,7 +83,7 @@ function post(path: string, body: Blob | string, contentType: string, onProgress
       xhr.upload.onload = () => onProgress(1);
     }
     xhr.onerror = () =>
-      reject(new CheckError("We couldn't reach the checker. Check your internet connection and try again."));
+      reject(new CheckError("The service could not be reached. Please check your internet connection and try again."));
     xhr.onload = () => {
       let parsed: unknown = null;
       try {
@@ -93,7 +93,7 @@ function post(path: string, body: Blob | string, contentType: string, onProgress
       }
       if (xhr.status < 200 || xhr.status >= 300) {
         const message = (parsed as { error?: { message?: string } } | null)?.error?.message;
-        reject(new CheckError(message ?? "Something went wrong. Try again."));
+        reject(new CheckError(message ?? "An unexpected error occurred. Please try again."));
       } else {
         resolve(parsed as Report);
       }

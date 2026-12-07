@@ -93,7 +93,7 @@ class TooLong(Exception):
     """The document's text is over max_text_chars."""
 
 
-BUSY = "The checker is busy. Try again in a minute."
+BUSY = "The service is busy. Please try again in a minute."
 PASTE_TIP = "Open the file, copy all of its text, and choose “Paste text instead.”"
 
 
@@ -197,7 +197,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def run_check(request: Request, kind: str, size: int, fn, *args) -> JSONResponse:
         """Rate-limit, queue and time-limit one check; map failures to user messages."""
         if not state["limiter"].allow(client_id(request)):
-            raise ApiError(429, "rate_limited", "Too many checks. Wait a few minutes and try again.")
+            raise ApiError(429, "rate_limited", "Too many checks in a short period. Please wait a few minutes and try again.")
 
         slots: asyncio.Semaphore = state["slots"]
         try:
@@ -214,7 +214,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             report = await asyncio.wait_for(asyncio.shield(task), settings.check_timeout_seconds)
         except TimeoutError:
             log.warning("check timed out kind=%s bytes=%d", kind, size)
-            raise ApiError(504, "timeout", "This document took too long to check. Try a shorter one.")
+            raise ApiError(504, "timeout", "This document took too long to check. Please try a shorter document.")
         except TooLong:
             log.info("check too long kind=%s bytes=%d", kind, size)
             raise ApiError(413, "too_long", too_long_message(settings.max_text_chars))
@@ -223,7 +223,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise ApiError(400, "unreadable", str(exc))
         except Exception:
             log.exception("check failed kind=%s bytes=%d", kind, size)
-            raise ApiError(500, "internal", "Something went wrong on our side. Try again.")
+            raise ApiError(500, "internal", "An unexpected error occurred. Please try again.")
 
         log.info("check ok kind=%s bytes=%d ms=%d verdict=%s", kind, size,
                  (time.perf_counter() - started) * 1000, report["summary"]["verdict"])

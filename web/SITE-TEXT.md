@@ -31,7 +31,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Header link | How it works | `footer.how` |
 | Header link | Privacy | `footer.privacy` |
 | Header button | Check document | `nav.cta` |
-| Footer line | This tool checks citations. It is not legal advice. | `footer.notAdvice` |
+| Footer line | ProseAI verifies citations. It does not provide legal advice. | `footer.notAdvice` |
 | Footer line | Alaska law as of {August 2026}. | `footer.lawAsOf`, date in `LAW_AS_OF` |
 | Footer links | How it works · Privacy | `footer.how`, `footer.privacy` |
 
@@ -58,9 +58,9 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 |---|---|---|
 | Small label above headline | Confidential • Alaska Family Court | `landing.eyebrow` |
 | Headline, line 1 (white) | File with confidence | `landing.title[0]` |
-| Headline, line 2 (lime) | Catch citation errors in seconds | `landing.title[1]` |
-| Paragraph | AI and manual drafting can introduce faulty case law or altered quotes. Instantly verify your custody, divorce, or support papers against Alaska statutes, court rules and cases before you submit them. | `landing.lead` |
-| Main button | Check my document | `landing.cta` |
+| Headline, line 2 (lime) | Verify citations in seconds | `landing.title[1]` |
+| Paragraph | AI tools and manual drafting can introduce invalid case law and altered quotations. Verify your custody, divorce or support filing against Alaska statutes, court rules and case law before you submit it. | `landing.lead` |
+| Main button | Check a document | `landing.cta` |
 | Second button | How it works | `landing.secondary` |
 | Glass badge | Checked against Alaska law | `landing.badge` |
 
@@ -70,33 +70,33 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Sample verdict | 3 problems found | `landing.mock.verdict` |
+| Sample verdict | 3 issues found | `landing.mock.verdict` |
 | Sample card 1 | Not found / AS 25.24.946 | `landing.mock.cards[0]` |
-| Sample card 2 | Wrong citation number / Doe v. Roe, 123 P.3d 456 | `landing.mock.cards[1]` |
-| Sample card 3 | Quote doesn't match the law / "… ~~may~~ shall consider …" | `landing.mock.cards[2]` |
+| Sample card 2 | Incorrect citation number / Doe v. Roe, 123 P.3d 456 | `landing.mock.cards[1]` |
+| Sample card 3 | Quotation does not match the law / "… ~~may~~ shall consider …" | `landing.mock.cards[2]` |
 | Sample document, paragraph 1 | Custody is decided in the best interests of the child under **AS 25.24.946**. The court **"may consider the child's preference"** when the child is old enough. | *(other file: `web/src/pages/Landing.tsx`)* |
 | Sample document, paragraph 2 | In **Doe v. Roe, 123 P.3d 456**, the supreme court held that shared custody requires parents who can cooperate. | *(other file: `web/src/pages/Landing.tsx`)* |
-| Heading under the preview | See every problem, right on the page. | `landing.showcaseTitle` |
-| Paragraph under the preview | Problems are highlighted in your own document, with the real law beside them. | `landing.showcaseLead` |
+| Heading under the preview | Every issue, highlighted in your document | `landing.showcaseTitle` |
+| Paragraph under the preview | Each issue is marked where it appears, alongside the text of the law. | `landing.showcaseLead` |
 
 
 **Bold** marks the highlighted parts. The sample is made up for illustration.
 
 
-### What it catches
+### What ProseAI detects
 
 
 | Where | Text | Key |
 |---|---|---|
-| Section heading | What it catches | `landing.catchesTitle` |
-| Card 01 title | Made-up cases and laws | `landing.catches[0].title` |
-| Card 01 text | Citations that don't exist in Alaska law. | `landing.catches[0].text` |
+| Section heading | What ProseAI detects | `landing.catchesTitle` |
+| Card 01 title | Nonexistent citations | `landing.catches[0].title` |
+| Card 01 text | Statutes, rules and cases that do not exist in Alaska law. | `landing.catches[0].text` |
 | Card 01 example | Smith v. Jones, 512 P.3d 88 | `landing.catches[0].example` |
-| Card 02 title | Wrong citation numbers | `landing.catches[1].title` |
-| Card 02 text | Real cases with the wrong number, and the right one to copy. | `landing.catches[1].text` |
+| Card 02 title | Incorrect citation numbers | `landing.catches[1].title` |
+| Card 02 text | Real cases cited with the wrong number, with the correct citation provided. | `landing.catches[1].text` |
 | Card 02 example | 123 P.3d 456 → 141 P.3d 719 | `landing.catches[1].example` |
-| Card 03 title | Changed quotes | `landing.catches[2].title` |
-| Card 03 text | Quoted law with words added, swapped or left out. | `landing.catches[2].text` |
+| Card 03 title | Altered quotations | `landing.catches[2].title` |
+| Card 03 text | Quoted law with words added, substituted or omitted. | `landing.catches[2].text` |
 | Card 03 example | "shall decide" → "may decide" | `landing.catches[2].example` |
 
 
@@ -105,9 +105,9 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Stat 1 | **103/103** test documents with bad citations caught | `landing.stats[0]` |
-| Stat 2 | **Seconds** to check a full filing | `landing.stats[1]` |
-| Stat 3 | **0** documents ever saved | `landing.stats[2]` |
+| Stat 1 | **103/103** test documents with citation errors detected | `landing.stats[0]` |
+| Stat 2 | **Seconds** to review a complete filing | `landing.stats[1]` |
+| Stat 3 | **0** documents retained | `landing.stats[2]` |
 
 
 ### Steps
@@ -115,10 +115,10 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Section heading | Three steps. | `landing.stepsTitle` |
-| Step 1 | **Upload**: A Word file, a PDF or pasted text. | `landing.steps[0]` |
-| Step 2 | **We check**: Every statute, rule, case and quote, against Alaska law. | `landing.steps[1]` |
-| Step 3 | **You fix**: See each problem in your document, with the real law beside it. | `landing.steps[2]` |
+| Section heading | A three-step process | `landing.stepsTitle` |
+| Step 1 | **Upload**: Submit a Word file, a PDF or pasted text. | `landing.steps[0]` |
+| Step 2 | **Verify**: Every statute, rule, case and quotation is checked against Alaska law. | `landing.steps[1]` |
+| Step 3 | **Review**: Each issue is shown in your document, alongside the text of the law. | `landing.steps[2]` |
 
 
 ### Privacy card
@@ -126,11 +126,11 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Heading | Your legal papers stay private. | `landing.privacyTitle` |
-| Point 1 | Your document is never saved. | `landing.privacy[0]` |
-| Point 2 | We never see your file's name. | `landing.privacy[1]` |
-| Point 3 | No ads, no tracking. | `landing.privacy[2]` |
-| Link | Read our privacy promise | `landing.privacyLink` |
+| Heading | Your legal documents remain confidential | `landing.privacyTitle` |
+| Point 1 | Documents are never stored. | `landing.privacy[0]` |
+| Point 2 | File names are never transmitted. | `landing.privacy[1]` |
+| Point 3 | No advertising or tracking. | `landing.privacy[2]` |
+| Link | Read our privacy commitments | `landing.privacyLink` |
 
 
 ### Closing section and floating button
@@ -138,9 +138,9 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Heading | Ready when you are. | `landing.finalTitle` |
-| Paragraph | It takes seconds. | `landing.finalLead` |
-| Button | Check my document | `landing.cta` |
+| Heading | Verify your filing before you submit it | `landing.finalTitle` |
+| Paragraph | Results in seconds. | `landing.finalLead` |
+| Button | Check a document | `landing.cta` |
 | Floating button | Check now | `landing.pillCta` |
 
 
@@ -155,17 +155,17 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Headline | Verify your court document in seconds. | `home.title` |
-| Paragraph | Catch invalid statutes, misquoted passages, and non-existent cases automatically before submitting your Alaska family law filing. | `home.lead` |
-| Drop area | Drop your document here | `home.drop` |
-| Button | Choose a file | `home.choose` |
+| Headline | Verify your court filing | `home.title` |
+| Paragraph | Detect invalid statutes, misquoted passages and nonexistent cases before you submit your Alaska family law filing. | `home.lead` |
+| Drop area | Drag and drop your document here | `home.drop` |
+| Button | Select a file | `home.choose` |
 | Small print | Word, PDF or text · up to 25 MB | `home.types` |
 | Link (upload mode) | Paste text instead | `home.pasteToggle` |
 | Link (paste mode) | Upload a file instead | `home.fileToggle` |
-| Text box placeholder | Paste the text of your court papers here. | `home.pastePlaceholder` |
-| Text box label (screen readers only) | Paste your document | `home.pasteLabel` |
-| Button (paste mode) | Check | `home.check` |
-| Three ticks | Confidential · Results in Seconds · Files Never Saved | `home.trust` |
+| Text box placeholder | Paste the text of your court filing here. | `home.pastePlaceholder` |
+| Text box label (screen readers only) | Paste your document text | `home.pasteLabel` |
+| Button (paste mode) | Check document | `home.check` |
+| Three ticks | Confidential · Checked Against Alaska Law · Transparent Findings | `home.trust` |
 
 
 ### While checking
@@ -174,9 +174,9 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Where | Text | Key |
 |---|---|---|
 | Heading while a file uploads | Uploading… {n}% | `checking.uploading` |
-| Paragraph while a file uploads | Large files can take a minute on a slow connection. Pasting the text is faster. | `checking.uploadingDetail` |
+| Paragraph while a file uploads | Large files may take up to a minute on slower connections. Pasting the text is faster. | `checking.uploadingDetail` |
 | Heading | Checking your document… | `checking.title` |
-| Paragraph | Looking up every citation and quote in Alaska law. | `checking.detail` |
+| Paragraph | Verifying each citation and quotation against Alaska law. | `checking.detail` |
 
 
 ### Results: verdict (one of three)
@@ -184,9 +184,9 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | When | Heading | Paragraph | Key |
 |---|---|---|---|
-| Problems found | {n} problem(s) found | We checked {n} citations and {n} quotes. | `verdictTitle`, `verdictDetail` |
-| No problems | No problems found | We checked {n} citations and {n} quotes. Each one we could check exists, and quoted law matches. | `verdictTitle`, `verdictDetail` |
-| Nothing to check | No Alaska citations found | We check Alaska family-law statutes, court rules and cases. Nothing in this document matched. | `verdictTitle`, `verdictDetail` |
+| Problems found | {n} issue(s) found | {n} citations and {n} quotations reviewed. | `verdictTitle`, `verdictDetail` |
+| No problems | No issues found | {n} citations and {n} quotations reviewed. Every citation that could be verified exists, and all quoted law matches the source text. | `verdictTitle`, `verdictDetail` |
+| Nothing to check | No Alaska citations found | ProseAI reviews Alaska family-law statutes, court rules and cases. No matching citations were found in this document. | `verdictTitle`, `verdictDetail` |
 
 
 ### Results: everything else
@@ -194,25 +194,25 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Note under the verdict | This checks that cited law exists and is quoted correctly. It doesn't check whether the law supports your case. | `results.scopeNote` |
+| Note under the verdict | This review confirms that cited law exists and is quoted accurately. It does not assess whether the law supports your case. | `results.scopeNote` |
 | Button | Check another document | `results.again` |
 | Button | Print or save as PDF | `results.print` |
 | Collapsed section | Worded differently from the law | `results.reviewTitle` |
-| Its explanation | These words look copied from the law, with some changes. Without quotation marks, this is usually fine. | `results.reviewNote` |
-| Collapsed section | Couldn't check | `results.infoTitle` |
-| Collapsed section | Found in Alaska law | `results.okTitle` |
+| Its explanation | This text appears to be copied from the law with minor changes. Without quotation marks, this is typically acceptable. | `results.reviewNote` |
+| Collapsed section | Could not be checked | `results.infoTitle` |
+| Collapsed section | Verified in Alaska law | `results.okTitle` |
 | Document heading | Your document · {n} marks | `results.documentTitle`, `results.mark(s)` |
 | Card link | Show in document | `results.showInDocument` |
 | Card note | Appears {n} times | `results.appears` |
 | Copy button (correct case citation) | Copy | `results.copy` |
-| Copy button (quote) | Copy the law's wording | `results.copyLaw` |
+| Copy button (quote) | Copy the text of the law | `results.copyLaw` |
 | After copying | Copied | `results.copied` |
 | Comparison label | Your document | `results.yourDocument` |
-| Comparison label | The law says ({citation}) | `results.lawSays` |
+| Comparison label | The law states ({citation}) | `results.lawSays` |
 | Legend: red words | not in the law | `results.added` |
-| Legend: green words | left out | `results.missing` |
-| Help box heading | Need help with your case? | `results.helpTitle` |
-| Help box text | The Alaska Court System's Family Law Self-Help Center has free forms and guidance. | `results.helpText` |
+| Legend: green words | omitted | `results.missing` |
+| Help box heading | Need assistance with your case? | `results.helpTitle` |
+| Help box text | The Alaska Court System's Family Law Self-Help Center offers free forms and guidance. | `results.helpText` |
 | Help box link | Family Law Self-Help Center | `results.helpLink` |
 
 
@@ -221,16 +221,16 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Label (`STATUS_LABEL`) | Explanation (`explain()`) |
 |---|---|
-| Not found (a statute) | We couldn't find this law in Alaska's statutes. It may not exist. |
-| Not found (a court rule) | We couldn't find this rule in the Alaska Civil or Evidence Rules. It may not exist. |
-| Not found (a case) | We couldn't find this case among Alaska family-law decisions. It may not exist, or it may be outside what we check. |
-| Wrong citation number | This case is real, but the citation number doesn't match. Alaska court records list it as: *(the correct citation follows)* |
-| Quote doesn't match the law | The words in quotation marks don't match the law. |
-| Changes what the law says | This looks copied from the law, but it {reason}, which changes what the law says. *({reason} is one of: leaves out “not”, adds “all”, changes “shall” to “may”, changes a number…)* |
+| Not found (a statute) | This statute was not found in the Alaska Statutes and may not exist. |
+| Not found (a court rule) | This rule was not found in the Alaska Civil or Evidence Rules and may not exist. |
+| Not found (a case) | This case was not found among Alaska family-law decisions. It may not exist, or it may fall outside the scope of this review. |
+| Incorrect citation number | This case exists, but the citation number is incorrect. Alaska court records list it as: *(the correct citation follows)* |
+| Quotation does not match the law | The quoted text does not match the law. |
+| Alters the meaning of the law | This text appears to be copied from the law, but it {reason}, which alters the meaning of the law. *({reason} is one of: leaves out “not”, adds “all”, changes “shall” to “may”, changes a number…)* |
 | Worded differently | *(no explanation; the section explanation covers it)* |
-| Couldn't check (a quote) | We couldn't find where this quote comes from, so we didn't check it. |
-| Couldn't check (a citation) | This is outside Alaska family law, so we didn't check it. |
-| Found | *(list only, no explanation)* |
+| Could not be checked (a quote) | The source of this quotation could not be identified, so it was not checked. |
+| Could not be checked (a citation) | This falls outside Alaska family law and was not checked. |
+| Verified | *(list only, no explanation)* |
 
 
 ### Error screen
@@ -238,7 +238,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Heading | We couldn't check this document | `errors.title` |
+| Heading | This document could not be checked | `errors.title` |
 | Button | Try again | `errors.retry` |
 | Message | *(one of the messages under [Error messages](#error-messages))* | |
 
@@ -253,32 +253,32 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 |---|---|---|
 | Small label | How it works | `howPage.eyebrow` |
 | Headline, line 1 (white) | From upload | `howPage.title[0]` |
-| Headline, line 2 (lime) | to answer in seconds | `howPage.title[1]` |
-| Paragraph | Here's what happens to your papers, and what you'll see. | `howPage.lead` |
+| Headline, line 2 (lime) | to results in seconds | `howPage.title[1]` |
+| Paragraph | How your document is reviewed, and what the results show. | `howPage.lead` |
 | Section heading | Three steps | `howPage.stepsTitle` |
-| Step 1 | **Upload your papers**: Drop in a Word file or PDF, or paste the text. Up to 25 MB. | `howPage.steps[0]` |
-| Step 2 | **We look up every citation**: Each statute, court rule and case is checked against Alaska law. | `howPage.steps[1]` |
-| Step 3 | **We compare every quote**: Quoted law is compared word by word with the real text. | `howPage.steps[2]` |
-| Section heading | What you'll see | `howPage.seeTitle` |
-| Card (red) | **Not found**: The law or case isn't in Alaska law. It may be made up. | `howPage.see[0]` |
-| Card (red) | **Wrong citation number**: The case is real, but its number is wrong. We show the right one. | `howPage.see[1]` |
-| Card (red) | **Quote doesn't match**: Words in quotation marks differ from the law. We show both. | `howPage.see[2]` |
-| Card (red) | **Changes what the law says**: Copied law with a change that alters the rule, like a dropped “not”. | `howPage.see[3]` |
-| Card (amber) | **Worded differently**: Copied wording with small changes. Usually fine. | `howPage.see[4]` |
-| Card (grey) | **Couldn't check**: Outside Alaska family law, so not checked. | `howPage.see[5]` |
-| Card heading | What it covers | `howPage.coverTitle` |
+| Step 1 | **Upload your document**: Submit a Word file or PDF, or paste the text. Up to 25 MB. | `howPage.steps[0]` |
+| Step 2 | **Every citation is verified**: Each statute, court rule and case is checked against Alaska law. | `howPage.steps[1]` |
+| Step 3 | **Every quotation is compared**: Quoted law is compared word for word with the source text. | `howPage.steps[2]` |
+| Section heading | Understanding your results | `howPage.seeTitle` |
+| Card (red) | **Not found**: The statute, rule or case does not appear in Alaska law and may be fabricated. | `howPage.see[0]` |
+| Card (red) | **Incorrect citation number**: The case exists, but its citation number is incorrect. The correct citation is provided. | `howPage.see[1]` |
+| Card (red) | **Quotation does not match**: Words in quotation marks differ from the law. Both versions are shown. | `howPage.see[2]` |
+| Card (red) | **Alters the meaning of the law**: Copied text with a change that alters the rule, such as an omitted “not”. | `howPage.see[3]` |
+| Card (amber) | **Worded differently**: Text that closely follows the law with minor changes. Typically acceptable. | `howPage.see[4]` |
+| Card (grey) | **Could not be checked**: Outside the scope of Alaska family law. | `howPage.see[5]` |
+| Card heading | Scope of coverage | `howPage.coverTitle` |
 | Card text | Alaska family law, as of {August 2026}. | `howPage.coverLead` |
 | Chips | Alaska Statutes Title 25 · Domestic violence: AS 18.65 and 18.66 · Alaska Civil Rules · Alaska Evidence Rules · Alaska family-law court decisions | `howPage.cover` |
-| Lime band heading | How well it works | `howPage.accuracyTitle` |
-| Lime band text | We tested it on 200 sample family-court documents. | `howPage.accuracyLead` |
-| Stat 1 | **103/103** documents with bad citations flagged | `howPage.accuracy[0]` |
-| Stat 2 | **2/97** clean documents flagged by mistake | `howPage.accuracy[1]` |
-| Note under stats | Changed words inside quotation marks are flagged in red. Law copied without quotation marks is flagged in red when a change alters the rule, like a dropped “not” or “shall” turned into “may”. Smaller rewording shows under “Worded differently.” | `howPage.accuracyNote` |
-| Card heading | What it doesn't do | `howPage.limitsTitle` |
-| ✕ list | Check whether the law supports your argument. · Check law from other states, or federal law. · Give legal advice. | `howPage.limits` |
-| Card text + link | For help with your case, the Family Law Self-Help Center has free forms and guidance. **Family Law Self-Help Center ↗** | `howPage.helpText`, `results.helpLink` |
-| Closing heading | Try it on your papers. | `howPage.finalTitle` |
-| Closing button | Check my document | `howPage.cta` |
+| Lime band heading | Accuracy | `howPage.accuracyTitle` |
+| Lime band text | Tested on 200 sample family-court documents. | `howPage.accuracyLead` |
+| Stat 1 | **103/103** documents with citation errors flagged | `howPage.accuracy[0]` |
+| Stat 2 | **2/97** error-free documents flagged in error | `howPage.accuracy[1]` |
+| Note under stats | Altered wording inside quotation marks is flagged in red. Law copied without quotation marks is flagged in red when a change alters the rule, such as an omitted “not” or “shall” changed to “may”. Minor rewording is listed under “Worded differently.” | `howPage.accuracyNote` |
+| Card heading | Limitations | `howPage.limitsTitle` |
+| ✕ list | It does not evaluate whether the law supports your argument. · It does not cover the law of other states or federal law. · It does not provide legal advice. | `howPage.limits` |
+| Card text + link | For assistance with your case, the Alaska Court System's Family Law Self-Help Center offers free forms and guidance. **Family Law Self-Help Center ↗** | `howPage.helpText`, `results.helpLink` |
+| Closing heading | Verify your filing | `howPage.finalTitle` |
+| Closing button | Check a document | `howPage.cta` |
 
 
 ---
@@ -290,24 +290,24 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Where | Text | Key |
 |---|---|---|
 | Small label | Privacy | `privacyPage.eyebrow` |
-| Headline, line 1 (white) | Your case | `privacyPage.title[0]` |
-| Headline, line 2 (lime) | stays yours | `privacyPage.title[1]` |
-| Paragraph | Family court papers hold the most private details of your life. We built this to never keep them. | `privacyPage.lead` |
-| Promise 1 | **Never saved**: Your document is checked in memory and thrown away right after. | `privacyPage.promises[0]` |
-| Promise 2 | **No file name**: Only the file type (Word, PDF or text) is sent. Never its name. | `privacyPage.promises[1]` |
-| Promise 3 | **No tracking**: No ads, no analytics. No outside fonts or scripts. | `privacyPage.promises[2]` |
-| Promise 4 | **Gone when you leave**: Results disappear when you close or reload the page. | `privacyPage.promises[3]` |
-| Section heading | What happens to your document | `privacyPage.flowTitle` |
-| Flow 1 | **Your device**: You choose a file. | `privacyPage.flow[0]` |
-| Flow 2 | **Our checker**: Read in memory. Never written to disk. | `privacyPage.flow[1]` |
-| Flow 3 | **Your results**: Sent back to your screen. | `privacyPage.flow[2]` |
-| Flow 4 | **Deleted**: Nothing is kept. | `privacyPage.flow[3]` |
-| Section heading | What our server writes down | `privacyPage.logsTitle` |
-| Card "Logged" | File type and size · How long the check took · Whether problems were found | `privacyPage.logged` |
-| Card "Never logged" | Any text from your document · Names, addresses or case details · Your file's name | `privacyPage.notLogged` |
-| Note | To stop abuse, your internet address is held in memory for about 10 minutes to count checks. It's never written down. | `privacyPage.ipNote` |
-| Closing heading | Check with peace of mind. | `privacyPage.finalTitle` |
-| Closing button | Check my document | `privacyPage.cta` |
+| Headline, line 1 (white) | Your information | `privacyPage.title[0]` |
+| Headline, line 2 (lime) | remains confidential | `privacyPage.title[1]` |
+| Paragraph | Family court filings contain highly sensitive personal information. ProseAI is designed never to retain it. | `privacyPage.lead` |
+| Promise 1 | **Never stored**: Your document is processed in memory and discarded immediately afterward. | `privacyPage.promises[0]` |
+| Promise 2 | **No file names**: Only the file type (Word, PDF or text) is transmitted, never the file name. | `privacyPage.promises[1]` |
+| Promise 3 | **No tracking**: No advertising or analytics, and no third-party fonts or scripts. | `privacyPage.promises[2]` |
+| Promise 4 | **Cleared when you leave**: Results are cleared when you close or reload the page. | `privacyPage.promises[3]` |
+| Section heading | How your document is handled | `privacyPage.flowTitle` |
+| Flow 1 | **Your device**: You select a file. | `privacyPage.flow[0]` |
+| Flow 2 | **Verification**: Processed in memory and never written to disk. | `privacyPage.flow[1]` |
+| Flow 3 | **Your results**: Returned to your screen. | `privacyPage.flow[2]` |
+| Flow 4 | **Deleted**: Nothing is retained. | `privacyPage.flow[3]` |
+| Section heading | What our server records | `privacyPage.logsTitle` |
+| Card "Recorded" | File type and size · Processing time · Whether issues were found | `privacyPage.logged` |
+| Card "Never recorded" | Any text from your document · Names, addresses or case details · File names | `privacyPage.notLogged` |
+| Note | To prevent abuse, your IP address is held in memory for approximately 10 minutes to count checks. It is never recorded. | `privacyPage.ipNote` |
+| Closing heading | Verify your filing with confidence | `privacyPage.finalTitle` |
+| Closing button | Check a document | `privacyPage.cta` |
 
 
 **The privacy page makes promises the code must keep.** If you change what it promises, tell me, so the code can be checked against the new wording. Today:
@@ -332,19 +332,19 @@ These appear on the error screen. Some come from the browser before anything is 
 | Empty paste | Paste the text of your document. | `web/src/api.ts`, `api/app.py`, `check.py` |
 | Pasted text too long | The text is too long. The limit is 200,000 characters. | `web/src/api.ts`, `api/app.py` |
 | Uploaded file has too much text | This document is too long to check. The limit is about 100 pages (200,000 characters). Try checking it in parts. | `api/app.py` |
-| Too many people checking at once | The checker is busy. Try again in a minute. | `api/app.py` |
-| Can't reach the server | We couldn't reach the checker. Check your internet connection and try again. | `web/src/api.ts` |
-| Broken Word file | Couldn't open this Word file. Try saving it again, or paste the text. | `check.py` |
-| Broken PDF | Couldn't open this PDF. Paste the text instead. | `check.py` |
+| Too many people checking at once | The service is busy. Please try again in a minute. | `api/app.py` |
+| Can't reach the server | The service could not be reached. Please check your internet connection and try again. | `web/src/api.ts` |
+| Broken Word file | This Word file could not be opened. Please save it again, or paste the text. | `check.py` |
+| Broken PDF | This PDF could not be opened. Please paste the text instead. | `check.py` |
 | Scanned PDF (no text) | This PDF has no readable text. It may be scanned. Paste the text instead. | `check.py` |
 | Password-protected PDF | This PDF is password-protected. Remove the password or paste the text. | `check.py` |
 | File with no text | This file has no text. | `check.py` |
-| Text file in an odd encoding | Couldn't read this file. Paste the text instead. | `check.py` |
-| Too many checks | Too many checks. Wait a few minutes and try again. | `api/app.py` |
-| Server full | The checker is busy. Try again in a minute. | `api/app.py` |
-| Took too long | This document took too long to check. Try a shorter one. | `api/app.py` |
-| Server bug | Something went wrong on our side. Try again. | `api/app.py` |
-| Anything else | Something went wrong. Try again. | `web/src/api.ts`, `web/src/App.tsx` |
+| Text file in an odd encoding | This file could not be read. Please paste the text instead. | `check.py` |
+| Too many checks | Too many checks in a short period. Please wait a few minutes and try again. | `api/app.py` |
+| Server full | The service is busy. Please try again in a minute. | `api/app.py` |
+| Took too long | This document took too long to check. Please try a shorter document. | `api/app.py` |
+| Server bug | An unexpected error occurred. Please try again. | `api/app.py` |
+| Anything else | An unexpected error occurred. Please try again. | `web/src/api.ts`, `web/src/App.tsx` |
 
 
 

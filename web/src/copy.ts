@@ -1,6 +1,7 @@
-// Every sentence the site shows, in one place. Plain language, about an
-// 8th-grade reading level. Describe what the law says; never tell the user
-// what to file (that would be legal advice).
+// Every sentence the site shows, in one place. Business-professional tone in
+// plain language (no slang, no contractions), readable by a self-represented
+// litigant. Describe what the law says; never tell the user what to file
+// (that would be legal advice).
 
 import type { Finding, Report, Status } from "./api";
 import { plural } from "./report";
@@ -15,104 +16,104 @@ export const nav = {
 
 export const landing = {
   eyebrow: "Confidential • Alaska Family Court",
-  title: ["File with confidence", "Catch citation errors in seconds"],
-  lead: "AI and manual drafting can introduce faulty case law or altered quotes. Instantly verify your custody, divorce, or support papers against Alaska statutes, court rules and cases before you submit them.",
-  cta: "Check my document",
+  title: ["File with confidence", "Verify citations in seconds"],
+  lead: "AI tools and manual drafting can introduce invalid case law and altered quotations. Verify your custody, divorce or support filing against Alaska statutes, court rules and case law before you submit it.",
+  cta: "Check a document",
   secondary: "How it works",
   badge: "Checked against Alaska law",
 
-  showcaseTitle: "See every problem, right on the page.",
-  showcaseLead: "Problems are highlighted in your own document, with the real law beside them.",
+  showcaseTitle: "Every issue, highlighted in your document",
+  showcaseLead: "Each issue is marked where it appears, alongside the text of the law.",
 
-  catchesTitle: "What it catches",
+  catchesTitle: "What ProseAI detects",
   catches: [
     {
-      title: "Made-up cases and laws",
-      text: "Citations that don't exist in Alaska law.",
+      title: "Nonexistent citations",
+      text: "Statutes, rules and cases that do not exist in Alaska law.",
       example: "Smith v. Jones, 512 P.3d 88",
     },
     {
-      title: "Wrong citation numbers",
-      text: "Real cases with the wrong number, and the right one to copy.",
+      title: "Incorrect citation numbers",
+      text: "Real cases cited with the wrong number, with the correct citation provided.",
       example: "123 P.3d 456 → 141 P.3d 719",
     },
     {
-      title: "Changed quotes",
-      text: "Quoted law with words added, swapped or left out.",
+      title: "Altered quotations",
+      text: "Quoted law with words added, substituted or omitted.",
       example: "“shall decide” → “may decide”",
     },
   ],
 
   stats: [
-    { value: "103/103", label: "test documents with bad citations caught" },
-    { value: "Seconds", label: "to check a full filing" },
-    { value: "0", label: "documents ever saved" },
+    { value: "103/103", label: "test documents with citation errors detected" },
+    { value: "Seconds", label: "to review a complete filing" },
+    { value: "0", label: "documents retained" },
   ],
 
-  stepsTitle: "Three steps.",
+  stepsTitle: "A three-step process",
   steps: [
-    { title: "Upload", text: "A Word file, a PDF or pasted text." },
-    { title: "We check", text: "Every statute, rule, case and quote, against Alaska law." },
-    { title: "You fix", text: "See each problem in your document, with the real law beside it." },
+    { title: "Upload", text: "Submit a Word file, a PDF or pasted text." },
+    { title: "Verify", text: "Every statute, rule, case and quotation is checked against Alaska law." },
+    { title: "Review", text: "Each issue is shown in your document, alongside the text of the law." },
   ],
 
-  privacyTitle: "Your legal papers stay private.",
+  privacyTitle: "Your legal documents remain confidential",
   privacy: [
-    "Your document is never saved.",
-    "We never see your file's name.",
-    "No ads, no tracking.",
+    "Documents are never stored.",
+    "File names are never transmitted.",
+    "No advertising or tracking.",
   ],
 
-  privacyLink: "Read our privacy promise",
+  privacyLink: "Read our privacy commitments",
 
-  finalTitle: "Ready when you are.",
-  finalLead: "It takes seconds.",
+  finalTitle: "Verify your filing before you submit it",
+  finalLead: "Results in seconds.",
   pillCta: "Check now",
 
   // The sample results screen in the scroll preview (made-up example).
   mock: {
-    verdict: "3 problems found",
+    verdict: "3 issues found",
     cards: [
       { label: "Not found", cite: "AS 25.24.946" },
-      { label: "Wrong citation number", cite: "Doe v. Roe, 123 P.3d 456" },
-      { label: "Quote doesn't match the law", cite: "" }, // shows: "… may shall consider …"
+      { label: "Incorrect citation number", cite: "Doe v. Roe, 123 P.3d 456" },
+      { label: "Quotation does not match the law", cite: "" }, // shows: "… may shall consider …"
     ],
   },
 };
 
 export const howPage = {
   eyebrow: "How it works",
-  title: ["From upload", "to answer in seconds"],
-  lead: "Here's what happens to your papers, and what you'll see.",
+  title: ["From upload", "to results in seconds"],
+  lead: "How your document is reviewed, and what the results show.",
 
   stepsTitle: "Three steps",
   steps: [
     {
-      title: "Upload your papers",
-      text: "Drop in a Word file or PDF, or paste the text. Up to 25 MB.",
+      title: "Upload your document",
+      text: "Submit a Word file or PDF, or paste the text. Up to 25 MB.",
     },
     {
-      title: "We look up every citation",
+      title: "Every citation is verified",
       text: "Each statute, court rule and case is checked against Alaska law.",
     },
     {
-      title: "We compare every quote",
-      text: "Quoted law is compared word by word with the real text.",
+      title: "Every quotation is compared",
+      text: "Quoted law is compared word for word with the source text.",
     },
   ],
 
-  seeTitle: "What you'll see",
+  seeTitle: "Understanding your results",
   see: [
-    { tone: "problem", label: "Not found", text: "The law or case isn't in Alaska law. It may be made up." },
-    { tone: "problem", label: "Wrong citation number", text: "The case is real, but its number is wrong. We show the right one." },
-    { tone: "problem", label: "Quote doesn't match", text: "Words in quotation marks differ from the law. We show both." },
-    { tone: "problem", label: "Changes what the law says", text: "Copied law with a change that alters the rule, like a dropped “not”." },
-    { tone: "review", label: "Worded differently", text: "Copied wording with small changes. Usually fine." },
-    { tone: "info", label: "Couldn't check", text: "Outside Alaska family law, so not checked." },
+    { tone: "problem", label: "Not found", text: "The statute, rule or case does not appear in Alaska law and may be fabricated." },
+    { tone: "problem", label: "Incorrect citation number", text: "The case exists, but its citation number is incorrect. The correct citation is provided." },
+    { tone: "problem", label: "Quotation does not match", text: "Words in quotation marks differ from the law. Both versions are shown." },
+    { tone: "problem", label: "Alters the meaning of the law", text: "Copied text with a change that alters the rule, such as an omitted “not”." },
+    { tone: "review", label: "Worded differently", text: "Text that closely follows the law with minor changes. Typically acceptable." },
+    { tone: "info", label: "Could not be checked", text: "Outside the scope of Alaska family law." },
   ],
 
-  coverTitle: "What it covers",
-  coverLead: `Alaska family law, as of ${LAW_AS_OF}.`,
+  coverTitle: "Scope of coverage",
+  coverLead: `Alaska family law, current as of ${LAW_AS_OF}.`,
   cover: [
     "Alaska Statutes Title 25",
     "Domestic violence: AS 18.65 and 18.66",
@@ -121,168 +122,168 @@ export const howPage = {
     "Alaska family-law court decisions",
   ],
 
-  accuracyTitle: "How well it works",
-  accuracyLead: "We tested it on 200 sample family-court documents.",
+  accuracyTitle: "Accuracy",
+  accuracyLead: "Tested on 200 sample family-court documents.",
   accuracy: [
-    { value: "103/103", label: "documents with bad citations flagged" },
-    { value: "2/97", label: "clean documents flagged by mistake" },
+    { value: "103/103", label: "documents with citation errors flagged" },
+    { value: "2/97", label: "error-free documents flagged in error" },
   ],
-  accuracyNote: "Changed words inside quotation marks are flagged in red. Law copied without quotation marks is flagged in red when a change alters the rule, like a dropped “not” or “shall” turned into “may”. Smaller rewording shows under “Worded differently.”",
+  accuracyNote: "Altered wording inside quotation marks is flagged in red. Law copied without quotation marks is flagged in red when a change alters the rule, such as an omitted “not” or “shall” changed to “may”. Minor rewording is listed under “Worded differently.”",
 
-  limitsTitle: "What it doesn't do",
+  limitsTitle: "Limitations",
   limits: [
-    "Check whether the law supports your argument.",
-    "Check law from other states, or federal law.",
-    "Give legal advice.",
+    "It does not evaluate whether the law supports your argument.",
+    "It does not cover the law of other states or federal law.",
+    "It does not provide legal advice.",
   ],
-  helpText: "For help with your case, the Family Law Self-Help Center has free forms and guidance.",
+  helpText: "For assistance with your case, the Alaska Court System's Family Law Self-Help Center offers free forms and guidance.",
 
-  finalTitle: "Try it on your papers",
-  cta: "Check my document",
+  finalTitle: "Verify your filing",
+  cta: "Check a document",
 };
 
 export const privacyPage = {
   eyebrow: "Privacy",
-  title: ["Your case", "stays yours"],
-  lead: "Family court papers hold the most private details of your life. We built this to never keep them.",
+  title: ["Your information", "remains confidential"],
+  lead: "Family court filings contain highly sensitive personal information. ProseAI is designed never to retain it.",
 
   promises: [
-    { title: "Never saved", text: "Your document is checked in memory and thrown away right after." },
-    { title: "No file name", text: "Only the file type (Word, PDF or text) is sent. Never its name." },
-    { title: "No tracking", text: "No ads, no analytics. No outside fonts or scripts." },
-    { title: "Gone when you leave", text: "Results disappear when you close or reload the page." },
+    { title: "Never stored", text: "Your document is processed in memory and discarded immediately afterward." },
+    { title: "No file names", text: "Only the file type (Word, PDF or text) is transmitted, never the file name." },
+    { title: "No tracking", text: "No advertising or analytics, and no third-party fonts or scripts." },
+    { title: "Cleared when you leave", text: "Results are cleared when you close or reload the page." },
   ],
 
-  flowTitle: "What happens to your document",
+  flowTitle: "How your document is handled",
   flow: [
-    { title: "Your device", text: "You choose a file." },
-    { title: "Our checker", text: "Read in memory. Never written to disk." },
-    { title: "Your results", text: "Sent back to your screen." },
-    { title: "Deleted", text: "Nothing is kept." },
+    { title: "Your device", text: "You select a file." },
+    { title: "Verification", text: "Processed in memory and never written to disk." },
+    { title: "Your results", text: "Returned to your screen." },
+    { title: "Deleted", text: "Nothing is retained." },
   ],
 
-  logsTitle: "What our server writes down",
+  logsTitle: "What our server records",
   logged: {
-    title: "Logged",
-    items: ["File type and size", "How long the check took", "Whether problems were found"],
+    title: "Recorded",
+    items: ["File type and size", "Processing time", "Whether issues were found"],
   },
   notLogged: {
-    title: "Never logged",
-    items: ["Any text from your document", "Names, addresses or case details", "Your file's name"],
+    title: "Never recorded",
+    items: ["Any text from your document", "Names, addresses or case details", "File names"],
   },
-  ipNote: "To stop abuse, your internet address is held in memory for about 10 minutes to count checks. It's never written down.",
+  ipNote: "To prevent abuse, your IP address is held in memory for approximately 10 minutes to count checks. It is never recorded.",
 
-  finalTitle: "Check with peace of mind.",
-  cta: "Check my document",
+  finalTitle: "Verify your filing with confidence",
+  cta: "Check a document",
 };
 
 export const home = {
-  title: "Verify your court document in seconds.",
-  lead: "Catch invalid statutes, misquoted passages, and non-existent cases automatically before submitting your Alaska family law filing.",
-  drop: "Drop your document here",
-  choose: "Choose a file",
+  title: "Verify your court filing",
+  lead: "Detect invalid statutes, misquoted passages and nonexistent cases before you submit your Alaska family law filing.",
+  drop: "Drag and drop your document here",
+  choose: "Select a file",
   types: "Word, PDF or text · up to 25 MB",
   pasteToggle: "Paste text instead",
   fileToggle: "Upload a file instead",
-  pasteLabel: "Paste your document",
-  pastePlaceholder: "Paste the text of your court papers here.",
-  check: "Check",
-  trust: ["Confidential", "Results in Seconds", "Files Never Saved"],
+  pasteLabel: "Paste your document text",
+  pastePlaceholder: "Paste the text of your court filing here.",
+  check: "Check document",
+  trust: ["Confidential", "Checked Against Alaska Law", "Transparent Findings"],
 };
 
 export const checking = {
   uploading: (percent: number) => `Uploading… ${percent}%`,
-  uploadingDetail: "Large files can take a minute on a slow connection. Pasting the text is faster.",
+  uploadingDetail: "Large files may take up to a minute on slower connections. Pasting the text is faster.",
   title: "Checking your document…",
-  detail: "Looking up every citation and quote in Alaska law.",
+  detail: "Verifying each citation and quotation against Alaska law.",
 };
 
 export function verdictTitle(report: Report): string {
   const { verdict, problems } = report.summary;
-  if (verdict === "problems") return `${plural(problems, "problem", "problems")} found`;
-  if (verdict === "clear") return "No problems found";
+  if (verdict === "problems") return `${plural(problems, "issue", "issues")} found`;
+  if (verdict === "clear") return "No issues found";
   return "No Alaska citations found";
 }
 
 export function verdictDetail(report: Report): string {
   const { verdict, citations_checked, quotes_checked } = report.summary;
-  const checked = `We checked ${plural(citations_checked, "citation", "citations")}` +
-    (quotes_checked ? ` and ${plural(quotes_checked, "quote", "quotes")}.` : ".");
+  const checked = `${plural(citations_checked, "citation", "citations")}` +
+    (quotes_checked ? ` and ${plural(quotes_checked, "quotation", "quotations")}` : "") + " reviewed.";
   if (verdict === "nothing_found") {
-    return "We check Alaska family-law statutes, court rules and cases. Nothing in this document matched.";
+    return "ProseAI reviews Alaska family-law statutes, court rules and cases. No matching citations were found in this document.";
   }
   if (verdict === "clear") {
-    return `${checked} Each one we could check exists, and quoted law matches.`;
+    return `${checked} Every citation that could be verified exists, and all quoted law matches the source text.`;
   }
   return checked;
 }
 
 export const results = {
-  scopeNote: "This checks that cited law exists and is quoted correctly. It doesn't check whether the law supports your case.",
+  scopeNote: "This review confirms that cited law exists and is quoted accurately. It does not assess whether the law supports your case.",
   reviewTitle: "Worded differently from the law",
-  reviewNote: "These words look copied from the law, with some changes. Without quotation marks, this is usually fine.",
-  infoTitle: "Couldn't check",
-  okTitle: "Found in Alaska law",
+  reviewNote: "This text appears to be copied from the law with minor changes. Without quotation marks, this is typically acceptable.",
+  infoTitle: "Could not be checked",
+  okTitle: "Verified in Alaska law",
   documentTitle: "Your document",
   again: "Check another document",
   print: "Print or save as PDF",
-  helpTitle: "Need help with your case?",
-  helpText: "The Alaska Court System's Family Law Self-Help Center has free forms and guidance.",
+  helpTitle: "Need assistance with your case?",
+  helpText: "The Alaska Court System's Family Law Self-Help Center offers free forms and guidance.",
   helpLink: "Family Law Self-Help Center",
   showInDocument: "Show in document",
   appears: (n: number) => `Appears ${n} times`,
   copy: "Copy",
-  copyLaw: "Copy the law's wording",
+  copyLaw: "Copy the text of the law",
   copied: "Copied",
   yourDocument: "Your document",
-  lawSays: "The law says",
+  lawSays: "The law states",
   added: "not in the law",
-  missing: "left out",
+  missing: "omitted",
   mark: "mark",
   marks: "marks",
 };
 
 export const STATUS_LABEL: Record<Status, string> = {
   not_found: "Not found",
-  wrong_number: "Wrong citation number",
-  quote_changed: "Quote doesn't match the law",
-  meaning_changed: "Changes what the law says",
+  wrong_number: "Incorrect citation number",
+  quote_changed: "Quotation does not match the law",
+  meaning_changed: "Alters the meaning of the law",
   possibly_changed: "Worded differently",
-  cannot_check: "Couldn't check",
-  verified: "Found",
+  cannot_check: "Could not be checked",
+  verified: "Verified",
 };
 
 /** One or two sentences explaining a finding. */
 export function explain(f: Finding): string {
   switch (f.status) {
     case "not_found":
-      if (f.kind === "statute") return "We couldn't find this law in Alaska's statutes. It may not exist.";
-      if (f.kind === "rule") return "We couldn't find this rule in the Alaska Civil or Evidence Rules. It may not exist.";
-      return "We couldn't find this case among Alaska family-law decisions. It may not exist, or it may be outside what we check.";
+      if (f.kind === "statute") return "This statute was not found in the Alaska Statutes and may not exist.";
+      if (f.kind === "rule") return "This rule was not found in the Alaska Civil or Evidence Rules and may not exist.";
+      return "This case was not found among Alaska family-law decisions. It may not exist, or it may fall outside the scope of this review.";
     case "wrong_number":
-      return "This case is real, but the citation number doesn't match. Alaska court records list it as:";
+      return "This case exists, but the citation number is incorrect. Alaska court records list it as:";
     case "quote_changed":
-      return "The words in quotation marks don't match the law.";
+      return "The quoted text does not match the law.";
     case "meaning_changed":
-      return `This looks copied from the law, but it ${f.reason ?? "changes a key word"}, which changes what the law says.`;
+      return `This text appears to be copied from the law, but it ${f.reason ?? "changes a key word"}, which alters the meaning of the law.`;
     case "possibly_changed":
       return ""; // the section note already explains these
     case "cannot_check":
-      if (f.kind === "quote") return "We couldn't find where this quote comes from, so we didn't check it.";
-      return "This is outside Alaska family law, so we didn't check it.";
+      if (f.kind === "quote") return "The source of this quotation could not be identified, so it was not checked.";
+      return "This falls outside Alaska family law and was not checked.";
     default:
       return "";
   }
 }
 
 export const errors = {
-  title: "We couldn't check this document",
+  title: "This document could not be checked",
   retry: "Try again",
 };
 
 export const footer = {
-  notAdvice: "This tool checks citations. It is not legal advice.",
-  lawAsOf: `Alaska law as of ${LAW_AS_OF}.`,
+  notAdvice: "ProseAI verifies citations. It does not provide legal advice.",
+  lawAsOf: `Alaska law current as of ${LAW_AS_OF}.`,
   privacy: "Privacy",
   how: "How it works",
 };

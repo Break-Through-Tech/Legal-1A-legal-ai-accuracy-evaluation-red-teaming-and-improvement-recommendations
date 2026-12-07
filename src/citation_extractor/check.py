@@ -178,7 +178,7 @@ def _decode(data: bytes) -> str:
             return data.decode(encoding)
         except UnicodeDecodeError:
             continue
-    raise UnreadableDocument("Couldn't read this file. Paste the text instead.")
+    raise UnreadableDocument("This file could not be read. Please paste the text instead.")
 
 
 def _docx_paragraphs(data: bytes) -> list[str]:
@@ -187,7 +187,7 @@ def _docx_paragraphs(data: bytes) -> list[str]:
     try:
         document = Document(io.BytesIO(data))
     except Exception as exc:  # python-docx raises several types for bad files
-        raise UnreadableDocument("Couldn't open this Word file. Try saving it again, or paste the text.") from exc
+        raise UnreadableDocument("This Word file could not be opened. Please save it again, or paste the text.") from exc
     return [p.text for p in document.paragraphs]
 
 
@@ -218,7 +218,7 @@ def _pdf_paragraphs(data: bytes) -> list[str]:
     except UnreadableDocument:
         raise
     except (PdfReadError, ValueError, OSError) as exc:
-        raise UnreadableDocument("Couldn't open this PDF. Paste the text instead.") from exc
+        raise UnreadableDocument("This PDF could not be opened. Please paste the text instead.") from exc
 
     paragraphs, current = [], []
     for raw in lines:

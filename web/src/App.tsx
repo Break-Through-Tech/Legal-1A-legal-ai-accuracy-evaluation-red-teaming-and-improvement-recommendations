@@ -38,7 +38,7 @@ export function App() {
     try {
       setState({ phase: "done", report: await check() });
     } catch (err) {
-      const message = err instanceof CheckError ? err.message : "Something went wrong. Try again.";
+      const message = err instanceof CheckError ? err.message : "An unexpected error occurred. Please try again.";
       setState({ phase: "error", message });
     }
   }
