@@ -174,11 +174,16 @@ p, li { text-wrap: pretty; }
   display: inline-block; margin: 0 0 1.25rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--lime);
 }
-.display { font-size: clamp(2.2rem, 5.8vw, 4.4rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.04; margin: 0; max-width: 18ch; text-wrap: balance; }
+.display { font-size: clamp(2rem, 5.2vw, 4rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.04; margin: 0; max-width: 18ch; text-wrap: balance; }
+/* Landing title: one line per phrase on wider screens (5.2vw keeps the longer one inside the page). */
+@media (min-width: 700px) {
+  .hero-landing .display, .page-hero .display { max-width: none; }
+  .hero-landing .display span, .page-hero .display span { white-space: nowrap; }
+}
 .display span { display: block; }
 .display .highlight { color: var(--lime); }
 .small-display { font-size: clamp(2.2rem, 5vw, 3.6rem); }
-.hero-lead { text-wrap: balance; font-size: clamp(1rem, 1.6vw, 1.1rem); color: rgb(255 255 255 / 0.78); max-width: 36rem; margin: 1.5rem auto 2.25rem; }
+.hero-lead { text-wrap: balance; font-size: clamp(1rem, 1.6vw, 1.1rem); color: rgb(255 255 255 / 0.78); max-width: 42rem; margin: 1.5rem auto 2.25rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 .badge {
   display: inline-flex; align-items: center; gap: 0.5rem; margin: 2.25rem 0 0; padding: 0.5rem 1rem;
