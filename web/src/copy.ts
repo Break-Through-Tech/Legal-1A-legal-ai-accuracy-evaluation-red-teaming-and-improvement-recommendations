@@ -5,7 +5,7 @@
 import type { Finding, Report, Status } from "./api";
 import { plural } from "./report";
 
-export const SITE_NAME = "Alaska Citation Check";
+export const SITE_NAME = "ProseAI";
 export const LAW_AS_OF = "August 2026";
 export const SELF_HELP_URL = "https://courts.alaska.gov/shc/family/index.htm";
 

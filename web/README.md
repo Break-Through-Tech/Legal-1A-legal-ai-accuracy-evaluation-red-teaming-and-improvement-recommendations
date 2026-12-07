@@ -1,4 +1,4 @@
-# Alaska Citation Check: website
+# ProseAI: website
 
 The page people use to check their family-court papers. It sends the document to the API in `api/` and shows the report.
 

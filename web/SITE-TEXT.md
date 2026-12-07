@@ -27,7 +27,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text | Key |
 |---|---|---|
-| Site name (header, footer, browser tab) | Alaska Citation Check | `SITE_NAME` |
+| Site name (header, footer) | ProseAI | `SITE_NAME` |
 | Header link | How it works | `footer.how` |
 | Header link | Privacy | `footer.privacy` |
 | Header button | Check a document | `nav.cta` |
@@ -41,7 +41,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 
 | Where | Text |
 |---|---|
-| Browser tab title | Alaska Citation Check |
+| Browser tab title | ProseAI · Alaska Citation Check |
 | Description shown in search results | Instantly verify legal citations in your Alaska family court documents. Protect your case by catching incorrect quotes and invalid citations before filing. |
 
 
