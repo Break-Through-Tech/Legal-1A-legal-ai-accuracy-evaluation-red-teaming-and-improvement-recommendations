@@ -31,6 +31,11 @@ Every finding has a `status` and a `severity`:
                                  law), or a quote with no source text
     verified           ok        found, or matches the source text
 
+The summary verdict is "problems" when there is any problem finding, else
+"clear" when something was checked, else "nothing_found". Review findings
+never change the verdict: they are listed for the user to look at if they
+want, because most of them are ordinary paraphrase.
+
 Nothing here uses an LLM or the answer key: the same document always gives
 the same report.
 """
@@ -458,15 +463,17 @@ def _summary(findings: list[dict]) -> dict:
                if f["kind"] == "quote" else "")
         distinct[f["severity"]].add(key)
 
+    # Only "problem" findings decide the verdict. "review" findings (copied text
+    # worded differently from the law) are mostly paraphrase: on the benchmark
+    # they appear in 66 of 97 clean documents, so they are counted for the
+    # interface to list (collapsed), never used to warn.
     problems, review = len(distinct["problem"]), len(distinct["review"])
-    if not findings:
-        verdict = "nothing_found"
-    elif problems:
+    if problems:
         verdict = "problems"
-    elif review:
-        verdict = "review"
-    else:
+    elif distinct["ok"] or review:
         verdict = "clear"
+    else:
+        verdict = "nothing_found"  # no citation or quote that could be checked
     return {
         "verdict": verdict,
         "problems": problems,

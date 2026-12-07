@@ -153,6 +153,16 @@ def test_statute_outside_alaska_family_law_cannot_be_checked(checker):
     report = check_text("See AS 11.56.807.", checker)
     assert _only(report, "cannot_check")["severity"] == "info"
     assert not report["risk"]["flagged"]
+    assert report["summary"]["verdict"] == "nothing_found"  # nothing checkable, so not "clear"
+
+
+@pytest.mark.integration
+def test_review_findings_do_not_change_the_verdict(checker):
+    # Clean benchmark document whose copied passages are worded differently from the law.
+    report = check_document(DOCUMENTS / "doc-0098.docx", checker=checker)
+    assert report["summary"]["to_review"] > 0
+    assert report["summary"]["problems"] == 0
+    assert report["summary"]["verdict"] == "clear"
 
 
 @pytest.mark.integration
