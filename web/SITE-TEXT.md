@@ -30,7 +30,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Site name (header, footer) | ProseAI | `SITE_NAME` |
 | Header link | How it works | `footer.how` |
 | Header link | Privacy | `footer.privacy` |
-| Header button | Check document | `nav.cta` |
+| Header button (green, beside the glass bar) | Check document | `nav.cta` |
 | Footer line | ProseAI verifies citations. It does not provide legal advice. | `footer.notAdvice` |
 | Footer line | Alaska law as of {August 2026}. | `footer.lawAsOf`, date in `LAW_AS_OF` |
 | Footer links | How it works · Privacy | `footer.how`, `footer.privacy` |
@@ -202,7 +202,17 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Collapsed section | Could not be checked | `results.infoTitle` |
 | Collapsed section | Verified in Alaska law | `results.okTitle` |
 | Document heading | Your document · {n} marks | `results.documentTitle`, `results.mark(s)` |
-| Card link | Show in document | `results.showInDocument` |
+| Card tooltip (the whole card is clickable and jumps to the spot) | Show in document | `results.showInDocument` |
+| Card button (changed quotation) | Accept correction | `results.accept` |
+| Card button (beside each correct citation) | Use this citation | `results.useCitation` |
+| Card link | Edit in document | `results.editHere` |
+| Card status after a fix | Corrected / Edited | `results.corrected`, `results.edited` |
+| Document button | Edit document / Done editing | `results.editDocument`, `results.doneEditing` |
+| Document heading count | {n} change(s) made | `results.changes` |
+| Note while editing | Edits stay on this page only and are cleared when you leave. Download the document to keep them. | `results.editNote` |
+| Button after edits | Check edited document | `results.recheck` |
+| Download buttons | Download Word (.docx) · Download text (.txt) | `results.downloadWord`, `results.downloadText` |
+| Note under downloads | Downloads contain the text only. Formatting such as bold and headings is not preserved. | `results.exportNote` |
 | Card note | Appears {n} times | `results.appears` |
 | Copy button (correct case citation) | Copy | `results.copy` |
 | Copy button (quote) | Copy the text of the law | `results.copyLaw` |
@@ -212,8 +222,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Legend: red words | not in the law | `results.added` |
 | Legend: green words | omitted | `results.missing` |
 | Help box heading | Need assistance with your case? | `results.helpTitle` |
-| Help box text | The Alaska Court System's Family Law Self-Help Center offers free forms and guidance. | `results.helpText` |
-| Help box link | Family Law Self-Help Center | `results.helpLink` |
+| Help box text | The **[Alaska Court System's Family Law Self-Help Center]** offers free forms and guidance. | `results.help`, `SELF_HELP_NAME` |
 
 
 ### Results: card labels and explanations
@@ -276,7 +285,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Note under stats | Altered wording inside quotation marks is flagged in red. Law copied without quotation marks is flagged in red when a change alters the rule, such as an omitted “not” or “shall” changed to “may”. Minor rewording is listed under “Worded differently.” | `howPage.accuracyNote` |
 | Card heading | Limitations | `howPage.limitsTitle` |
 | ✕ list | It does not evaluate whether the law supports your argument. · It does not cover the law of other states or federal law. · It does not provide legal advice. | `howPage.limits` |
-| Card text + link | For assistance with your case, the Alaska Court System's Family Law Self-Help Center offers free forms and guidance. **Family Law Self-Help Center ↗** | `howPage.helpText`, `results.helpLink` |
+| Card text | For assistance with your case, the **[Alaska Court System's Family Law Self-Help Center]** offers free forms and guidance. | `howPage.help`, `SELF_HELP_NAME` |
 | Closing heading | Verify your filing | `howPage.finalTitle` |
 | Closing button | Check a document | `howPage.cta` |
 
@@ -346,5 +355,4 @@ These appear on the error screen. Some come from the browser before anything is 
 | Server bug | An unexpected error occurred. Please try again. | `api/app.py` |
 | Anything else | An unexpected error occurred. Please try again. | `web/src/api.ts`, `web/src/App.tsx` |
 
-
-
+Wherever the Alaska Court System's Family Law Self-Help Center is named, the name links to https://courts.alaska.gov/shc/family/index.htm (opens in a new tab).

@@ -1,4 +1,5 @@
-import { howPage, privacyPage, results, SELF_HELP_URL } from "../copy";
+import { howPage, privacyPage } from "../copy";
+import { SelfHelp } from "../components/Layout";
 import { useReveal } from "../effects";
 import { SeverityIcon } from "../components/Results";
 
@@ -120,12 +121,7 @@ export function HowItWorks() {
               </li>
             ))}
           </ul>
-          <p className="muted">
-            {p.helpText}{" "}
-            <a className="text-link" href={SELF_HELP_URL} target="_blank" rel="noopener noreferrer">
-              {results.helpLink} ↗
-            </a>
-          </p>
+          <SelfHelp parts={p.help} className="muted" />
         </div>
       </section>
 

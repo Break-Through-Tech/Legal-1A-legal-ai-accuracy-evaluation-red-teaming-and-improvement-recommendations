@@ -81,7 +81,7 @@ export function App() {
           <button type="button" className="button lime" onClick={reset}>{errors.retry}</button>
         </section>
       )}
-      {state.phase === "done" && <Results report={state.report} onReset={reset} />}
+      {state.phase === "done" && <Results report={state.report} onReset={reset} onRecheck={(text) => run(() => checkText(text))} />}
     </Page>
   );
 }

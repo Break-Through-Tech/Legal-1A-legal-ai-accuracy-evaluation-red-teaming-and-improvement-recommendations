@@ -9,6 +9,8 @@ import { plural } from "./report";
 export const SITE_NAME = "ProseAI";
 export const LAW_AS_OF = "August 2026";
 export const SELF_HELP_URL = "https://courts.alaska.gov/shc/family/index.htm";
+/** Linked to SELF_HELP_URL wherever it appears. */
+export const SELF_HELP_NAME = "Alaska Court System's Family Law Self-Help Center";
 
 export const nav = {
   cta: "Check document",
@@ -136,7 +138,7 @@ export const howPage = {
     "It does not cover the law of other states or federal law.",
     "It does not provide legal advice.",
   ],
-  helpText: "For assistance with your case, the Alaska Court System's Family Law Self-Help Center offers free forms and guidance.",
+  help: ["For assistance with your case, the ", " offers free forms and guidance."],
 
   finalTitle: "Verify your filing",
   cta: "Check a document",
@@ -228,9 +230,22 @@ export const results = {
   again: "Check another document",
   print: "Print or save as PDF",
   helpTitle: "Need assistance with your case?",
-  helpText: "The Alaska Court System's Family Law Self-Help Center offers free forms and guidance.",
-  helpLink: "Family Law Self-Help Center",
+  help: ["The ", " offers free forms and guidance."],
   showInDocument: "Show in document",
+  accept: "Accept correction",
+  useCitation: "Use this citation",
+  editHere: "Edit in document",
+  corrected: "Corrected",
+  edited: "Edited",
+  editDocument: "Edit document",
+  doneEditing: "Done editing",
+  editNote: "Edits stay on this page only and are cleared when you leave. Download the document to keep them.",
+  changes: (n: number) => `${n} ${n === 1 ? "change" : "changes"} made`,
+  recheck: "Check edited document",
+  downloadWord: "Download Word (.docx)",
+  downloadText: "Download text (.txt)",
+  exportNote: "Downloads contain the text only. Formatting such as bold and headings is not preserved.",
+  editLabel: (n: number) => `Paragraph ${n}`,
   appears: (n: number) => `Appears ${n} times`,
   copy: "Copy",
   copyLaw: "Copy the text of the law",

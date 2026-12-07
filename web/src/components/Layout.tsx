@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { footer, nav, SITE_NAME } from "../copy";
+import { footer, nav, SELF_HELP_NAME, SELF_HELP_URL, SITE_NAME } from "../copy";
 import { useScrolledPast } from "../effects";
 
 export function Logo() {
@@ -16,22 +16,24 @@ export function Header() {
   const scrolled = useScrolledPast(12);
   return (
     <header className={`header${scrolled ? " scrolled" : ""}`}>
-      <div className="header-pill glass">
-        <a className="wordmark" href="#/">
-          <Logo />
-          <span>{SITE_NAME}</span>
-        </a>
-        <nav className="nav">
-          <a href="#/how">{footer.how}</a>
-          <a href="#/privacy">{footer.privacy}</a>
-          <a className="nav-cta" href="#/check">
-            {nav.cta}
-            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" className="arrow">
-              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2.2"
-                strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+      <div className="header-row">
+        <div className="header-pill glass">
+          <a className="wordmark" href="#/">
+            <Logo />
+            <span>{SITE_NAME}</span>
           </a>
-        </nav>
+          <nav className="nav">
+            <a href="#/how">{footer.how}</a>
+            <a href="#/privacy">{footer.privacy}</a>
+          </nav>
+        </div>
+        <a className="button lime nav-cta" href="#/check">
+          {nav.cta}
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" className="arrow">
+            <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2.2"
+              strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </a>
       </div>
     </header>
   );
@@ -71,5 +73,18 @@ function Backdrop() {
       <span className="glow glow-teal" />
       <span className="glow glow-blue" />
     </div>
+  );
+}
+
+/** A sentence that mentions the Self-Help Center, with its name linked. */
+export function SelfHelp({ parts, className }: { parts: readonly [string, string] | string[]; className?: string }) {
+  return (
+    <p className={className}>
+      {parts[0]}
+      <a className="self-help-link" href={SELF_HELP_URL} target="_blank" rel="noopener noreferrer">
+        {SELF_HELP_NAME}<span className="sr-only"> (opens in a new tab)</span>
+      </a>
+      {parts[1]}
+    </p>
   );
 }
