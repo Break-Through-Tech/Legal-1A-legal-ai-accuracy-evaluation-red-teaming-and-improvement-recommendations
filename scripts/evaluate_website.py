@@ -68,6 +68,8 @@ def main() -> int:
     parser.add_argument("--url", help="test a running API instead of an in-process one")
     parser.add_argument("--max-missed", type=int, default=0,
                         help="corrupt documents allowed to come back without problems (default 0)")
+    parser.add_argument("--max-long-seconds", type=float, default=5,
+                        help="slowest allowed check of a ~95-page filing (default 5; about 2 s today)")
     parser.add_argument("--max-false-alarms", type=int, default=8,
                         help="clean documents allowed to be flagged (default 8, today's result)")
     args = parser.parse_args()
@@ -133,6 +135,23 @@ def main() -> int:
         if response.status_code != status or got != code:
             fail(f"{what}: expected {status} {code}, got {response.status_code} {got}")
 
+    # Speed on a long filing: benchmark documents joined to just under the
+    # 200,000-character limit (about 95 pages), sent as pasted text.
+    long_parts, size = [], 0
+    for doc in manifest["documents"]:
+        part = "\n\n".join(read_paragraphs((BENCHMARK / doc["file"]).read_bytes(), "x.docx"))
+        if size + len(part) > 195_000:
+            break
+        long_parts.append(part)
+        size += len(part)
+    started = time.perf_counter()
+    long_response = post_text(client, json.dumps({"text": "\n\n".join(long_parts)}).encode())
+    long_seconds = time.perf_counter() - started
+    if long_response.status_code != 200:
+        fail(f"long filing: HTTP {long_response.status_code}")
+    elif long_seconds > args.max_long_seconds:
+        fail(f"long filing took {long_seconds:.1f} s (allowed {args.max_long_seconds:g})")
+
     ok = post_file(client, sample, "docx")
     if ok.headers.get("cache-control") != "no-store":
         fail("missing Cache-Control: no-store")
@@ -151,6 +170,7 @@ def main() -> int:
     print(f"Corrupt documents flagged: {counts['caught']}/{counts['corrupt']}")
     print(f"Clean documents flagged by mistake: {counts['false_alarm']}/{counts['clean']}")
     print(f"Time per document: median {statistics.median(times):.2f} s, slowest {max(times):.2f} s")
+    print(f"Long filing ({size:,} characters, about {size // 2000} pages): {long_seconds:.1f} s")
     print(f"Error cases checked: {len(cases)}")
     if failures:
         print(f"\nFAILED ({len(failures)}):")

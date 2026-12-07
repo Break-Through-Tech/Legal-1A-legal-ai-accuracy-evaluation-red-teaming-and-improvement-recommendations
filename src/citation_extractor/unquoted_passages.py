@@ -28,7 +28,9 @@ passages, which promise to be verbatim, still get the full check.
 from __future__ import annotations
 
 import re
+import threading
 from difflib import SequenceMatcher
+from functools import lru_cache
 
 from .quote_extractor import CITATION_PATTERNS, extract_quotes_from_paragraphs
 # CHANGED (2026-11-17): also imports check_quote and locate_sources.
@@ -120,7 +122,31 @@ def _appended_end(paragraph: str, end: int) -> int | None:
     return stop if 1 <= len(WORD_RE.findall(tail)) <= MAX_TAIL else None
 
 
-def _runs(para_tokens: list[str], source_tokens: list[str]):
+# ADDED (2026-12-07): a source's words and match index are built once, not once per paragraph
+# (a 95-page filing re-indexed the same statutes ~1,600 times). Results are unchanged.
+@lru_cache(maxsize=512)
+def _source_words(source: str) -> tuple[tuple[re.Match, ...], tuple[str, ...]]:
+    words = tuple(_words(source))
+    return words, tuple(m.group().lower() for m in words)
+
+
+# SequenceMatcher indexes its second sequence once (set_seq2) and can then be
+# matched against many first sequences. It is not thread-safe, so each thread
+# (the API runs checks in a thread pool) keeps its own.
+_matchers = threading.local()
+
+
+def _matcher(source_tokens: tuple[str, ...]) -> SequenceMatcher:
+    cache = getattr(_matchers, "cache", None)
+    if cache is None or len(cache) > 512:
+        cache = _matchers.cache = {}
+    matcher = cache.get(source_tokens)
+    if matcher is None:
+        matcher = cache[source_tokens] = SequenceMatcher(None, (), source_tokens, autojunk=False)
+    return matcher
+
+
+def _runs(para_tokens: list[str], source_tokens: tuple[str, ...]):
     # CHANGED (2026-11-17): was single runs only; now chains runs and returns the gap words.
     """Copied passages as (para_start, para_end, source_end, added, dropped, chained) word indexes, end exclusive.
 
@@ -132,7 +158,8 @@ def _runs(para_tokens: list[str], source_tokens: list[str]):
     (each at least SEED_RUN words) separated by small edits, copying at least
     MIN_CHAIN_WORDS words in total.
     """
-    matcher = SequenceMatcher(None, para_tokens, source_tokens, autojunk=False)
+    matcher = _matcher(source_tokens)
+    matcher.set_seq1(para_tokens)
     seeds = [b for b in matcher.get_matching_blocks() if b.size >= SEED_RUN]
     chains, chain = [], []
     for block in seeds:
@@ -171,9 +198,10 @@ def find_unquoted_passages(paragraph: str, sources: dict[str, str]) -> list[dict
     para_tokens = [m.group().lower() for m in para_words]
     found = []
 
+    if not para_tokens:
+        return []
     for cite, source in sources.items():
-        source_words = _words(source)
-        source_tokens = [m.group().lower() for m in source_words]
+        source_words, source_tokens = _source_words(source)
         # CHANGED (2026-11-17): also records chained / appended / edited words.
         for a_start, a_end, b_end, added, dropped, chained in _runs(para_tokens, source_tokens):
             start = para_words[a_start].start()
@@ -251,6 +279,9 @@ def extract_passages_from_paragraphs(
         results.append(item)
 
     for idx, text in enumerate(paragraphs):
+        # ADDED (2026-12-07): a blank paragraph has nothing to copy; skip its source lookups.
+        if not text.strip():
+            continue
         # CHANGED (2026-11-17): skip blank paragraphs when looking back (doc-0061).
         previous = next((paragraphs[j] for j in range(idx - 1, -1, -1) if paragraphs[j].strip()), "")
         nearby = _cites_in(text) + _cites_in(previous)
