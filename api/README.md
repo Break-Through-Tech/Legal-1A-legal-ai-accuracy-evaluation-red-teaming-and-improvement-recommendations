@@ -7,8 +7,8 @@ The HTTP server behind the website. It wraps `citation_extractor.check` and stor
 From the repository root:
 
 ```
-pip install -r api/requirements.txt
-uvicorn api.app:app --port 8000
+python -m pip install -r api/requirements.txt
+python -m uvicorn api.app:app --port 8000
 ```
 
 `GET /health` returns `{"status": "ok"}` once the corpus is loaded.
@@ -67,6 +67,6 @@ Every error is `{"error": {"code", "message"}}`. The message is written for the 
 
 ## Capacity
 
-A typical check takes about 0.6 s and uses one CPU. Checks are CPU-bound Python, so one worker process runs about one at a time, whatever `MAX_CONCURRENT_CHECKS` is set to. To serve more people at once, run more processes, for example `uvicorn api.app:app --workers 4`. Each process holds its own copy of the corpus and its own rate-limit counts.
+A typical check takes about 0.6 s and uses one CPU. Checks are CPU-bound Python, so one worker process runs about one at a time, whatever `MAX_CONCURRENT_CHECKS` is set to. To serve more people at once, run more processes, for example `python -m uvicorn api.app:app --workers 4`. Each process holds its own copy of the corpus and its own rate-limit counts.
 
 Measured: 200 benchmark documents sent four at a time to one worker finished in 133 s. The median response took 2.0 s and the slowest 7.2 s, including time spent waiting in the queue.
