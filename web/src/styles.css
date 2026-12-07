@@ -79,14 +79,14 @@ p, li { text-wrap: pretty; }
 /* ---------- glass ---------- */
 
 .glass {
-  background: rgb(255 255 255 / 0.62);
-  border: 1px solid rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.48);
+  border: 1px solid rgb(255 255 255 / 0.7);
   box-shadow: 0 10px 40px -12px rgb(0 36 56 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.6);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
 }
 .page-dark .glass {
-  background: rgb(255 255 255 / 0.07);
+  background: rgb(255 255 255 / 0.05);
   border-color: rgb(255 255 255 / 0.16);
   box-shadow: 0 20px 60px -20px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
@@ -99,8 +99,8 @@ p, li { text-wrap: pretty; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: 0.5rem 0.55rem 0.5rem 1.1rem; transition: box-shadow 0.3s, background 0.3s;
 }
-.page-dark .header-pill { background: rgb(255 255 255 / 0.82); border-color: rgb(255 255 255 / 0.9); }
-.header.scrolled .header-pill { box-shadow: 0 14px 40px -14px rgb(0 36 56 / 0.45); background: rgb(255 255 255 / 0.86); }
+.page-dark .header-pill { background: rgb(255 255 255 / 0.66); border-color: rgb(255 255 255 / 0.8); }
+.header.scrolled .header-pill { box-shadow: 0 14px 40px -14px rgb(0 36 56 / 0.45); background: rgb(255 255 255 / 0.72); }
 .wordmark {
   display: inline-flex; align-items: center; gap: 0.55rem; color: var(--navy);
   font-weight: 800; text-decoration: none; letter-spacing: -0.02em; white-space: nowrap;
@@ -350,7 +350,7 @@ p, li { text-wrap: pretty; }
 .icon-ok { color: var(--ok); }
 
 .card { border-radius: 14px; padding: 1rem 1.1rem; margin-bottom: 0.85rem; scroll-margin: 6.5rem; border-left: 4px solid transparent; }
-.card.glass { background: rgb(255 255 255 / 0.78); }
+.card.glass { background: rgb(255 255 255 / 0.66); }
 .card-problem { border-left-color: var(--problem); }
 .card-review { border-left-color: var(--review); }
 .card-info { border-left-color: var(--info); }
