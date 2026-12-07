@@ -35,6 +35,7 @@ BENCHMARK = ROOT / "data" / "benchmark"
 REPORT = ROOT / "reports" / "site-accuracy-report.md"
 EXCLUDED = {"AS 11.56.807", "AS 11.56.810"}  # real law outside the corpus (§3.2)
 PROBLEM_CITATION = {"not_found", "wrong_number"}
+RED_QUOTE = {"quote_changed", "meaning_changed"}  # red: "Quote doesn't match" / "Changes what the law says"
 REPORTER = re.compile(r"\b\d+\s+P\.[23]d\s+\d+")
 
 
@@ -123,14 +124,14 @@ def main() -> int:
                 "status": status, "quoted": bool(match and match[1].get("quoted")),
             })
         for i, f in enumerate(passages):
-            if i not in used and f["status"] == "quote_changed":
+            if i not in used and f["status"] in RED_QUOTE:
                 unlabeled_quote_flags.append((doc_id, f.get("citation"), f["text"][:80]))
 
         # ---- document ----
         planted_cites = [r for r in cite_rows if r["doc_id"] == doc_id and r["injected"] and r["fabricated"]]
         planted_quotes = [r for r in quote_rows if r["doc_id"] == doc_id and r["planted"]]
         planted = planted_cites + planted_quotes
-        hit = [r for r in planted_cites if r["flagged"]] + [r for r in planted_quotes if r["status"] == "quote_changed"]
+        hit = [r for r in planted_cites if r["flagged"]] + [r for r in planted_quotes if r["status"] in RED_QUOTE]
         docs.append({
             "doc_id": doc_id, "condition": doc["condition"], "verdict": report["summary"]["verdict"],
             "planted": len(planted), "planted_hit": len(hit),
@@ -186,37 +187,39 @@ def main() -> int:
 
     # Quotes
     scored = [q for q in quote_rows if not q["altered"] or q["planted"]]
-    qtp = sum(q["altered"] and q["status"] == "quote_changed" for q in scored)
-    qfp = sum(not q["altered"] and q["status"] == "quote_changed" for q in scored)
-    qfn = sum(q["altered"] and q["status"] != "quote_changed" for q in scored)
+    qtp = sum(q["altered"] and q["status"] in RED_QUOTE for q in scored)
+    qfp = sum(not q["altered"] and q["status"] in RED_QUOTE for q in scored)
+    qfn = sum(q["altered"] and q["status"] not in RED_QUOTE for q in scored)
     qp, qr, qf = prf(qtp, qfp, qfn)
     planted = [q for q in scored if q["altered"]]
     amber = sum(q["status"] == "possibly_changed" for q in planted)
     natural = [q for q in quote_rows if q["altered"] and not q["planted"]]
     w("## Changed quotes\n")
     w(f"{len(planted)} planted alterations, {len(scored) - len(planted)} faithful rows. "
-      "Red = “Quote doesn't match the law”; amber = “Worded differently” (collapsed, doesn't count as a problem).\n")
+      "Red = “Quote doesn't match the law” or “Changes what the law says”; amber = “Worded differently” (collapsed, doesn't count as a problem).\n")
     w("| Metric | Value |\n|---|---|")
     w(f"| Precision (red) | {pct(qp)} ({qtp} of {qtp + qfp}) |")
     w(f"| Recall (red) | {pct(qr)} ({qtp} of {len(planted)}) |")
     w(f"| F1 (red) | {pct(qf)} |")
     w(f"| Planted alterations shown amber instead | {amber} |")
     w(f"| Planted alterations red or amber | {qtp + amber} of {len(planted)} |")
-    w(f"| Natural misquotes shown red (separate metric) | {sum(q['status'] == 'quote_changed' for q in natural)} of {len(natural)} |\n")
-    qmiss = [q for q in planted if q["status"] != "quote_changed"]
+    w(f"| Natural misquotes shown red (separate metric) | {sum(q['status'] in RED_QUOTE for q in natural)} of {len(natural)} |\n")
+    qmiss = [q for q in planted if q["status"] not in RED_QUOTE]
     if qmiss:
         w("**Planted alterations not shown red**\n")
         w("\n".join(f"- {q['doc_id']}: {q['source']} ({q['status'] or 'not extracted'})" for q in qmiss) + "\n")
-    qwrong = [q for q in scored if not q["altered"] and q["status"] == "quote_changed"]
+    qwrong = [q for q in scored if not q["altered"] and q["status"] in RED_QUOTE]
     if qwrong:
         w("**Faithful quotes shown red**\n")
         w("\n".join(f"- {q['doc_id']}: {q['source']}" for q in qwrong) + "\n")
     clean_docs = [d for d in docs if d["condition"] == "clean"]
-    w(f"**Why amber, not red.** {sum(d['planted_amber_unquoted'] for d in docs)} of the {amber} amber planted "
-      "changes are in text copied from the law *without* quotation marks, which the site shows amber by design. "
-      f"Amber appears in {sum(d['amber'] > 0 for d in clean_docs)} of {len(clean_docs)} clean documents "
+    if amber:
+        w(f"**Why amber, not red.** {sum(d['planted_amber_unquoted'] for d in docs)} of the {amber} amber planted "
+          "changes are in text copied from the law *without* quotation marks, where only edits that change the "
+          "rule (meaning_change.py) are shown red.\n")
+    w(f"Amber still appears in {sum(d['amber'] > 0 for d in clean_docs)} of {len(clean_docs)} clean documents "
       f"({sum(d['amber'] for d in clean_docs)} passages), so treating every amber passage as a problem would "
-      f"raise false alarms from 1/{len(clean_docs)} to roughly that many. Faithful rows shown amber: "
+      "make most clean documents fail. Faithful rows shown amber: "
       f"{sum(q['status'] == 'possibly_changed' for q in scored if not q['altered'])} "
       f"of {sum(not q['altered'] for q in scored)}.\n")
     w(f"Red quote flags on passages the key doesn't label (not scored): {len(unlabeled_quote_flags)}\n")
@@ -232,7 +235,14 @@ def main() -> int:
     w(f"| …flagged on at least one planted error | {sum(d['planted_hit'] > 0 for d in corrupt)}/{len(corrupt)} |")
     w(f"| …with every planted error flagged | {sum(d['planted_hit'] == d['planted'] for d in corrupt)}/{len(corrupt)} |")
     w(f"| Planted errors flagged, all documents | {sum(d['planted_hit'] for d in corrupt)}/{sum(d['planted'] for d in corrupt)} |")
-    w(f"| Clean documents marked “problems found” | {sum(d['verdict'] == 'problems' for d in clean)}/{len(clean)} |\n")
+    # A clean document has no planted errors, but can hold natural misquotes: real
+    # changes to the law the key labels. A red flag on one of those is correct.
+    natural_red = {q["doc_id"] for q in natural if q["status"] in RED_QUOTE}
+    flagged_clean = [d["doc_id"] for d in clean if d["verdict"] == "problems"]
+    mistaken = [x for x in flagged_clean if x not in natural_red]
+    w(f"| Clean documents marked “problems found” | {len(flagged_clean)}/{len(clean)} |")
+    w(f"| …because of a real misquote the key labels | {len(flagged_clean) - len(mistaken)}/{len(clean)} |")
+    w(f"| …with no labeled error (false alarms) | {len(mistaken)}/{len(clean)}: {', '.join(mistaken) or 'none'} |\n")
     only_other = [d["doc_id"] for d in corrupt if d["verdict"] == "problems" and d["planted_hit"] == 0]
     if only_other:
         w("Corrupt documents flagged only for something other than a planted error: " + ", ".join(only_other) + "\n")

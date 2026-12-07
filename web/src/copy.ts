@@ -107,6 +107,7 @@ export const howPage = {
     { tone: "problem", label: "Not found", text: "The law or case isn't in Alaska law. It may be made up." },
     { tone: "problem", label: "Wrong citation number", text: "The case is real, but its number is wrong. We show the right one." },
     { tone: "problem", label: "Quote doesn't match", text: "Words in quotation marks differ from the law. We show both." },
+    { tone: "problem", label: "Changes what the law says", text: "Copied law with a change that alters the rule, like a dropped “not”." },
     { tone: "review", label: "Worded differently", text: "Copied wording with small changes. Usually fine." },
     { tone: "info", label: "Couldn't check", text: "Outside Alaska family law, so not checked." },
   ],
@@ -125,9 +126,9 @@ export const howPage = {
   accuracyLead: "We tested it on 200 sample family-court documents.",
   accuracy: [
     { value: "103/103", label: "documents with bad citations flagged" },
-    { value: "1/97", label: "clean documents flagged by mistake" },
+    { value: "2/97", label: "clean documents flagged by mistake" },
   ],
-  accuracyNote: "Changed words inside quotation marks are flagged in red. Law copied without quotation marks is shown under “Worded differently” when it changes, so compare those passages with the law yourself.",
+  accuracyNote: "Changed words inside quotation marks are flagged in red. Law copied without quotation marks is flagged in red when a change alters the rule, like a dropped “not” or “shall” turned into “may”. Smaller rewording shows under “Worded differently.”",
 
   limitsTitle: "What it doesn't do",
   limits: [
@@ -246,6 +247,7 @@ export const STATUS_LABEL: Record<Status, string> = {
   not_found: "Not found",
   wrong_number: "Wrong citation number",
   quote_changed: "Quote doesn't match the law",
+  meaning_changed: "Changes what the law says",
   possibly_changed: "Worded differently",
   cannot_check: "Couldn't check",
   verified: "Found",
@@ -262,6 +264,8 @@ export function explain(f: Finding): string {
       return "This case is real, but the citation number doesn't match. Alaska court records list it as:";
     case "quote_changed":
       return "The words in quotation marks don't match the law.";
+    case "meaning_changed":
+      return `This looks copied from the law, but it ${f.reason ?? "changes a key word"}, which changes what the law says.`;
     case "possibly_changed":
       return ""; // the section note already explains these
     case "cannot_check":

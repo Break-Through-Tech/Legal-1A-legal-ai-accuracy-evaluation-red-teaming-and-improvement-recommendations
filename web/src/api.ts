@@ -5,6 +5,7 @@ export type Status =
   | "not_found"
   | "wrong_number"
   | "quote_changed"
+  | "meaning_changed"
   | "possibly_changed"
   | "cannot_check"
   | "verified";
@@ -32,6 +33,8 @@ export interface Finding {
   source?: { citation: string; text: string } | null;
   correct?: { case_name: string; reporter: string; year: number | null }[];
   diff?: DiffOp[];
+  /** meaning_changed only: what the edit does, e.g. "leaves out “not”". */
+  reason?: string;
 }
 
 export interface Report {

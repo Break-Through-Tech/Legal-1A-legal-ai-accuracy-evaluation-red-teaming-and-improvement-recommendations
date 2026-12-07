@@ -77,7 +77,7 @@ Measured: 200 benchmark documents sent four at a time to one worker finished in 
 
 ## End-to-end test
 
-Sends all 200 benchmark documents through the API the way the website does, and checks the verdicts, that the API matches the library, pasted text, error cases and privacy headers. It fails if more corrupt documents are missed or more clean ones are flagged than today (103/103 caught, 1/97 false alarms). It takes about 3 minutes.
+Sends all 200 benchmark documents through the API the way the website does, and checks the verdicts, that the API matches the library, pasted text, error cases and privacy headers. It fails if more corrupt documents are missed or more clean ones are flagged than today (103/103 caught, 8/97 clean documents flagged, 6 of them for real misquotes). It takes about 3 minutes.
 
 ```
 python scripts/evaluate_website.py

@@ -25,7 +25,11 @@ Every finding has a `status` and a `severity`:
     not_found          problem   cited law or case is not in the corpus
     wrong_number       problem   real case, cited with the wrong reporter
     quote_changed      problem   text in quote marks does not match the law
-    possibly_changed   review    copied text (no quote marks) has added or
+    meaning_changed    problem   copied text (no quote marks) changed in a way
+                                 that alters the rule: negation, shall/may, an
+                                 absolute term, "only", a number (see
+                                 meaning_change.py); `reason` says which
+    possibly_changed   review    copied text (no quote marks) has other added or
                                  changed words; often just paraphrase
     cannot_check       info      outside the corpus (e.g. not Alaska family
                                  law), or a quote with no source text
@@ -70,6 +74,7 @@ from .statute_rule_existence import (
     load_evidence_rule_index,
     load_statute_index,
 )
+from .meaning_change import meaning_change
 from .unquoted_passages import extract_passages_from_paragraphs, judge_passage
 
 COVERAGE = {
@@ -85,6 +90,7 @@ SEVERITY = {
     "not_found": "problem",
     "wrong_number": "problem",
     "quote_changed": "problem",
+    "meaning_changed": "problem",
     "possibly_changed": "review",
     "cannot_check": "info",
     "verified": "ok",
@@ -269,7 +275,7 @@ def check_paragraphs(paragraphs: list[str], checker: Checker | None = None) -> d
 
     passage_labels = []
     for passage in extract_passages_from_paragraphs(paragraphs, checker.source_corpus):
-        finding, label = _passage_finding(passage, checker)
+        finding, label = _passage_finding(passage, checker, paragraphs[passage["paragraph_index"]])
         if finding:
             findings.append(finding)
         if label:
@@ -362,7 +368,7 @@ def _correct_case_citations(case_name: str | None, checker: Checker) -> list[dic
     return out
 
 
-def _passage_finding(passage: dict, checker: Checker) -> tuple[dict | None, str | None]:
+def _passage_finding(passage: dict, checker: Checker, paragraph: str) -> tuple[dict | None, str | None]:
     """A finding for one quoted or copied passage, and its document_risk label.
 
     Unquoted passages that cannot be judged (no source, unrelated, or likely
@@ -389,6 +395,10 @@ def _passage_finding(passage: dict, checker: Checker) -> tuple[dict | None, str 
         extra["source"] = {"citation": cite, "text": excerpt}
         if status in ("quote_changed", "possibly_changed"):
             extra["diff"] = word_diff(passage["text"], excerpt)
+        if status == "possibly_changed":
+            reason = meaning_change(extra["diff"], paragraph[:passage["start"]], paragraph[passage["end"]:])
+            if reason:
+                status, extra["reason"] = "meaning_changed", reason
     return _finding(
         "quote", status, passage["paragraph_index"], passage["start"], passage["end"],
         passage["text"], citation=cite, **extra,

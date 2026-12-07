@@ -26,42 +26,23 @@ Wrong reporter numbers where the site offered the real citation to copy: 30/30.
 
 ## Changed quotes
 
-40 planted alterations, 122 faithful rows. Red = “Quote doesn't match the law”; amber = “Worded differently” (collapsed, doesn't count as a problem).
+40 planted alterations, 122 faithful rows. Red = “Quote doesn't match the law” or “Changes what the law says”; amber = “Worded differently” (collapsed, doesn't count as a problem).
 
 | Metric | Value |
 |---|---|
-| Precision (red) | 100.0% (23 of 23) |
-| Recall (red) | 57.5% (23 of 40) |
-| F1 (red) | 73.0% |
-| Planted alterations shown amber instead | 17 |
+| Precision (red) | 100.0% (40 of 40) |
+| Recall (red) | 100.0% (40 of 40) |
+| F1 (red) | 100.0% |
+| Planted alterations shown amber instead | 0 |
 | Planted alterations red or amber | 40 of 40 |
-| Natural misquotes shown red (separate metric) | 1 of 40 |
+| Natural misquotes shown red (separate metric) | 10 of 40 |
 
-**Planted alterations not shown red**
+Amber still appears in 66 of 97 clean documents (150 passages), so treating every amber passage as a problem would make most clean documents fail. Faithful rows shown amber: 11 of 122.
 
-- doc-0013: AS 25.24.160 (possibly_changed)
-- doc-0034: AS 25.24.200 (possibly_changed)
-- doc-0047: AS 25.24.150(c)(6) (possibly_changed)
-- doc-0057: Civil Rule 65(e) (possibly_changed)
-- doc-0060: AS 25.24.150(c) (possibly_changed)
-- doc-0061: AS 25.24.150(c) (possibly_changed)
-- doc-0062: AS 25.30.909 (possibly_changed)
-- doc-0064: AS 25.24.150(d) (possibly_changed)
-- doc-0067: AS 25.20.060 (possibly_changed)
-- doc-0070: AS 25.24.150(c) (possibly_changed)
-- doc-0088: AS 25.24.150(c) (possibly_changed)
-- doc-0092: AS 25.24.150(c) (possibly_changed)
-- doc-0099: AS 25.24.150(c)(6) (possibly_changed)
-- doc-0112: AS 25.24.150(d) (possibly_changed)
-- doc-0146: AS 18.66.100 (possibly_changed)
-- doc-0169: Civil Rule 90.3(a) (possibly_changed)
-- doc-0170: Civil Rule 90.3(a) (possibly_changed)
-
-**Why amber, not red.** 17 of the 17 amber planted changes are in text copied from the law *without* quotation marks, which the site shows amber by design. Amber appears in 67 of 97 clean documents (157 passages), so treating every amber passage as a problem would raise false alarms from 1/97 to roughly that many. Faithful rows shown amber: 11 of 122.
-
-Red quote flags on passages the key doesn't label (not scored): 1
+Red quote flags on passages the key doesn't label (not scored): 2
 
 - doc-0012: AS 25.24.220(d)(2): “is just as between the spouses and in the best interests of the children of the …”
+- doc-0098: AS 25.30.320: “a court of this state may modify a child custody determination made by a court o…”
 
 ## Whole documents
 
@@ -69,8 +50,8 @@ Red quote flags on passages the key doesn't label (not scored): 1
 |---|---|
 | Corrupt documents marked “problems found” | 103/103 |
 | …flagged on at least one planted error | 103/103 |
-| …with every planted error flagged | 86/103 |
-| Planted errors flagged, all documents | 296/313 |
-| Clean documents marked “problems found” | 1/97 |
-
-Corrupt documents with some planted errors missed: doc-0013 (2/3), doc-0034 (3/4), doc-0047 (3/4), doc-0057 (2/3), doc-0060 (3/4), doc-0061 (3/4), doc-0062 (3/4), doc-0064 (2/3), doc-0067 (2/3), doc-0070 (2/3), doc-0088 (3/4), doc-0092 (2/3), doc-0099 (3/4), doc-0112 (3/4), doc-0146 (3/4), doc-0169 (2/3), doc-0170 (3/4)
+| …with every planted error flagged | 103/103 |
+| Planted errors flagged, all documents | 313/313 |
+| Clean documents marked “problems found” | 8/97 |
+| …because of a real misquote the key labels | 6/97 |
+| …with no labeled error (false alarms) | 2/97: doc-0012, doc-0098 |

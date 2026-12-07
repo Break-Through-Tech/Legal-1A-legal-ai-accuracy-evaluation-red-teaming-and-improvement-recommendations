@@ -159,7 +159,7 @@ def test_statute_outside_alaska_family_law_cannot_be_checked(checker):
 @pytest.mark.integration
 def test_review_findings_do_not_change_the_verdict(checker):
     # Clean benchmark document whose copied passages are worded differently from the law.
-    report = check_document(DOCUMENTS / "doc-0098.docx", checker=checker)
+    report = check_document(DOCUMENTS / "doc-0004.docx", checker=checker)
     assert report["summary"]["to_review"] > 0
     assert report["summary"]["problems"] == 0
     assert report["summary"]["verdict"] == "clear"
@@ -226,3 +226,20 @@ def test_benchmark_docx_matches_pasted_text_and_is_json(checker):
 def test_uploaded_bytes_match_path(checker):
     path = DOCUMENTS / "doc-0001.docx"
     assert check_document(path.read_bytes(), "upload.docx", checker) == check_document(path, checker=checker)
+
+
+def test_unquoted_copy_that_drops_not_is_a_problem(checker):
+    # AS 25.30.320 says a court "may not modify" another state's order; copying it
+    # without quotation marks but dropping "not" reverses the rule.
+    from citation_extractor.source_lookup import get_source_text
+    source = get_source_text("AS 25.30.320", checker.source_corpus)
+    assert source and "may not modify" in source
+    start = source.index("may not modify")
+    copied = source[max(0, source.rfind(" ", 0, start - 40)):start + 120].strip()
+    text = "Under AS 25.30.320, " + copied.replace("may not modify", "may modify") + " Mother asks the court to act."
+    report = check_text(text, checker)
+    changed = [f for f in report["findings"] if f["status"] == "meaning_changed"]
+    assert changed and changed[0]["severity"] == "problem"
+    assert changed[0]["reason"] == "leaves out “not”"
+    assert report["summary"]["verdict"] == "problems"
+

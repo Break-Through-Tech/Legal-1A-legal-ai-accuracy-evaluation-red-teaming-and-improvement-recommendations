@@ -227,6 +227,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Not found (a case) | We couldn't find this case among Alaska family-law decisions. It may not exist, or it may be outside what we check. |
 | Wrong citation number | This case is real, but the citation number doesn't match. Alaska court records list it as: *(the correct citation follows)* |
 | Quote doesn't match the law | The words in quotation marks don't match the law. |
+| Changes what the law says | This looks copied from the law, but it {reason}, which changes what the law says. *({reason} is one of: leaves out “not”, adds “all”, changes “shall” to “may”, changes a number…)* |
 | Worded differently | *(no explanation; the section explanation covers it)* |
 | Couldn't check (a quote) | We couldn't find where this quote comes from, so we didn't check it. |
 | Couldn't check (a citation) | This is outside Alaska family law, so we didn't check it. |
@@ -263,16 +264,17 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Card (red) | **Not found**: The law or case isn't in Alaska law. It may be made up. | `howPage.see[0]` |
 | Card (red) | **Wrong citation number**: The case is real, but its number is wrong. We show the right one. | `howPage.see[1]` |
 | Card (red) | **Quote doesn't match**: Words in quotation marks differ from the law. We show both. | `howPage.see[2]` |
-| Card (amber) | **Worded differently**: Copied wording with small changes. Usually fine. | `howPage.see[3]` |
-| Card (grey) | **Couldn't check**: Outside Alaska family law, so not checked. | `howPage.see[4]` |
+| Card (red) | **Changes what the law says**: Copied law with a change that alters the rule, like a dropped “not”. | `howPage.see[3]` |
+| Card (amber) | **Worded differently**: Copied wording with small changes. Usually fine. | `howPage.see[4]` |
+| Card (grey) | **Couldn't check**: Outside Alaska family law, so not checked. | `howPage.see[5]` |
 | Card heading | What it covers | `howPage.coverTitle` |
 | Card text | Alaska family law, as of {August 2026}. | `howPage.coverLead` |
 | Chips | Alaska Statutes Title 25 · Domestic violence: AS 18.65 and 18.66 · Alaska Civil Rules · Alaska Evidence Rules · Alaska family-law court decisions | `howPage.cover` |
 | Lime band heading | How well it works | `howPage.accuracyTitle` |
 | Lime band text | We tested it on 200 sample family-court documents. | `howPage.accuracyLead` |
 | Stat 1 | **103/103** documents with bad citations flagged | `howPage.accuracy[0]` |
-| Stat 2 | **1/97** clean documents flagged by mistake | `howPage.accuracy[1]` |
-| Note under stats | Changed words inside quotation marks are flagged in red. Law copied without quotation marks is shown under “Worded differently” when it changes, so compare those passages with the law yourself. | `howPage.accuracyNote` |
+| Stat 2 | **2/97** clean documents flagged by mistake | `howPage.accuracy[1]` |
+| Note under stats | Changed words inside quotation marks are flagged in red. Law copied without quotation marks is flagged in red when a change alters the rule, like a dropped “not” or “shall” turned into “may”. Smaller rewording shows under “Worded differently.” | `howPage.accuracyNote` |
 | Card heading | What it doesn't do | `howPage.limitsTitle` |
 | ✕ list | Check whether the law supports your argument. · Check law from other states, or federal law. · Give legal advice. | `howPage.limits` |
 | Card text + link | For help with your case, the Family Law Self-Help Center has free forms and guidance. **Family Law Self-Help Center ↗** | `howPage.helpText`, `results.helpLink` |
