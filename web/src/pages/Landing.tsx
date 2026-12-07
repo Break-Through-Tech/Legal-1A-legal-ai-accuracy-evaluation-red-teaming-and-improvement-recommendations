@@ -140,10 +140,9 @@ export function Landing() {
         <a className="button lime big" href="#/check">{landing.cta} <Arrow /></a>
       </section>
 
-      {/* ---------- floating call-to-action pill ---------- */}
-      <div className={`float-pill glass${showPill ? " show" : ""}`} aria-hidden={!showPill}>
-        <span>{landing.pill}</span>
-        <a className="button lime small-button" href="#/check" tabIndex={showPill ? 0 : -1}>
+      {/* ---------- floating call-to-action button ---------- */}
+      <div className={`float-pill${showPill ? " show" : ""}`} aria-hidden={!showPill}>
+        <a className="button lime" href="#/check" tabIndex={showPill ? 0 : -1}>
           {landing.pillCta} <Arrow />
         </a>
       </div>

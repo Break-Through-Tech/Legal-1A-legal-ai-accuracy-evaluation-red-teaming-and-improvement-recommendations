@@ -24,7 +24,13 @@ export function Header() {
         <nav className="nav">
           <a href="#/how">{footer.how}</a>
           <a href="#/privacy">{footer.privacy}</a>
-          <a className="button lime small-button" href="#/check">{nav.cta}</a>
+          <a className="nav-cta" href="#/check">
+            {nav.cta}
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" className="arrow">
+              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2.2"
+                strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
         </nav>
       </div>
     </header>

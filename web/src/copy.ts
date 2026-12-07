@@ -67,7 +67,6 @@ export const landing = {
 
   finalTitle: "Ready when you are.",
   finalLead: "It takes seconds.",
-  pill: "Confidential. Fast.",
   pillCta: "Check now",
 
   // The sample results screen in the scroll preview (made-up example).
@@ -138,7 +137,7 @@ export const howPage = {
   ],
   helpText: "For help with your case, the Family Law Self-Help Center has free forms and guidance.",
 
-  finalTitle: "Try it on your papers.",
+  finalTitle: "Try it on your papers",
   cta: "Check my document",
 };
 

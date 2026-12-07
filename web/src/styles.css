@@ -108,6 +108,9 @@ p, li { text-wrap: pretty; }
 .nav { display: flex; align-items: center; gap: 1.4rem; font-size: 0.95rem; font-weight: 600; }
 .nav a:not(.button) { color: var(--navy); text-decoration: none; }
 .nav a:not(.button):hover { color: var(--teal); }
+.nav-cta { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 800; padding: 0.4rem 0.6rem 0.4rem 0; white-space: nowrap; }
+.nav-cta .arrow { transition: transform 0.2s var(--ease); }
+.nav-cta:hover .arrow { transform: translateX(3px); }
 
 .main { flex: 1; width: 100%; max-width: 1160px; margin: 0 auto; padding: 7.5rem 1.5rem 4rem; }
 
@@ -271,11 +274,9 @@ p, li { text-wrap: pretty; }
 .final .display { margin: 0 auto; max-width: none; }
 
 .float-pill {
-  position: fixed; z-index: 40; left: 50%; bottom: 20px; display: flex; align-items: center; gap: 1rem;
-  padding: 0.45rem 0.5rem 0.45rem 1.2rem; border-radius: 999px; color: var(--navy); font-weight: 600;
-  background: rgb(255 255 255 / 0.82) !important; border-color: rgb(255 255 255 / 0.9) !important;
-  transform: translate(-50%, 140%); opacity: 0; transition: transform 0.45s var(--ease), opacity 0.45s;
-  white-space: nowrap;
+  position: fixed; z-index: 40; left: 50%; bottom: 24px;
+  transform: translate(-50%, 160%); opacity: 0; transition: transform 0.45s var(--ease), opacity 0.45s;
+  filter: drop-shadow(0 12px 24px rgb(0 20 32 / 0.45));
 }
 .float-pill.show { transform: translate(-50%, 0); opacity: 1; }
 
@@ -514,7 +515,7 @@ mark.missing { background: #d1fadf; color: inherit; border-radius: 3px; padding:
   .flow li:nth-child(2)::after, .flow li:nth-child(2)::before { display: none; }
 }
 @media (max-width: 700px) {
-  .nav a:not(.button) { display: none; }
+  .nav a:not(.button):not(.nav-cta) { display: none; }
   .slab-page { display: none; }
   .flow { grid-template-columns: 1fr; gap: 1.25rem; }
   .flow li::after, .flow li::before { display: none !important; }
@@ -530,7 +531,7 @@ mark.missing { background: #d1fadf; color: inherit; border-radius: 3px; padding:
   .wordmark { gap: 0.4rem; }
   .wordmark span { font-size: 0.88rem; }
   .logo { width: 24px; height: 20px; }
-  .nav .small-button { font-size: 0.8rem; padding: 0.45rem 0.8rem; }
+  .nav-cta { font-size: 0.85rem; }
   .main { padding: 6.5rem 1rem 3rem; }
   .landing, .info-page { margin-top: -6.5rem; }
   .page-hero { padding-top: 8rem; }
@@ -542,8 +543,6 @@ mark.missing { background: #d1fadf; color: inherit; border-radius: 3px; padding:
   .dropzone { padding: 2.25rem 1rem; }
   .actions { flex-direction: column; }
   .actions .button { width: 100%; }
-  .float-pill span { display: none; }
-  .float-pill { padding-left: 0.5rem; }
 }
 
 /* ---------- print: a clean report ---------- */

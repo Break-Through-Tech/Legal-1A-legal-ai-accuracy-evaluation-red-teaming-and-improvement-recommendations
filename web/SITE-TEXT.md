@@ -141,8 +141,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Heading | Ready when you are. | `landing.finalTitle` |
 | Paragraph | It takes seconds. | `landing.finalLead` |
 | Button | Check my document | `landing.cta` |
-| Floating pill text | Confidential. Fast. | `landing.pill` |
-| Floating pill button | Check now | `landing.pillCta` |
+| Floating button | Check now | `landing.pillCta` |
 
 
 ---
