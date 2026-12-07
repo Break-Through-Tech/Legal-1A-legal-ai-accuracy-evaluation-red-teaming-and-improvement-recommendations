@@ -46,7 +46,8 @@ a { color: var(--teal); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 6px; }
 .page-light :focus-visible { outline-color: var(--teal); }
 
-h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+p, li { text-wrap: pretty; }
 
 .muted { color: var(--muted); }
 .small { font-size: 0.875rem; }
@@ -177,7 +178,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; }
 .display span { display: block; }
 .display .highlight { color: var(--lime); }
 .small-display { font-size: clamp(2.2rem, 5vw, 3.6rem); }
-.hero-lead { font-size: clamp(1rem, 1.6vw, 1.1rem); color: rgb(255 255 255 / 0.78); max-width: 36rem; margin: 1.5rem auto 2.25rem; }
+.hero-lead { text-wrap: balance; font-size: clamp(1rem, 1.6vw, 1.1rem); color: rgb(255 255 255 / 0.78); max-width: 36rem; margin: 1.5rem auto 2.25rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 .badge {
   display: inline-flex; align-items: center; gap: 0.5rem; margin: 2.25rem 0 0; padding: 0.5rem 1rem;
@@ -277,7 +278,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; }
 
 .checker { max-width: 680px; margin: 2.5rem auto 0; text-align: center; }
 .checker h1 { text-wrap: balance; font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 900; margin: 0 0 0.75rem; }
-.lead { font-size: 1.02rem; color: var(--muted); margin: 0 auto 2rem; max-width: 34rem; }
+.lead { text-wrap: balance; font-size: 1.02rem; color: var(--muted); margin: 0 auto 2rem; max-width: 34rem; }
 
 .dropzone {
   border-radius: 22px; border: 2px dashed rgb(6 77 115 / 0.3);
