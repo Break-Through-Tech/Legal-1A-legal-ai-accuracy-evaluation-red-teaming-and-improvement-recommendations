@@ -22,7 +22,9 @@ Writes every scored quote to data/quote-fidelity-results.json for the threshold 
 
 import argparse
 import json
+import re
 import sys
+from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +49,17 @@ def same_cite(a, b):
     return bool(a and b) and normalize_citation(a) == normalize_citation(b)
 
 
+# ADDED (2026-12-01): a passage matches with a key quote if they overlap by at least PAIR_MIN_WORDS consecutive words and also
+# represent at least PAIR_MIN_SHARE of the shorter text.
+PAIR_MIN_WORDS = 6
+PAIR_MIN_SHARE = 0.6
+_WORD = re.compile(r"[^\W_]+")
+
+
+def _tokens(text):
+    return [w.lower() for w in _WORD.findall(text)]
+
+
 def find_altered(key_quote, extracted, used_indexes):
     """Pair an altered key quote with the extracted quote containing its altered text."""
     altered = clean_whitespace(key_quote["altered_text"])
@@ -56,7 +69,19 @@ def find_altered(key_quote, extracted, used_indexes):
         for i, item in enumerate(extracted):
             if i not in used_indexes and contains(clean_whitespace(item["text"])):
                 return i, item
-    return None
+    # CHANGED (2026-12-01): fall back using the longest overlapping sequence of tokens.
+    key_words = _tokens(altered)
+    best = None
+    for i, item in enumerate(extracted):
+        if i in used_indexes:
+            continue
+        words = _tokens(item["text"])
+        run = SequenceMatcher(None, words, key_words, autojunk=False).find_longest_match(
+            0, len(words), 0, len(key_words)).size
+        if run >= PAIR_MIN_WORDS and run / max(1, min(len(words), len(key_words))) >= PAIR_MIN_SHARE:
+            if best is None or run > best[0]:
+                best = (run, i, item)
+    return (best[1], best[2]) if best else None
 
 
 def find_faithful(key_quote, extracted, used_indexes):
