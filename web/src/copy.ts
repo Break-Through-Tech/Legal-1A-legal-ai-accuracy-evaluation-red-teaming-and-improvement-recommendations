@@ -10,12 +10,12 @@ export const LAW_AS_OF = "August 2026";
 export const SELF_HELP_URL = "https://courts.alaska.gov/shc/family/index.htm";
 
 export const nav = {
-  cta: "Check a document",
+  cta: "Check document",
 };
 
 export const landing = {
   eyebrow: "Confidential • Alaska Family Court",
-  title: ["File with confidence.", "Catch citation errors in seconds."],
+  title: ["File with confidence", "Catch citation errors in seconds"],
   lead: "AI and manual drafting can introduce faulty case law or altered quotes. Instantly verify your custody, divorce, or support papers against Alaska statutes, court rules and cases before you submit them.",
   cta: "Check my document",
   secondary: "How it works",
@@ -83,7 +83,7 @@ export const landing = {
 
 export const howPage = {
   eyebrow: "How it works",
-  title: ["From upload", "to answer in seconds."],
+  title: ["From upload", "to answer in seconds"],
   lead: "Here's what happens to your papers, and what you'll see.",
 
   stepsTitle: "Three steps",
@@ -127,7 +127,7 @@ export const howPage = {
     { value: "103/103", label: "documents with bad citations flagged" },
     { value: "1/97", label: "clean documents flagged by mistake" },
   ],
-  accuracyNote: "It reliably catches words added to a quote. It can miss smaller changes, like one word swapped for another. Compare important quotes with the law yourself.",
+  accuracyNote: "Changed words inside quotation marks are flagged in red. Law copied without quotation marks is shown under “Worded differently” when it changes, so compare those passages with the law yourself.",
 
   limitsTitle: "What it doesn't do",
   limits: [
@@ -143,7 +143,7 @@ export const howPage = {
 
 export const privacyPage = {
   eyebrow: "Privacy",
-  title: ["Your case", "stays yours."],
+  title: ["Your case", "stays yours"],
   lead: "Family court papers hold the most private details of your life. We built this to never keep them.",
 
   promises: [

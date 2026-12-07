@@ -30,7 +30,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Site name (header, footer) | ProseAI | `SITE_NAME` |
 | Header link | How it works | `footer.how` |
 | Header link | Privacy | `footer.privacy` |
-| Header button | Check a document | `nav.cta` |
+| Header button | Check document | `nav.cta` |
 | Footer line | This tool checks citations. It is not legal advice. | `footer.notAdvice` |
 | Footer line | Alaska law as of {August 2026}. | `footer.lawAsOf`, date in `LAW_AS_OF` |
 | Footer links | How it works · Privacy | `footer.how`, `footer.privacy` |
@@ -57,8 +57,8 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Where | Text | Key |
 |---|---|---|
 | Small label above headline | Confidential • Alaska Family Court | `landing.eyebrow` |
-| Headline, line 1 (white) | File with confidence. | `landing.title[0]` |
-| Headline, line 2 (lime) | Catch citation errors in seconds. | `landing.title[1]` |
+| Headline, line 1 (white) | File with confidence | `landing.title[0]` |
+| Headline, line 2 (lime) | Catch citation errors in seconds | `landing.title[1]` |
 | Paragraph | AI and manual drafting can introduce faulty case law or altered quotes. Instantly verify your custody, divorce, or support papers against Alaska statutes, court rules and cases before you submit them. | `landing.lead` |
 | Main button | Check my document | `landing.cta` |
 | Second button | How it works | `landing.secondary` |
@@ -253,7 +253,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 |---|---|---|
 | Small label | How it works | `howPage.eyebrow` |
 | Headline, line 1 (white) | From upload | `howPage.title[0]` |
-| Headline, line 2 (lime) | to answer in seconds. | `howPage.title[1]` |
+| Headline, line 2 (lime) | to answer in seconds | `howPage.title[1]` |
 | Paragraph | Here's what happens to your papers, and what you'll see. | `howPage.lead` |
 | Section heading | Three steps | `howPage.stepsTitle` |
 | Step 1 | **Upload your papers**: Drop in a Word file or PDF, or paste the text. Up to 25 MB. | `howPage.steps[0]` |
@@ -272,7 +272,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 | Lime band text | We tested it on 200 sample family-court documents. | `howPage.accuracyLead` |
 | Stat 1 | **103/103** documents with bad citations flagged | `howPage.accuracy[0]` |
 | Stat 2 | **1/97** clean documents flagged by mistake | `howPage.accuracy[1]` |
-| Note under stats | It reliably catches words added to a quote. It can miss smaller changes, like one word swapped for another. Compare important quotes with the law yourself. | `howPage.accuracyNote` |
+| Note under stats | Changed words inside quotation marks are flagged in red. Law copied without quotation marks is shown under “Worded differently” when it changes, so compare those passages with the law yourself. | `howPage.accuracyNote` |
 | Card heading | What it doesn't do | `howPage.limitsTitle` |
 | ✕ list | Check whether the law supports your argument. · Check law from other states, or federal law. · Give legal advice. | `howPage.limits` |
 | Card text + link | For help with your case, the Family Law Self-Help Center has free forms and guidance. **Family Law Self-Help Center ↗** | `howPage.helpText`, `results.helpLink` |
@@ -290,7 +290,7 @@ Clear, impactful, and trustworthy website copy—structured page by page to inst
 |---|---|---|
 | Small label | Privacy | `privacyPage.eyebrow` |
 | Headline, line 1 (white) | Your case | `privacyPage.title[0]` |
-| Headline, line 2 (lime) | stays yours. | `privacyPage.title[1]` |
+| Headline, line 2 (lime) | stays yours | `privacyPage.title[1]` |
 | Paragraph | Family court papers hold the most private details of your life. We built this to never keep them. | `privacyPage.lead` |
 | Promise 1 | **Never saved**: Your document is checked in memory and thrown away right after. | `privacyPage.promises[0]` |
 | Promise 2 | **No file name**: Only the file type (Word, PDF or text) is sent. Never its name. | `privacyPage.promises[1]` |
