@@ -1,0 +1,72 @@
+# Citation check API
+
+The HTTP server behind the website. It wraps `citation_extractor.check` and stores nothing.
+
+## Run
+
+From the repository root:
+
+```
+pip install -r api/requirements.txt
+uvicorn api.app:app --port 8000
+```
+
+`GET /health` returns `{"status": "ok"}` once the corpus is loaded.
+
+## Endpoints
+
+| Request | Body | Returns |
+|---|---|---|
+| `POST /check/file?type=docx` (or `pdf`, `txt`) | the file's raw bytes | the report |
+| `POST /check/text` | `{"text": "..."}` | the report |
+
+The report format is documented at the top of `src/citation_extractor/check.py`.
+
+From the browser:
+
+```js
+const type = file.name.split(".").pop();             // only the type is sent, never the name
+const res = await fetch(`${API}/check/file?type=${type}`, { method: "POST", body: file });
+const body = await res.json();                       // the report, or {error: {code, message}}
+```
+
+### Errors
+
+Every error is `{"error": {"code", "message"}}`. The message is written for the user, so show it as is.
+
+| Status | Code | When |
+|---|---|---|
+| 400 | `unreadable`, `empty`, `bad_request` | the file can't be read (scanned PDF, broken file) or the body is wrong |
+| 413 | `too_large` | over `MAX_UPLOAD_MB` or `MAX_TEXT_CHARS` |
+| 415 | `unsupported_type` | not docx, pdf or txt |
+| 429 | `rate_limited` | over `RATE_LIMIT` checks per `RATE_WINDOW_SECONDS` |
+| 503 | `busy` | every check slot stayed full for `QUEUE_WAIT_SECONDS` |
+| 504 | `timeout` | one check ran past `CHECK_TIMEOUT_SECONDS` |
+| 500 | `internal` | a bug; the traceback is logged, without document text |
+
+## Settings (environment variables)
+
+| Variable | Default | |
+|---|---|---|
+| `ALLOWED_ORIGINS` | `http://localhost:5173,http://localhost:3000` | the website's origin(s) |
+| `CORPUS_DIR` | `data/corpus` | |
+| `MAX_UPLOAD_MB` | `5` | |
+| `MAX_TEXT_CHARS` | `200000` | |
+| `CHECK_TIMEOUT_SECONDS` | `30` | |
+| `MAX_CONCURRENT_CHECKS` | `2` | per worker process |
+| `QUEUE_WAIT_SECONDS` | `10` | |
+| `RATE_LIMIT` / `RATE_WINDOW_SECONDS` | `30` / `600` | per client, per worker process |
+| `TRUST_PROXY_HEADERS` | off | set `1` only behind a proxy you control, so `X-Forwarded-For` is trusted |
+
+## Privacy
+
+- Uploads are read from the raw request body into memory. Multipart form uploads aren't used, because they spool files over 1 MB to a temporary file on disk.
+- The browser sends the file type, never the file name.
+- Logs record the type, size, time taken and verdict, never document text.
+- Every response has `Cache-Control: no-store`.
+
+## Capacity
+
+A typical check takes about 0.6 s and uses one CPU. Checks are CPU-bound Python, so one worker process runs about one at a time, whatever `MAX_CONCURRENT_CHECKS` is set to. To serve more people at once, run more processes, for example `uvicorn api.app:app --workers 4`. Each process holds its own copy of the corpus and its own rate-limit counts.
+
+Measured: 200 benchmark documents sent four at a time to one worker finished in 133 s. The median response took 2.0 s and the slowest 7.2 s, including time spent waiting in the queue.
