@@ -8,12 +8,70 @@ import { plural } from "./report";
 export const SITE_NAME = "Alaska Citation Check";
 export const LAW_AS_OF = "August 2026";
 export const SELF_HELP_URL = "https://courts.alaska.gov/shc/family/index.htm";
-// Where "Leave site" goes. A neutral page; replace() keeps this site out of the Back button.
-export const QUICK_EXIT_URL = "https://www.google.com/search?q=weather";
+
+export const nav = {
+  cta: "Check a document",
+};
+
+export const landing = {
+  eyebrow: "Free for Alaska family court",
+  title: ["Catch bad law", "before the judge does."],
+  lead: "AI can make up cases and change quotes. Check your custody, divorce or support papers in seconds.",
+  cta: "Check my document",
+  secondary: "How it works",
+  badge: "Checks every citation against Alaska law",
+
+  showcaseTitle: "See every problem, right on the page.",
+  showcaseLead: "Problems are highlighted in your own document, with the real law beside them.",
+
+  catchesTitle: "What it catches",
+  catches: [
+    {
+      title: "Made-up cases and laws",
+      text: "Citations that don't exist in Alaska law.",
+      example: "Smith v. Jones, 512 P.3d 88",
+    },
+    {
+      title: "Wrong citation numbers",
+      text: "Real cases with the wrong number, and the right one to copy.",
+      example: "123 P.3d 456 → 141 P.3d 719",
+    },
+    {
+      title: "Changed quotes",
+      text: "Quoted law with words added, swapped or left out.",
+      example: "“shall decide” → “may decide”",
+    },
+  ],
+
+  stats: [
+    { value: "103/103", label: "test documents with bad citations caught" },
+    { value: "Seconds", label: "to check a full filing" },
+    { value: "0", label: "documents ever saved" },
+  ],
+
+  stepsTitle: "Three steps. No sign-up.",
+  steps: [
+    { title: "Upload", text: "A Word file, a PDF or pasted text." },
+    { title: "We check", text: "Every statute, rule, case and quote, against Alaska law." },
+    { title: "You fix", text: "See each problem in your document, with the real law beside it." },
+  ],
+
+  privacyTitle: "Your case stays yours.",
+  privacy: [
+    "Your document is never saved.",
+    "We never see your file's name.",
+    "No account, no ads, no tracking.",
+  ],
+
+  finalTitle: "Ready when you are.",
+  finalLead: "It's free, and it takes seconds.",
+  pill: "Free. Private. Seconds.",
+  pillCta: "Check now",
+};
 
 export const home = {
-  title: "Check the law in your court papers.",
-  lead: "Find made-up cases, wrong citations and changed quotes before you file. For Alaska family law.",
+  title: "Check your court papers.",
+  lead: "Find made-up cases, wrong citations and changed quotes. For Alaska family law.",
   drop: "Drop your document here",
   choose: "Choose a file",
   types: "Word, PDF or text · up to 5 MB",
@@ -112,9 +170,4 @@ export const footer = {
   lawAsOf: `Alaska law as of ${LAW_AS_OF}.`,
   privacy: "Privacy",
   how: "How it works",
-};
-
-export const quickExit = {
-  label: "Leave site",
-  hint: "Leave this site quickly",
 };

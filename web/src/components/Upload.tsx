@@ -21,13 +21,13 @@ export function Upload({ onFile, onText }: Props) {
   }
 
   return (
-    <section className="hero">
+    <section className="checker">
       <h1>{home.title}</h1>
       <p className="lead">{home.lead}</p>
 
       {mode === "file" ? (
         <div
-          className={`dropzone${dragging ? " dragging" : ""}`}
+          className={`dropzone glass${dragging ? " dragging" : ""}`}
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
           onDrop={drop}
@@ -37,7 +37,7 @@ export function Upload({ onFile, onText }: Props) {
               fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <p className="dropzone-title">{home.drop}</p>
-          <button type="button" className="button primary" onClick={() => input.current?.click()}>
+          <button type="button" className="button lime" onClick={() => input.current?.click()}>
             {home.choose}
           </button>
           <p className="muted small">{home.types}</p>
@@ -55,7 +55,7 @@ export function Upload({ onFile, onText }: Props) {
         </div>
       ) : (
         <form
-          className="paste"
+          className="paste glass"
           onSubmit={(e) => { e.preventDefault(); onText(text); }}
         >
           <label htmlFor="paste" className="sr-only">{home.pasteLabel}</label>
@@ -67,7 +67,7 @@ export function Upload({ onFile, onText }: Props) {
             rows={10}
             autoFocus
           />
-          <button type="submit" className="button primary" disabled={!text.trim()}>{home.check}</button>
+          <button type="submit" className="button lime" disabled={!text.trim()}>{home.check}</button>
         </form>
       )}
 

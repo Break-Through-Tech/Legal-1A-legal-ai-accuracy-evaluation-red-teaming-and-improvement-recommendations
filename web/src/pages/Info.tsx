@@ -2,7 +2,7 @@ import { LAW_AS_OF, SELF_HELP_URL } from "../copy";
 
 export function HowItWorks() {
   return (
-    <article className="prose">
+    <article className="prose glass">
       <h1>How it works</h1>
 
       <ol className="steps">
@@ -45,27 +45,26 @@ export function HowItWorks() {
           <a href={SELF_HELP_URL} target="_blank" rel="noopener noreferrer">Family Law Self-Help Center</a>.</li>
       </ul>
 
-      <p><a className="button primary" href="#/">Check a document</a></p>
+      <p><a className="button lime" href="#/check">Check a document</a></p>
     </article>
   );
 }
 
 export function Privacy() {
   return (
-    <article className="prose">
+    <article className="prose glass">
       <h1>Privacy</h1>
       <ul className="plain-list">
         <li><strong>We never save your document.</strong> It's checked in memory and discarded right away.</li>
         <li><strong>We never see your file's name.</strong> Only its type (Word, PDF or text) is sent.</li>
         <li><strong>No account, no tracking.</strong> No sign-up, no ads, no analytics, and no outside fonts or scripts.</li>
         <li><strong>Nothing stays in your browser.</strong> Your results disappear when you close or reload the page.</li>
-        <li><strong>Leave quickly.</strong> The “Leave site” button at the top opens a weather search. Using Back won't return here.</li>
       </ul>
       <p className="muted">
         Our server logs only the file size, how long the check took and whether problems were found.
         Never any text from your document.
       </p>
-      <p><a className="button primary" href="#/">Check a document</a></p>
+      <p><a className="button lime" href="#/check">Check a document</a></p>
     </article>
   );
 }

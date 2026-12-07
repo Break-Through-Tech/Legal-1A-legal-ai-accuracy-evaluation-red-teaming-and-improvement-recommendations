@@ -74,7 +74,7 @@ export function Results({ report, onReset }: Props) {
   const verdict = report.summary.verdict;
   return (
     <div className="results">
-      <section className={`verdict verdict-${verdict}`} aria-live="polite">
+      <section className={`verdict glass verdict-${verdict}`} aria-live="polite">
         <SeverityIcon severity={verdict === "problems" ? "problem" : verdict === "clear" ? "ok" : "info"} />
         <div>
           <h1>{verdictTitle(report)}</h1>
@@ -84,8 +84,8 @@ export function Results({ report, onReset }: Props) {
       <p className="muted small scope-note">{results.scopeNote}</p>
 
       <div className="actions no-print">
-        <button type="button" className="button primary" onClick={onReset}>{results.again}</button>
-        <button type="button" className="button" onClick={() => window.print()}>{results.print}</button>
+        <button type="button" className="button lime" onClick={onReset}>{results.again}</button>
+        <button type="button" className="button glass-button" onClick={() => window.print()}>{results.print}</button>
       </div>
 
       <div className="results-grid">
@@ -98,7 +98,7 @@ export function Results({ report, onReset }: Props) {
           <Section title={results.infoTitle} groups={groups.info} active={active} onActivate={setActive} />
           <Section title={results.okTitle} groups={groups.ok} active={active} onActivate={setActive} compact />
 
-          <aside className="help no-print">
+          <aside className="help glass no-print">
             <h2>{results.helpTitle}</h2>
             <p>{results.helpText}</p>
             <a href={SELF_HELP_URL} target="_blank" rel="noopener noreferrer">{results.helpLink} ↗</a>
@@ -155,7 +155,7 @@ function Card({ group, active, onActivate, compact = false }: {
   }
 
   return (
-    <article id={`card-${f.id}`} className={`card card-${f.severity}${active ? " active" : ""}`}>
+    <article id={`card-${f.id}`} className={`card glass card-${f.severity}${active ? " active" : ""}`}>
       <header className="card-head">
         <SeverityIcon severity={f.severity} />
         <span className="card-label">{STATUS_LABEL[f.status]}</span>
@@ -252,7 +252,7 @@ function DocumentView({ report, activeCard, cardOf, onMarkClick }: {
         {results.documentTitle}
         {marked > 0 && <span className="muted small"> · {plural(marked, "mark", "marks")}</span>}
       </h2>
-      <div className="paper">
+      <div className="paper glass">
         {report.paragraphs.map((text, idx) => {
           if (!text.trim()) return null;
           const pieces = paragraphPieces(text, perParagraph.get(idx) ?? []);

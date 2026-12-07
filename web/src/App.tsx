@@ -5,6 +5,7 @@ import { Page } from "./components/Layout";
 import { Results } from "./components/Results";
 import { Upload } from "./components/Upload";
 import { HowItWorks, Privacy } from "./pages/Info";
+import { Landing } from "./pages/Landing";
 
 type State =
   | { phase: "idle" }
@@ -42,6 +43,7 @@ export function App() {
 
   if (route === "#/how") return <Page><HowItWorks /></Page>;
   if (route === "#/privacy") return <Page><Privacy /></Page>;
+  if (route !== "#/check") return <Page tone="dark"><Landing /></Page>;
 
   return (
     <Page>
@@ -49,17 +51,17 @@ export function App() {
         <Upload onFile={(file) => run(() => checkFile(file))} onText={(text) => run(() => checkText(text))} />
       )}
       {state.phase === "checking" && (
-        <section className="status" role="status" aria-live="polite">
+        <section className="status glass" role="status" aria-live="polite">
           <div className="spinner" aria-hidden="true" />
           <h1>{checking.title}</h1>
           <p className="muted">{checking.detail}</p>
         </section>
       )}
       {state.phase === "error" && (
-        <section className="status" role="alert">
+        <section className="status glass" role="alert">
           <h1>{errors.title}</h1>
           <p>{state.message}</p>
-          <button type="button" className="button primary" onClick={reset}>{errors.retry}</button>
+          <button type="button" className="button lime" onClick={reset}>{errors.retry}</button>
         </section>
       )}
       {state.phase === "done" && <Results report={state.report} onReset={reset} />}

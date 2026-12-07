@@ -35,7 +35,9 @@ The site expects the API at `http://localhost:8000`. To use another address, cop
 | `src/copy.ts` | **every sentence the site shows**. Change wording here, and translate from here later. |
 | `src/api.ts` | calls the API; types for the report |
 | `src/report.ts` | grouping findings and splitting paragraphs into highlights (tested) |
-| `src/components/Upload.tsx` | home: drop a file or paste text |
+| `src/pages/Landing.tsx` | the splash page at `#/` |
+| `src/effects.ts` | scroll effects: reveal on scroll, blur-into-focus preview, floating button |
+| `src/components/Upload.tsx` | the checker at `#/check`: drop a file or paste text |
 | `src/components/Results.tsx` | verdict, issue cards, highlighted document |
 | `src/pages/Info.tsx` | How it works, Privacy |
 | `src/styles.css` | all styles, including the print layout |
@@ -48,6 +50,11 @@ The site expects the API at `http://localhost:8000`. To use another address, cop
   - Only the file type is sent, never the name.
   - Results live in memory, so reload forgets them.
   - No analytics, outside fonts or scripts.
-- **Leave site** replaces the page with a weather search, so Back doesn't return here.
+- **Look.**
+  - Break Through Tech palette: navy `#002D45`, lime `#C1F400`, teal `#064D73`.
+  - Slanted parallelogram buttons and shapes.
+  - Frosted glass over soft color glows.
+  - Montserrat font, bundled with the site rather than loaded from Google.
+- **Motion respects the device setting.** With "reduce motion" on, nothing moves or blurs; content just appears.
 - **Color always comes with an icon and a word**, for color-blind users and printing.
 - **Hash links** (`#/how`, `#/privacy`), so the built `dist/` folder works on any static host without server settings.
