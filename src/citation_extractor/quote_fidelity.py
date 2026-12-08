@@ -93,6 +93,7 @@ def check_quote(
             "score":    0-100 similarity (100 for exact/normalized; None if no source),
             "faithful": True / False (None if unrelated or no source),
             "closest":  for fuzzy/unrelated, the stretch of source the quote was compared to,
+            "window":   the same stretch widened to whole words, for showing differences
         }
     """
     if not source:
@@ -115,6 +116,23 @@ def check_quote(
     align = fuzz.partial_ratio_alignment(norm_quote, norm_source)
     closest = norm_source[align.dest_start:align.dest_end]
     score = fuzz.ratio(norm_quote, closest)
+    # The match window is in characters and can start or end inside a word.
+    start, end = align.dest_start, align.dest_end
+    while start > 0 and norm_source[start - 1] != " ":
+        start -= 1
+    while end < len(norm_source) and norm_source[end] != " ":
+        end += 1
+    window = norm_source[start:end]
     if score < unrelated_below:
-        return {"tier": "unrelated", "score": score, "faithful": None, "closest": closest}
-    return {"tier": "fuzzy", "score": score, "faithful": score >= threshold, "closest": closest}
+        return {"tier": "unrelated", "score": score, "faithful": None, "closest": closest, "window": window}
+    return {"tier": "fuzzy", "score": score, "faithful": score >= threshold,
+            "closest": closest, "window": window}
+
+
+def omission_result(omitted: str) -> dict:
+    """The verdict for a passage that stops where its source goes on with an exception.
+
+    The passage itself is word for word from the source, so check_quote would
+    pass it. It is altered by what it leaves out, which is `omitted`.
+    """
+    return {"tier": "omission", "score": None, "faithful": False, "closest": omitted}
