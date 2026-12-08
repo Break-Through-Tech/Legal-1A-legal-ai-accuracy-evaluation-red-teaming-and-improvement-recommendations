@@ -1,4 +1,6 @@
-# Legal AI Accuracy Evaluation, Red-Teaming & Improvement Recommendations
+# Legal 1A: Citation & Quote Hallucination Detector
+
+Break Through Tech AI Studio, Fall 2026 · Host company: ProSeAI
 
 A detector for hallucinated legal citations and misquoted legal text in AI-generated Alaska family-law documents, built for ProSe AI during Break Through Tech AI Studio (Fall 2026).
 
@@ -6,12 +8,13 @@ A detector for hallucinated legal citations and misquoted legal text in AI-gener
 
 ### 👥 **Team Members**
 
-| Name                     | Contribution                                                                                                                                                                  |
-|--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Carolyn Lee              | Quote-fidelity checker (quoted and copied passages), natural-misquote detection, difference severity grading, k-fold evaluation of settings, quote-fidelity report             |
-| May Bui                  | Statute and court-rule citation extractor and its review, case existence checker, shared existence labels, out-of-scope statute handling, per-document hallucination-risk score, answer-key follow-up |
-| Abigail Briones Aranda   | Data audit and schema review of the frozen benchmark, statute and court-rule existence checker and its tests                                                                 |
-| Sharan Subramanian       | Case-citation extractor and case parser (100% extraction recall), pytest configuration for the case parser                                                                    |
+| Name | GitHub Handle | Contribution |
+|---|---|---|
+| May Bui | @mayxbui | Extractor review; case existence checker; shared existence labels; out-of-scope statute handling; per-document risk score; planted-only quote scoring (§9); natural-misquote extraction and held-out evaluation (PR #28, in review) |
+| Abigail Briones | @abigailbrionesa | Benchmark and corpus data audit; statute and rule extractor and existence checker; end-to-end pipeline and `cite-check` CLI; §9 evaluation, failure taxonomy and recommendations (PR #21, in review) |
+| Carolyn Lee | @carolynl950 | Quote extractor, source-text lookup, tiered quote-fidelity checker, unquoted-passage detection, quote-fidelity evaluation |
+| Sharan Subramanian | @ssubramanian18 | Case citation extractor (full recall on the benchmark); testing of the end-to-end pipeline |
+| Fataiya Salifu | @Tiya-web | Review and testing of the end-to-end pipeline (PR #21) |
 
 ---
 
@@ -46,14 +49,14 @@ python -m pytest -q tests           # 177 tests
 **Run the evaluations** (from the repo root, with the environment active):
 
 ```bash
-python scripts/extract_all.py                      # case citations -> data/extracted-citations.json (run before evaluate.py)
-python scripts/evaluate.py                         # case extraction and existence, scored against the answer key
-python scripts/evaluate_statute_rule_existence.py  # statute and court-rule existence -> reports/
-python scripts/evaluate_document_risk.py           # per-document risk score -> reports/
-python scripts/evaluate_quotes.py                  # quote fidelity, full rules
-python scripts/evaluate_quotes.py --simple --min-severity high   # quote fidelity, low-false-alarm setting
-python scripts/evaluate_quotes.py --quoted-only    # quote-marked passages only
-python scripts/kfold_quotes.py --cache runs.json   # 5-fold check of the quote settings (about 5 minutes the first time)
+python scripts/extract_all.py                                   # case citations -> data/extracted-citations.json (run before evaluate.py)
+python scripts/evaluate.py                                      # case extraction and existence, scored against the answer key
+python scripts/evaluate_statute_rule_existence.py               # statute and court-rule existence -> reports/
+python scripts/evaluate_document_risk.py                        # per-document risk score -> reports/
+python scripts/evaluate_quotes.py                               # quote fidelity, full rules
+python scripts/evaluate_quotes.py --simple --min-severity high  # quote fidelity, low-false-alarm setting
+python scripts/evaluate_quotes.py --quoted-only                 # quote-marked passages only
+python scripts/kfold_quotes.py --cache runs.json                # 5-fold check of the quote settings (about 5 minutes the first time)
 ```
 
 Statute and court-rule extraction can be scored with `PYTHONPATH=src python scripts/run_extractor.py`. To score the practice set, follow the swap instructions in `data/practice-v2/TEAM_README.md` on a separate copy of the repo, and never commit that swap.
@@ -160,4 +163,4 @@ To be confirmed. The license will be chosen and approved with our Challenge Advi
 
 ## 🙏 **Acknowledgements**
 
-Thank you to our Challenge Advisor, Benjamin Booker, and our AI Studio Coach, Nagalakshmi Pulivarthi, and to ProSe AI for the frozen benchmark, the corpus and the practice set.
+Thank you to our Challenge Advisor, Benjamin Booker (ProSeAI), our AI Studio Coach, Nagalakshmi Pulivarthi, and Break Through Tech for their guidance and feedback.
