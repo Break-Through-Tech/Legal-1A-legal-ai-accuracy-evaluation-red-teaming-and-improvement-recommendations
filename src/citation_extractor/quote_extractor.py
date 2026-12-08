@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 
-from .extractor import RULE_RE, CIVP_RULE_RE, EVID_RULE_RE, STATUTE_RE
+from .extractor import RULE_RE, CIVP_RULE_RE, EVID_RULE_RE, STATUTE_RE, normalize_citation
 
 # Quotes shorter than this many words are usually defined-term labels
 # ("Petitioner") rather than quotations of law.
@@ -79,6 +79,44 @@ def attach_citation(paragraph_text: str, quote_start: int) -> str | None:
     return best.group(0) if best else None
 
 
+# Most citations offered as possible sources for one quote.
+MAX_CANDIDATES = 6
+
+
+def _citations(text: str) -> list[re.Match]:
+    return [m for pattern in CITATION_PATTERNS for m in pattern.finditer(text)]
+
+
+def candidate_citations(
+    paragraph_text: str,
+    quote_start: int,
+    quote_end: int,
+    previous_paragraph: str | None = None,
+) -> list[str]:
+    """Citations a quote might belong to, most likely first.
+
+    1. the closest citation before the quote (what attach_citation returns)
+    2. citations after the quote, nearest first: a quote is often followed by
+       its cite ("..." AS 25.20.060(b).)
+    3. the other citations before the quote, nearest first
+    4. citations in the previous paragraph, last first
+    Repeats are dropped. The checker tries them in order.
+    """
+    found = _citations(paragraph_text)
+    before = sorted((m for m in found if m.end() <= quote_start), key=lambda m: -m.end())
+    after = sorted((m for m in found if m.start() >= quote_end), key=lambda m: m.start())
+    previous = sorted(_citations(previous_paragraph or ""), key=lambda m: -m.end())
+    ordered = [m.group(0) for m in before[:1] + after + before[1:] + previous]
+
+    candidates, seen = [], set()
+    for cite in ordered:
+        key = normalize_citation(cite)
+        if key not in seen:
+            seen.add(key)
+            candidates.append(cite)
+    return candidates[:MAX_CANDIDATES]
+
+
 def extract_quotes(docx_path: str, doc_id: str | None = None) -> list[dict]:
     """Extract every legal quote from a .docx, in document order.
 
@@ -89,13 +127,14 @@ def extract_quotes(docx_path: str, doc_id: str | None = None) -> list[dict]:
             "text": ...,           # quote text as written
             "start": ..., "end": ...,
             "citation": ...,       # from attach_citation (may be None)
+            "candidates": [...],   # candidate_citations, most likely first
         }
     """
     from docx import Document
 
     results = []
-    for idx, paragraph in enumerate(Document(docx_path).paragraphs):
-        text = paragraph.text
+    paragraphs = [p.text for p in Document(docx_path).paragraphs]
+    for idx, text in enumerate(paragraphs):
         for quote in find_quotes(text):
             if not is_legal_quote(quote, text):
                 continue
@@ -106,5 +145,8 @@ def extract_quotes(docx_path: str, doc_id: str | None = None) -> list[dict]:
                 "start": quote["start"],
                 "end": quote["end"],
                 "citation": attach_citation(text, quote["start"]),
+                "candidates": candidate_citations(
+                    text, quote["start"], quote["end"], paragraphs[idx - 1] if idx else None
+                ),
             })
     return results
