@@ -9,9 +9,9 @@ A detector for hallucinated legal citations and misquoted legal text in AI-gener
 | Name                     | Contribution                                                                                                                                                                  |
 |--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Carolyn Lee              | Quote-fidelity checker (quoted and copied passages), natural-misquote detection, difference severity grading, k-fold evaluation of settings, quote-fidelity report             |
-| May Bui                  | Statute and court-rule citation extractor and its review, case existence checker, shared existence labels, out-of-scope statute handling, per-document hallucination-risk score, answer-key follow-up |
+| May Bui                  | Statute and court-rule citation extractor and review, case existence checker, out-of-scope statute handling, per-document hallucination-risk score |
 | Abigail Briones Aranda   | Data audit and schema review of the frozen benchmark, statute and court-rule existence checker and its tests                                                                 |
-| Sharan Subramanian       | Case-citation extractor and case parser (100% extraction recall), pytest configuration for the case parser                                                                    |
+| Sharan Subramanian       | Case-citation extractor and case parser, pytest configuration for the case parser                                                                    |
 
 ---
 
@@ -58,6 +58,15 @@ python scripts/kfold_quotes.py --cache runs.json   # 5-fold check of the quote s
 
 Statute and court-rule extraction can be scored with `PYTHONPATH=src python scripts/run_extractor.py`. To score the practice set, follow the swap instructions in `data/practice-v2/TEAM_README.md` on a separate copy of the repo, and never commit that swap.
 
+**Run the detector** on one document or a folder of documents:
+
+```bash
+PYTHONPATH=src python -m citation_extractor data/benchmark/documents/doc-0001.docx      # exits 1 when flagged
+PYTHONPATH=src python -m citation_extractor data/benchmark/documents --json > reports.json
+```
+
+After `pip install -e .` the same tool is available as `cite-check`. Full command-line and library guide: [`docs/technical-guide.md`](docs/technical-guide.md).
+
 ---
 
 ## 🏗️ **Project Overview**
@@ -102,6 +111,8 @@ document (.docx)
 - **A semantic-similarity tier was tried on paper and left out:** planted alterations barely move a sentence's embedding, and no faithful quote needed rescuing.
 - **Evaluation setup.** Planted quotes and natural misquotes are scored separately. Twelve natural misquotes are held out by source citation, and the rules were built from the other 28. A 5-fold cross-validation over 18 settings checked whether the hand-picked settings were overfit.
 
+How each stage works, plus the known limitations: [`docs/technical-guide.md`](docs/technical-guide.md).
+
 ---
 
 ## 📈 **Results & Key Findings**
@@ -130,7 +141,7 @@ document (.docx)
 - The held-out natural-misquote result (4 of 12) is the honest one; the development result (20 of 28) partly reflects what the rules were built to catch.
 - Everything is tuned on the benchmark. Cross-validation found the chosen settings do as well as ones picked on training folds, and that the planted score barely depends on them (95.0% to 96.3% F1 across 18 settings), but one planted quote moves a fold's recall by 12.5 points, so differences of a point or two are noise. Cross-validation measures sensitivity, not performance on new documents.
 
-Details: [`reports/quote-fidelity-report.md`](reports/quote-fidelity-report.md), [`improvement.md`](improvement.md) (the full build log with every intermediate result), and the other files in `reports/`.
+Details: [`reports/quote-fidelity-report.md`](reports/quote-fidelity-report.md), [`improvement.md`](improvement.md) (the full build log with every intermediate result), and the other files in `reports/`. The end-to-end evaluation scored per DATA_DICTIONARY §9, with the failure taxonomy, is in [`reports/pipeline-evaluation.md`](reports/pipeline-evaluation.md).
 
 ---
 
