@@ -18,6 +18,7 @@ on odd-numbered ones, so the held-out numbers are not the ones it was tuned on.
 Writes reports/document-risk-report.md and prints a summary.
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -97,7 +98,7 @@ def tune_threshold(rows):
     return best[0] if best else RISK_THRESHOLD
 
 
-def score_all_documents(answer_key):
+def score_all_documents(answer_key, all_quote_rules=False):
     """Extract, check and score every document; one result row per document."""
     statutes = load_statute_index(CORPUS / "statutes.jsonl")
     civil = load_civil_rule_index(CORPUS / "rules.jsonl")
@@ -117,7 +118,9 @@ def score_all_documents(answer_key):
             statute_rule_citations, case_citations,
             statutes, civil, evidence, reporter_index, name_index,
         )
-        passages = extract_passages(str(path), source_corpus, doc_id)
+        # ADDED (2026-12-07): all_quote_rules turns on the rules that extract_passages leaves off by default.
+        rules = dict(omissions=True, references=True, meaning_rules=True) if all_quote_rules else {}
+        passages = extract_passages(str(path), source_corpus, doc_id, **rules)
         quotes = quote_findings(passages, source_corpus)
 
         result = assess_document(existence + quotes)
@@ -130,6 +133,11 @@ def score_all_documents(answer_key):
             #   40 natural misquotes (planted: false), so 70 documents instead of 40.
             "altered_quote_planted": any(
                 q["quote_status"] == "altered" and q.get("planted")
+                for q in document.get("quotes", [])
+            ),
+            # ADDED (2026-11-17): a clean doc can hold a natural misquote; not a false alarm.
+            "natural_misquote": any(
+                q["quote_status"] == "altered" and not q.get("planted")
                 for q in document.get("quotes", [])
             ),
             "score": result["score"],
@@ -157,8 +165,12 @@ def format_metrics(m):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    # ADDED (2026-12-07): print the summary with every quote rule on; does not rewrite the report.
+    parser.add_argument("--all-quote-rules", action="store_true", help="turn on every quote rule; report is not written")
+    args = parser.parse_args()
     answer_key = json.loads(ANSWER_KEY_PATH.read_text(encoding="utf-8"))
-    rows = score_all_documents(answer_key)
+    rows = score_all_documents(answer_key, args.all_quote_rules)
 
     overall = metrics(rows, RISK_THRESHOLD)
     by_checker = {
@@ -180,7 +192,11 @@ def main():
         r["condition"] == "corrupt" and not r["counts"].get(FABRICATED) for r in rows
     )
     by_planted = recall_by_planted(rows, RISK_THRESHOLD)
-    false_alarms = [r for r in rows if r["condition"] == "clean" and r["score"] >= RISK_THRESHOLD]
+    # CHANGED (2026-11-17): flagged clean docs with a natural misquote are split out of false alarms.
+    flagged_clean = [r for r in rows if r["condition"] == "clean" and r["score"] >= RISK_THRESHOLD]
+    false_alarms = [r for r in flagged_clean if not r["natural_misquote"]]
+    flagged_natural = [r for r in flagged_clean if r["natural_misquote"]]
+    clean_natural = [r for r in rows if r["condition"] == "clean" and r["natural_misquote"]]
     missed = [r for r in rows if r["condition"] == "corrupt" and r["score"] < RISK_THRESHOLD]
 
     header = "| precision | recall | F1 | TP | FP | FN | TN |\n|---|---|---|---|---|---|---|"
@@ -243,14 +259,24 @@ def main():
                   "error, so existence findings alone can reach every corrupt document. Quote "
                   "findings will still matter for documents with altered quotes on real citations.", ""]
 
-    lines += ["## False alarms (clean documents flagged)", ""]
+    # CHANGED (2026-11-17): false alarms narrowed; new section for natural-misquote docs.
+    lines += ["## False alarms (clean documents flagged)", "",
+              "Clean-labeled documents with no natural misquote that were flagged.", ""]
     lines += ([f"- {r['doc_id']}: score {r['score']:.2f}, {r['counts']}" for r in false_alarms]
               or ["None."])
+    lines += ["", "## Clean documents flagged for a natural misquote", "",
+              f"{len(clean_natural)} clean-labeled documents contain a natural misquote "
+              f"(`planted: false`, a real error the drafting model made). "
+              f"{len(flagged_natural)} of them are flagged. These are correct flags that the "
+              "`condition` label counts as false positives, so they are listed apart from the "
+              "false alarms above.", ""]
+    lines += [f"- {r['doc_id']}: score {r['score']:.2f}, {r['counts']}" for r in flagged_natural]
     lines += ["", "## Missed corrupt documents", ""]
     lines += ([f"- {r['doc_id']} ({r['planted']}): score {r['score']:.2f}, {r['counts']}" for r in missed]
               or ["None."])
 
-    REPORT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if not args.all_quote_rules:
+        REPORT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     for name, m in by_checker.items():
         print(f"{name:<15} threshold={RISK_THRESHOLD} " + " ".join(
@@ -261,7 +287,9 @@ def main():
         f"{k}={v:.3f}" if isinstance(v, float) else f"{k}={v}" for k, v in held_out.items()))
     for kind, (caught, total) in by_planted.items():
         print(f"recall on {kind} documents: {caught}/{total}")
-    print(f"false alarms on clean documents: {len(false_alarms)}")
+    # CHANGED (2026-11-17): also prints flagged clean docs that hold a natural misquote.
+    print(f"false alarms on clean documents: {len(false_alarms)} "
+          f"(+{len(flagged_natural)} flagged for a natural misquote, of {len(clean_natural)} such documents)")
     print(f"report: {REPORT_PATH}")
 
 

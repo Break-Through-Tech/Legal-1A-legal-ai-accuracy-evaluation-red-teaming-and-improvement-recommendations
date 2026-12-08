@@ -10,8 +10,9 @@ The document score is the chance that at least one finding is a real problem:
     score = 1 - (1 - w1) * (1 - w2) * ...
 
 so one fabricated citation is enough for a high score, while several weak
-"needs review" flags add up slowly. Findings that are not problems (REAL) or
-cannot be judged against this corpus (OUT_OF_SCOPE) weigh 0.
+"needs review" flags add up slowly and stop adding after MAX_WEAK_FINDINGS.
+Findings that are not problems (REAL) or cannot be judged against this corpus
+(OUT_OF_SCOPE) weigh 0.
 
 Uses only the corpus and the document, never the answer key, so it runs on
 any document. Weights and threshold are starting points; see
@@ -44,6 +45,12 @@ FINDING_WEIGHTS = {
     REAL: 0.0,
     OUT_OF_SCOPE: 0.0,          # real law outside the corpus (e.g. AS 11.56.807)
 }
+# ADDED (2026-12-07): only the first 2 weak findings count (0.36, below RISK_THRESHOLD).
+#   Long filings that paraphrase statutes collect several without a real error; with every quote
+#   rule on (`evaluate_document_risk.py --all-quote-rules`) 11 clean docs were flagged without the cap.
+WEAK_FINDINGS = {POSSIBLE_ALTERATION}   # a hunch about unquoted text
+MAX_WEAK_FINDINGS = 2
+
 # Documents scoring >= this threshold are flagged for review
 # 0.5 flags any single wrong-reporter case or worse
 RISK_THRESHOLD = 0.5
@@ -56,7 +63,13 @@ def score_document(findings: Iterable[str]) -> float:
     weigh 0, so new finding types never raise the score until given a weight.
     """
     no_problem = 1.0
+    # ADDED (2026-11-17): skip weak findings past the cap.
+    weak_seen = 0
     for finding in findings:
+        if finding in WEAK_FINDINGS:
+            weak_seen += 1
+            if weak_seen > MAX_WEAK_FINDINGS:
+                continue
         no_problem *= 1.0 - FINDING_WEIGHTS.get(finding, 0.0)
     return 1.0 - no_problem
 

@@ -41,7 +41,14 @@ Every corrupt document in this benchmark has at least one planted citation error
 
 ## False alarms (clean documents flagged)
 
+Clean-labeled documents with no natural misquote that were flagged.
+
 - doc-0012: score 0.84, {'altered_quote': 1, 'possible_alteration': 1}
+
+## Clean documents flagged for a natural misquote
+
+23 clean-labeled documents contain a natural misquote (`planted: false`, a real error the drafting model made). 0 of them are flagged. These are correct flags that the `condition` label counts as false positives, so they are listed apart from the false alarms above.
+
 
 ## Missed corrupt documents
 
